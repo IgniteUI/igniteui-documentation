@@ -4,54 +4,65 @@ on:
   workflow_call:
     inputs:
       platform:
-        description: 'Platform to build (angular, react, wc, blazor, winui, uno, jquery)'
+        description: 'Platform to build (angular, react, wc, blazor, winui, uno)'
         required: true
         type: string
       locale:
         description: 'Locale to build (en or jp)'
         required: true
         type: string
-      target_ref:
-        description: 'Git ref to checkout'
-        required: true
-        type: string
     secrets:
-      CLASSIC_PAT_GITHUB:
+      IGNITEUI_GITHUB_APP_CLIENT_ID:
+        description: 'GitHub App allowed to dispatch to IgniteUI/igniteui-actions'
+        required: true
+      IGNITEUI_GITHUB_APP_PRIVATE_KEY:
         required: true
 
-permissions:
-  contents: read
+permissions: {}
 
 env:
-  BUILD_TYPE: ${{ (inputs.target_ref == 'master' || inputs.target_ref == 'refs/heads/master') && 'production' || 'staging' }}
+  BUILD_TYPE: ${{ github.ref == 'refs/heads/master' && 'production' || 'staging' }}
 
 jobs:
-  build-and-deploy:
-    name: Build and Deploy
+  build:
+    name: Build ${{ inputs.platform }} (${{ inputs.locale }})
     runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
 
     steps:
+      - name: Resolve the output folder
+        id: site
+        env:
+          PLATFORM: ${{ inputs.platform }}
+          LOCALE: ${{ inputs.locale }}
+        run: |
+          if [ "$LOCALE" = en ]; then dir="dist/$PLATFORM"; else dir="dist/$PLATFORM-$LOCALE"; fi
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+
+      # fetch-depth 0: the build reads the git history of each topic.
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ inputs.target_ref }}
-          clean: true
-          fetch-tags: true
           fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
 
       - name: Setup Node.js 24.x
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '24.x'
 
+      # Infragistics/uno-samples is public, so the job's own token can read it.
       - name: Checkout Uno sample routes for WinUI and Uno docs
         if: inputs.platform == 'winui' || inputs.platform == 'uno'
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Infragistics/uno-samples
           ref: ${{ env.BUILD_TYPE == 'production' && 'main' || 'vnext' }}
           path: .uno-samples
-          token: ${{ secrets.CLASSIC_PAT_GITHUB }}
+          persist-credentials: false
 
       - name: Select Uno sample registry
         if: inputs.platform == 'winui' || inputs.platform == 'uno'
@@ -79,44 +90,72 @@ jobs:
       - name: Validate Uno sample embeds
         if: inputs.platform == 'winui' || inputs.platform == 'uno'
         env:
+          DIST_DIR: ${{ steps.site.outputs.dir }}
+        run: node scripts/check-uno-sample-links.mjs --site="$DIST_DIR" --environment="$BUILD_TYPE" --registry="$UNO_SAMPLES_REGISTRY"
+
+      # The deploy syncs with --delete, and igniteui-actions checks the build again before it
+      # does. This fails here first, so a broken build never leaves this repository.
+      - name: Check the build produced a site
+        env:
+          DIST_DIR: ${{ steps.site.outputs.dir }}
+        run: |
+          test -f "$DIST_DIR/index.html" || { echo "::error::$DIST_DIR/index.html is missing"; exit 1; }
+          pages=$(find "$DIST_DIR" -name '*.html' | wc -l)
+          echo "built $pages HTML files"
+          [ "$pages" -ge 50 ] || { echo "::error::only $pages HTML files built, expected hundreds"; exit 1; }
+
+      - name: Upload the site
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-${{ inputs.platform }}-${{ inputs.locale }}
+          path: ${{ steps.site.outputs.dir }}
+          # The deploy downloads it later, in igniteui-actions, and may wait there for the site's
+          # previous deploy or for an approval. Seven days covers a weekend.
+          retention-days: 7
+          if-no-files-found: error
+          include-hidden-files: true
+          # A re-run of this job finds the first attempt's artifact still on the run.
+          overwrite: true
+
+  trigger:
+    name: Deploy ${{ inputs.platform }} (${{ inputs.locale }})
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+
+    steps:
+      - name: Get a token for igniteui-actions
+        id: app-token
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          client-id: ${{ secrets.IGNITEUI_GITHUB_APP_CLIENT_ID }}
+          private-key: ${{ secrets.IGNITEUI_GITHUB_APP_PRIVATE_KEY }}
+          owner: IgniteUI
+          repositories: igniteui-actions
+          # A dispatch needs only this; without it the token gets every permission the App has.
+          permission-contents: write
+
+      - name: Start the deploy in IgniteUI/igniteui-actions
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
           PLATFORM: ${{ inputs.platform }}
           LOCALE: ${{ inputs.locale }}
-        run: |
-          DIST_DIR="dist/$PLATFORM$([[ "$LOCALE" == 'en' ]] && echo '' || echo "-$LOCALE")"
-          node scripts/check-uno-sample-links.mjs --site="$DIST_DIR" --environment="$BUILD_TYPE" --registry="$UNO_SAMPLES_REGISTRY"
-
-      - name: Package build
-        run: |
-          LOCALE="${{ inputs.locale }}"
-          DIST_DIR="dist/${{ inputs.platform }}$([[ "$LOCALE" == 'en' ]] && echo '' || echo "-$LOCALE")"
-          cd "$DIST_DIR"
-          zip -r ../../${{ env.BUILD_TYPE }}_${{ inputs.platform }}_${{ inputs.locale }}.zip .
-          cd ../..
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@v7
         with:
-          name: igniteui-docs-${{ inputs.platform }}-${{ inputs.locale }}
-          path: ${{ env.BUILD_TYPE }}_${{ inputs.platform }}_${{ inputs.locale }}.zip
-          retention-days: 1
-
-      - name: Trigger Deploy Workflow in IgniteUI Actions
-        uses: actions/github-script@v9
-        with:
-          github-token: ${{ secrets.CLASSIC_PAT_GITHUB }}
+          github-token: ${{ steps.app-token.outputs.token }}
           script: |
+            const { PLATFORM, LOCALE, BUILD_TYPE } = process.env;
             await github.rest.repos.createDispatchEvent({
               owner: 'IgniteUI',
               repo: 'igniteui-actions',
-              event_type: 'igniteui-documentation-cd',
+              event_type: 'igniteui-documentation-s3-cd',
               client_payload: {
-                calling_branch: "${{ inputs.target_ref }}",
-                environment: "${{ env.BUILD_TYPE }}",
-                artifact_name: "igniteui-docs-${{ inputs.platform }}-${{ inputs.locale }}",
-                base_href: "${{ inputs.platform == 'wc' && 'webcomponents' || inputs.platform == 'uno' && 'uno-platform' || inputs.platform }}site",
-                platform: "${{ inputs.platform }}",
-                repository: "${{ github.repository }}",
-                run_id: "${{ github.run_id }}",
-                locale: "${{ inputs.locale }}"
-              }
+                environment: BUILD_TYPE,
+                platform: PLATFORM,
+                locale: LOCALE,
+                artifact_name: `site-${PLATFORM}-${LOCALE}`,
+                repository: context.repo.owner + '/' + context.repo.repo,
+                run_id: String(context.runId),
+                calling_branch: context.ref,
+              },
             });
