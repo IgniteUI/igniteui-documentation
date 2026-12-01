@@ -1,0 +1,133 @@
+---
+title: "Angular マップ | データ可視化ツール | 複数のデータ ソースのバインディング | インフラジスティックス"
+description: インフラジスティックスの Angular マップを使用して、複数の地理的シリーズオブジェクトを追加し、カスタム データ ソースを地理空間データとオーバーレイすることができます。Ignite UI for Angular マップ チュートリアルを是非お試しください!
+keywords: "Angular map, geographic series, Ignite UI for Angular, Infragistics, data binding, Angular マップ, 地理的シリーズ, データ バインディング, インフラジスティックス"
+license: commercial
+mentionedTypes: ["GeographicMap", "SeriesViewer", "Series", "GeographicShapeSeriesBase"]
+_language: ja
+llms:
+  description: "Ignite UI for Angular マップでは、カスタム データ ソースを地理空間データとオーバーレイするために複数の地理的シリーズ オブジェクトを追加できます。"
+platformType: xplat
+---
+import Sample from 'igniteui-astro-components/components/mdx/Sample.astro';
+import ApiLink from 'igniteui-astro-components/components/mdx/ApiLink.astro';
+
+# Angular 複数データ ソースのバインド
+
+Ignite UI for Angular マップでは、カスタム データ ソースを地理空間データとオーバーレイするために複数の地理的シリーズ オブジェクトを追加できます。たとえば、空港の地理的位置をプロットするための <ApiLink type="GeographicSymbolSeries" prefixed={true} suffix={true} label="IgxGeographicSymbolSeriesComponent" />、空港間のフライトをプロットするための <ApiLink type="GeographicPolylineSeries" prefixed={true} suffix={true} label="IgxGeographicPolylineSeriesComponent" />、主要な地理座標のグリッド線をプロットするための別の <ApiLink type="GeographicPolylineSeries" prefixed={true} suffix={true} label="IgxGeographicPolylineSeriesComponent" /> などです。
+
+## Angular 複数データ ソースのバインドの例
+
+<Sample src="/maps/geo-map/binding-multiple-sources" height={500} alt="Angular 複数データ ソースのバインドの例" />
+
+このトピックでは、以下の地理空間データをプロットする複数の地理的シリーズを表示するための手順を説明します。
+
+- <ApiLink type="GeographicSymbolSeries" prefixed={true} suffix={true} label="IgxGeographicSymbolSeriesComponent" /> – 主要空港の場所を表示します。
+- <ApiLink type="GeographicPolylineSeries" prefixed={true} suffix={true} label="IgxGeographicPolylineSeriesComponent" /> – 空港間のフライトを表示します。
+- <ApiLink type="GeographicPolylineSeries" prefixed={true} suffix={true} label="IgxGeographicPolylineSeriesComponent" /> – 主座標のグリッド線を表示します。
+
+目的のデータをプロットするために、地理的シリーズをこの組み合わせまたは他の組み合わせでも使用できます。
+
+## データ ソースの作成
+
+Ignite UI for Angular マップに表示するすべての地理的シリーズのデータ​​ソースを作成します。たとえば、[WorldConnections](./geo-map-resources-world-connections.mdx) スクリプトを使用できます。
+
+```html
+<igx-geographic-map
+    #geoMap
+    height="100%"
+    width="100%"
+    zoomable="true">
+</igx-geographic-map>
+```
+
+## フライトのオーバーレイ
+
+主要空港間のフライト接続を持つ最初の <ApiLink type="GeographicPolylineSeries" prefixed={true} suffix={true} label="IgxGeographicPolylineSeriesComponent" /> オブジェクトを作成し、Ignite UI for Angular マップの Series コレクションに追加します。
+
+```html
+<igx-geographic-polyline-series
+    #lineSeries
+    [dataSource]="worldFlights"
+    shapeMemberPath="points"
+    shapeStroke="rgba(196, 14, 14, 0.05)"
+    shapeStrokeThickness=4>
+</igx-geographic-polyline-series>
+```
+
+## グリッド線のオーバーレイ
+
+地理グリッド線を使用して2番目の <ApiLink type="GeographicPolylineSeries" prefixed={true} suffix={true} label="IgxGeographicPolylineSeriesComponent" /> オブジェクトを作成し、それを GeographicMap の Series コレクションに追加します。
+
+```html
+<igx-geographic-polyline-series
+    #gridSeries
+    [dataSource]="worldGridlines"
+    shapeMemberPath="points"
+    shapeStroke="Gray"
+    shapeStrokeThickness=1>
+</igx-geographic-polyline-series>
+```
+
+## 空港のオーバーレイ
+
+空港ポイントを使用して <ApiLink type="GeographicSymbolSeries" prefixed={true} suffix={true} label="IgxGeographicSymbolSeriesComponent" /> オブジェクトを作成し、それを Ignite UI for Angular 地理マップの Series コレクションに追加します。
+
+```html
+<igx-geographic-symbol-series
+    #symbolSeries
+    [dataSource]="worldAirports"
+    latitudeMemberPath="lat"
+    longitudeMemberPath="lon"
+    markerType="Circle"
+    markerBrush="rgba(170, 211, 223, 1)"
+    markerOutline="rgba(73, 73, 73, 1)"
+    thickness=1>
+</igx-geographic-symbol-series>
+```
+
+## まとめ
+
+上記すべてのコード スニペットを以下のコード ブロックにまとめて、プロジェクトに簡単にコピーできます。
+
+```ts
+import { IgxGeographicMapComponent, IgxGeographicPolylineSeriesComponent, IgxGeographicSymbolSeriesComponent } from 'igniteui-angular-maps';
+```
+
+```html
+<igx-geographic-map
+    #geoMap
+    height="100%"
+    width="100%"
+    zoomable="true">
+    <igx-geographic-polyline-series
+        #lineSeries
+        [dataSource]="worldFlights"
+        shapeMemberPath="points"
+        shapeStroke="rgba(196, 14, 14, 0.05)"
+        shapeStrokeThickness=4>
+    </igx-geographic-polyline-series>
+    <igx-geographic-polyline-series
+        #gridSeries
+        [dataSource]="worldGridlines"
+        shapeMemberPath="points"
+        shapeStroke="Gray"
+        shapeStrokeThickness=1>
+    </igx-geographic-polyline-series>
+    <igx-geographic-symbol-series
+        #symbolSeries
+        [dataSource]="worldAirports"
+        latitudeMemberPath="lat"
+        longitudeMemberPath="lon"
+        markerType="Circle"
+        markerBrush="rgba(170, 211, 223, 1)"
+        markerOutline="rgba(73, 73, 73, 1)"
+        thickness=1>
+    </igx-geographic-symbol-series>
+</igx-geographic-map>
+```
+
+## API リファレンス
+
+<ApiLink type="GeographicPolylineSeries" prefixed={true} suffix={true} label="IgxGeographicPolylineSeriesComponent" /><br />
+<ApiLink type="GeographicSymbolSeries" prefixed={true} suffix={true} label="IgxGeographicSymbolSeriesComponent" /><br />

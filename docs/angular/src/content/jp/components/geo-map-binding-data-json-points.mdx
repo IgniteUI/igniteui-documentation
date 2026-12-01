@@ -1,0 +1,87 @@
+---
+title: "Angular マップ | データ可視化ツール | JSON ファイルのバインディング | インフラジスティックス"
+description: インフラジスティックスの Angular マップを使用して、ビュー モデルの地理的位置や JSON ファイルからロードされた地理的位置を含むデータの表示方法について説明します。Ignite UI for Angular マップのサンプルを是非お試しください!
+keywords: "Angular map, JSON files, Ignite UI for Angular, Infragistics, data binding, Angular マップ, JSON ファイル, データ バインディング, インフラジスティックス"
+license: commercial
+mentionedTypes: ["GeographicMap", "Series"]
+namespace: Infragistics.Controls.Maps
+_language: ja
+llms:
+  description: "Ignite UI for Angular Map マップは、さまざまな種類のファイルからロードされた地理データをプロットできます。"
+platformType: xplat
+---
+import Sample from 'igniteui-astro-components/components/mdx/Sample.astro';
+import ApiLink from 'igniteui-astro-components/components/mdx/ApiLink.astro';
+
+# Angular JSON ファイルを地理的な場所にバインド
+
+Ignite UI for Angular Map マップは、さまざまな種類のファイルからロードされた地理データをプロットできます。たとえば、JavaScript Object Notation (JSON) ファイルから地理的位置をロードできます。
+
+## Angular JSON ファイルを地理的な場所にバインドの例
+
+<Sample src="/maps/geo-map/binding-data-json-points" height={500} alt="Angular JSON ファイルを地理的な場所にバインドの例" />
+
+## データ例
+JSON ファイルからのデータの例:
+
+```json
+[
+    { "cap": false, "pop":  0.47, "lat":  68.96, "lon":   33.09, "country": "Russia" ,    "name": "Murmansk" },
+    { "cap": true,  "pop":  1.65, "lat":  53.90, "lon":   27.58, "country": "Byelarus" ,  "name": "Minsk" },
+    { "cap": true,  "pop":  0.58, "lat":  54.69, "lon":   25.28, "country": "Lithuania" , "name": "Vilnius" },
+ // ...
+]
+```
+
+## コード スニペット
+以下のコードは、マップコンポーネント内の <ApiLink type="GeographicHighDensityScatterSeries" prefixed={true} suffix={true} label="IgxGeographicHighDensityScatterSeriesComponent" /> を、ロードされた JSON ファイルから作成された地理的位置を含むオブジェクトの配列にバインドします。
+
+```html
+<igx-geographic-map
+    #geoMap
+    height="100%"
+    width="100%"
+    zoomable="true">
+</igx-geographic-map>
+```
+
+```ts
+var map = this.geoMap;
+var url = "https://static.infragistics.com/xplatform/data/WorldCities.json";
+fetch(url)
+    .then((response) => response.json())
+    .then((data: any[]) => {
+        var geoLocations: any[] = [];
+        // parsing JSON data and using only cities that are capitals
+        for (var item of data) {
+            if (!item.cap) continue;
+            // the series binds to member names, so each item is projected onto them --
+            // the shape the other platforms give a type of its own
+            geoLocations.push({
+                latitude: item.lat,
+                longitude: item.lon,
+                population: item.pop,
+                city: item.name,
+                country: item.country
+            });
+        }
+        var series = new IgxGeographicSymbolSeriesComponent();
+        series.dataSource = geoLocations;
+        series.latitudeMemberPath = "latitude";
+        series.longitudeMemberPath = "longitude";
+        series.markerBrush = "rgba(255, 255, 255, 1.0)";
+        series.markerOutline = "rgba(135, 5, 255, 1.0)";
+        series.markerThickness = 1;
+        series.markerType = MarkerType.Circle;
+        map.series.add(series);
+    });
+```
+
+## API リファレンス
+
+<ApiLink type="GeographicHighDensityScatterSeries" prefixed={true} suffix={true} label="IgxGeographicHighDensityScatterSeriesComponent" />
+<ApiLink type="GeographicSymbolSeries" prefixed={true} suffix={true} label="IgxGeographicSymbolSeriesComponent" />
+<ApiLink type="GeographicMap" prefixed={true} suffix={true} label="IgxGeographicMapComponent" />
+<ApiLink type="GeographicSymbolSeries" prefixed={true} suffix={true} member="dataSource" label="dataSource" />
+<ApiLink type="GeographicSymbolSeries" prefixed={true} suffix={true} member="latitudeMemberPath" label="latitudeMemberPath" />
+<ApiLink type="GeographicSymbolSeries" prefixed={true} suffix={true} member="longitudeMemberPath" label="longitudeMemberPath" />

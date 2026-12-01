@@ -1,0 +1,456 @@
+---
+title: "Angular Icon コンポーネント"
+description: "Ignite UI for Angular Icon は、カスタム SVG アイコンを含む登録済みのアイコン セットから名前付きアイコンを表示し、テーマベースのサイズとカスタム カラーをサポートします。"
+keywords: "Angular Icon, Ignite UI for Angular, SVG アイコン, アイコン セット"
+license: MIT
+last_updated: "2026-10-06"
+relatedComponents: ["IconButton"]
+mentionedTypes: ["Icon"]
+_language: ja
+llms:
+  description: "Ignite UI for Angular Icon は、カスタム SVG アイコンのコレクションなどの登録済みアイコン セットから、名前付きアイコンを表示するコンポーネントです。"
+---
+import Sample from 'igniteui-astro-components/components/mdx/Sample.astro';
+import ApiLink from 'igniteui-astro-components/components/mdx/ApiLink.astro';
+import Anatomy from 'igniteui-astro-components/components/mdx/Anatomy.astro';
+import Faq from 'igniteui-astro-components/components/mdx/Faq.astro';
+import FaqItem from 'igniteui-astro-components/components/mdx/FaqItem.astro';
+import { Image } from 'astro:assets';
+import iconAnatomy from '@xplat-images/anatomy-content-light/icon-lt-a.png';
+import iconDo from '@xplat-images/icon/icon-do.png';
+import iconDoNot from '@xplat-images/icon/icon-do-not.png';
+
+# Icon (アイコン)
+
+Ignite UI for Angular Icon は、カスタム SVG アイコンのコレクションなどの登録済みアイコン セットから、名前付きアイコンを表示するコンポーネントです。
+
+既定では、Angular Icon は Material Icons のリガチャを表示します。SVG アイコンやその他のアイコン フォントを `IgxIconService` で登録すると、同じ方法で使用できます。
+
+## ライブ デモ
+
+<Sample src="/data-display/icon-overview" showThemePicker height={400} noBorder={false} spacing="md" alt="Angular Icon example in a navigation menu with Home, Inbox, Reports, Settings, and Support items" />
+
+## 構造
+
+アイコンは、コマンド、デバイス、ディレクトリ、または一般的なアクションを表すシンボルです。
+
+<Anatomy
+  class="icon-anatomy"
+  name="Icon"
+  description="Icon コンポーネントは、登録済みのアイコン セットから 1 つのグリフを描画します。"
+  src={iconAnatomy.src}
+  alt="アイコン グリフを示す Icon の構造"
+/>
+
+<style>{`
+  .icon-anatomy {
+    --igd-anatomy-padding: 64px 32px;
+  }
+
+  .icon-anatomy .igd-anatomy__image {
+    max-width: 94.5px;
+  }
+`}</style>
+
+<span class="ig-typography__body-2" style="display: block; margin-bottom: 24px;"><strong>1. アイコン:</strong> アクション、オブジェクト、またはアイデアを表すために使用される視覚的なシンボル</span>
+
+`igx-icon` 要素は、アイコン ファミリのタイプに応じて、次のいずれかを描画します:
+
+```text
+igx-icon.igx-icon[aria-hidden="true"]   // host - also carries the family class, e.g. .material-icons
+├─ ligature text                        // `liga` family - the icon name, e.g. home
+├─ div > svg                            // SVG icon registered with IgxIconService
+└─ ng-content                           // projected ligature text when `name` isn't set
+```
+
+`font` ファミリの場合、ホスト上のクラスがグリフを描画し、要素にはコンテンツがありません。
+
+## はじめに
+
+Angular Icon を使用するには、基本的なプロジェクト設定について [Ignite UI for Angular 作業の開始](../general/getting-started.mdx)トピックに従い、対象プラットフォームのコンポーネントを追加します。
+
+プロジェクトで Ignite UI for Angular をまだ使用していない場合は、`ng add igniteui-angular` を実行します。次に、スタンドアロンの <ApiLink pkg="core" type="Icon" /> をインポートし、コンポーネントの `imports` に追加します:
+
+```ts
+import { Component } from '@angular/core';
+import { IgxIconComponent } from 'igniteui-angular/icon';
+
+@Component({
+    selector: 'app-home',
+    template: '<igx-icon name="home"></igx-icon>',
+    imports: [IgxIconComponent]
+})
+export class HomeComponent {}
+```
+
+`home` という名前は Material Icons のリガチャであるため、Material Icons フォントが読み込まれるとすぐにアイコンが表示されます。
+
+## 使用方法
+
+Angular Icon を使用して、ラベル、ボタン、リスト項目、ナビゲーションにわかりやすいシンボルを追加したり、ステータスをひと目で示したりします。
+
+### 名前とファミリ
+
+Angular Icon は、その <ApiLink pkg="core" type="Icon" member="name" label="name" /> を <ApiLink pkg="core" type="Icon" member="family" label="family" /> 内で検索します。既定の `material` ファミリは Material Icons のリガチャを表示するため、名前は `home` や `favorite` などのリガチャです:
+
+```html
+<igx-icon name="home"></igx-icon>
+<igx-icon name="favorite"></igx-icon>
+```
+
+リガチャをコンテンツとして投影することもできます:
+
+```html
+<igx-icon>bluetooth</igx-icon>
+```
+
+### SVG アイコン
+
+SVG アイコンを <ApiLink pkg="core" type="IconService" /> で登録し、アイコンに名前とファミリを設定します。<ApiLink pkg="core" type="IconService" member="addSvgIcon" label="addSvgIcon" /> メソッドは URL から SVG ファイルを取得し、<ApiLink pkg="core" type="IconService" member="addSvgIconFromText" label="addSvgIconFromText" /> は SVG マークアップを登録します:
+
+```ts
+import { Component, OnInit, inject } from '@angular/core';
+import { IgxIconComponent, IgxIconService } from 'igniteui-angular/icon';
+
+const searchIcon =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>';
+
+@Component({
+    selector: 'app-filter-icons',
+    template: `
+        <igx-icon name="contains" family="filter-icons"></igx-icon>
+        <igx-icon name="search" family="filter-icons"></igx-icon>
+    `,
+    imports: [IgxIconComponent]
+})
+export class FilterIconsComponent implements OnInit {
+    private iconService = inject(IgxIconService);
+
+    public ngOnInit() {
+        this.iconService.addSvgIcon('contains', 'assets/images/svg/contains.svg', 'filter-icons');
+        this.iconService.addSvgIconFromText('search', searchIcon, 'filter-icons');
+    }
+}
+```
+
+SVG アイコンとリガチャが同じ名前とファミリを共有している場合、アイコンは SVG を表示します。
+
+### フォント ファミリ
+
+<ApiLink pkg="core" type="IconService" member="setFamily" label="setFamily" /> を使用して、[Material Symbols](https://fonts.google.com/icons) などの別のアイコン フォントをファミリとして追加します。最初にフォントのスタイルシートを読み込みます:
+
+```html
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+```
+
+ファミリ名をフォントの CSS クラスにマップし、そのタイプを `liga` に設定します:
+
+```ts
+this.iconService.setFamily('material-symbols', { className: 'material-symbols-outlined', type: 'liga' });
+```
+
+次に、アイコンにファミリを設定します。Material Symbols はバリアブル フォントであるため、塗りつぶしや太さなどの設定を調整できます:
+
+```html
+<igx-icon family="material-symbols" name="diamond" class="custom-icon"></igx-icon>
+```
+
+```scss
+.custom-icon {
+  font-variation-settings: "FILL" 0, "wght" 200, "GRAD" 0, "opsz" 40;
+}
+```
+
+`font` タイプのファミリ、名前のプレフィックス、アイコン参照については、[Icon Service](../icon-service.mdx) トピックを参照してください。
+
+### サイズ
+
+Angular Icon は、テーマの小、中、大のサイズ プリセットをサポートし、既定では大のプリセットを使用します。`--ig-size` CSS 変数を `--ig-size-small`、`--ig-size-medium`、または `--ig-size-large` に設定して、プリセットを選択します:
+
+```css
+.small {
+  --ig-size: var(--ig-size-small);
+}
+
+.medium {
+  --ig-size: var(--ig-size-medium);
+}
+```
+
+```html
+<igx-icon class="small" name="build"></igx-icon>
+```
+
+プリセット以外のサイズには、アイコンに `--size` を設定します。コンテナー内のすべてのアイコンのサイズを変更するには、コンテナーに `--ig-icon-size` を設定します:
+
+```css
+.custom-size {
+  --size: 56px;
+}
+
+.toolbar {
+  --ig-icon-size: 2rem;
+}
+```
+
+<Sample src="/data-display/icon-size" showThemePicker height={200} noBorder={false} spacing="md" alt="Angular Icon size example" />
+
+### アクティブ (Active)
+
+<ApiLink pkg="core" type="Icon" member="active" label="active" /> を `false` に設定すると、アイコンが非アクティブとして表示されます。非アクティブなアイコンは、テーマの無効状態の色を使用し、不透明度を下げて表示されます:
+
+```html
+<igx-icon name="volume_off" [active]="false"></igx-icon>
+```
+
+### アクセシブルな名前
+
+装飾的なアイコンは支援技術から隠し、それ自体で意味を伝えるアイコンには、その意味を説明するアクセシブルな名前を付けます。
+
+Angular Icon は、<ApiLink pkg="core" type="Icon" member="ariaHidden" label="ariaHidden" /> 入力が `aria-hidden="true"` を設定するため、既定では支援技術から隠されます。意味を伝えるアイコンを公開するには、`ariaHidden` を `false` に設定し、`img` ロールと `aria-label` を追加します:
+
+```html
+<igx-icon name="warning" [ariaHidden]="false" role="img" aria-label="Warning"></igx-icon>
+```
+
+### 使用すべき場合と使用すべきでない場合
+
+背景との十分なコントラストを確保するようにアイコンの色を慎重に選択し、同じ色の類似した濃淡や、色収差を生じさせる組み合わせは避けてください。
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 24px 0 16px;">
+  <Image src={iconDo} alt="青い背景に対して強いコントラストを持つ、白いベルとオレンジの歯車のアイコン" class="responsive-img" style="display: block; width: 100%; height: auto;" />
+  <Image src={iconDoNot} alt="青い背景に対して弱いコントラストの、水色のベルと濃いオレンジの歯車のアイコン" class="responsive-img" style="display: block; width: 100%; height: auto;" />
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 32px;">
+  <div>
+    <p style="color: #258b3b; font-weight: 600; margin: 0 0 8px;">推奨</p>
+    <p style="margin: 0;">背景に対して強いコントラストを持つアイコンの色を選択します。</p>
+  </div>
+  <div>
+    <p style="color: #e40046; font-weight: 600; margin: 0 0 8px;">非推奨</p>
+    <p style="margin: 0;">背景に似た濃淡や、色収差を引き起こす色の組み合わせは避けます。</p>
+  </div>
+</div>
+
+## プロパティ
+
+Angular Icon は次のプロパティを公開します。完全な型定義については、API リファレンスを参照してください。
+
+| 名前 | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| <ApiLink pkg="core" type="Icon" member="name" label="name" /> | `string` | — | アイコンの名前。リガチャ ファミリの場合、名前はリガチャです。 |
+| <ApiLink pkg="core" type="Icon" member="family" label="family" /> | `string` | `material` | 名前を検索するアイコン ファミリ。 |
+| <ApiLink pkg="core" type="Icon" member="active" label="active" /> | `boolean` | `true` | アイコンがアクティブかどうか。非アクティブなアイコンはテーマの無効状態の色を使用します。 |
+| <ApiLink pkg="core" type="Icon" member="ariaHidden" label="ariaHidden" /> | `boolean` | `true` | アイコンの `aria-hidden` 属性の値。 |
+
+## メソッド
+
+Angular Icon は、次の API で登録したアイコンを描画します。
+
+アプリケーション ルートで提供される <ApiLink pkg="core" type="IconService" /> の次のメソッドで、アイコンとファミリを登録します。
+
+| メソッド | 説明 |
+| --- | --- |
+| <ApiLink pkg="core" type="IconService" member="addSvgIcon" label="addSvgIcon" /> | `HttpClient` を通じて SVG ファイルを取得し、ファミリ内に名前でキャッシュします。 |
+| <ApiLink pkg="core" type="IconService" member="addSvgIconFromText" label="addSvgIconFromText" /> | SVG マークアップをファミリ内に名前でキャッシュします。 |
+| <ApiLink pkg="core" type="IconService" member="setFamily" label="setFamily" /> | ファミリ名を、CSS クラス、アイコン タイプ (`liga`、`font`、または `svg`)、およびオプションの名前プレフィックスに関連付けます。 |
+| <ApiLink pkg="core" type="IconService" member="setIconRef" label="setIconRef" /> | ファミリ内のアイコン名を、別のアイコンに関連付けます。 |
+| <ApiLink pkg="core" type="IconService" member="addIconRef" label="addIconRef" /> | 名前に参照がまだない場合にのみ、ファミリ内のアイコン名を別のアイコンに関連付けます。 |
+
+## スタイル設定
+
+Angular Icon は、既定では周囲のテキストの色を使用します。次の CSS 変数で、色とサイズを変更します:
+
+| 変数 | 変更内容 |
+| --- | --- |
+| `--ig-icon-color` | アイコンの色。アイコンに設定するか、コンテナーに設定して内部のすべてのアイコンの色を変更します。 |
+| `--ig-icon-size` | アイコンのサイズ。アイコンに設定するか、コンテナーに設定して内部のすべてのアイコンのサイズを変更します。 |
+| `--size` | 設定したアイコンのサイズ。 |
+| `--ig-size` | サイズ プリセット: `--ig-size-small`、`--ig-size-medium`、または `--ig-size-large`。 |
+| `--ig-icon-disabled-color` | 非アクティブなアイコンの色。 |
+
+### Sass テーマ
+
+<ApiLink kind="sass" module="themes" type="function-icon-theme" label="icon-theme" code={true} /> 関数でテーマを作成し、`tokens()` ミックスインで含めます。この関数は `$color`、`$size`、および `$disabled-color` パラメーターを受け入れ、ミックスインは、含めたスコープ内で対応する `--ig-icon-*` 変数を出力します。
+
+```scss
+@use "igniteui-angular/theming" as *;
+
+$custom-icon-theme: icon-theme(
+  $color: #1481b8,
+  $disabled-color: #494949
+);
+
+:host {
+  @include tokens($custom-icon-theme);
+}
+```
+
+### CSS 変数
+
+Sass ビルドの手順なしでローカルにスタイルを設定する必要がある場合は、アイコンまたはコンテナーに色とサイズを設定します:
+
+```html
+<igx-icon name="home" [style.color]="'#e41c77'"></igx-icon>
+```
+
+```css
+.toolbar {
+  --ig-icon-color: var(--ig-primary-500);
+}
+```
+
+<Sample src="/data-display/icon-styling" height={300} noBackground={false} noBorder={false} spacing="md" alt="Angular Icon styling example with colored icons in buttons and in a toolbar of icon buttons" />
+
+### Tailwind によるスタイル設定
+
+`igniteui-theming` のカスタム Tailwind ユーティリティ クラスで Angular Icon のスタイルを設定できます。最初に[Tailwind をセットアップ](../themes/misc/tailwind-classes.mdx)してから、グローバル スタイルシートで Ignite UI ユーティリティをインポートします:
+
+```css
+@import "tailwindcss";
+@import "igniteui-theming/tailwind/utilities/material.css";
+```
+
+対応するテーマには `light-icon` または `dark-icon` クラスを使用し、生成された CSS 変数を任意のプロパティでオーバーライドします:
+
+```html
+<igx-icon name="person" class="!light-icon ![--color:#7B9E89] ![--size:48px]"></igx-icon>
+```
+
+感嘆符 (`!`) は、Tailwind ユーティリティが Icon の既定のテーマ スタイルより優先されるようにします。
+
+<Sample src="/data-display/icon-tailwind-styling" height={400} noBackground={false} noBorder={false} spacing="md" alt="Angular Icon Tailwind styling example" />
+
+## アクセシビリティ
+
+Angular Icon は、近くのコンテンツを装飾するか、それ自体で意味を伝える、対話型ではない視覚要素です。
+
+### キーボード操作
+
+Angular Icon はフォーカスを受け取らず、キーボード操作はありません。`tabindex` を設定せず、キーボード イベントやポインター イベントを処理しません。ユーザーがキーボードでアイコンを操作する必要がある場合は、[Icon Button](../icon-button.mdx) を使用します。
+
+| キー | アクション |
+| --- | --- |
+| n/a | Icon はキーボードで操作できません。 |
+
+### スクリーン リーダー / ARIA
+
+Angular Icon は、それ自体では何もアナウンスしません。支援技術が報告する内容は、アイコンのアクセシブルな名前によって決まります:
+
+- アイコンは、`ariaHidden` 入力を通じて既定で `aria-hidden="true"` を設定するため、支援技術はアイコンを無視します。`aria-label` だけでは、隠されたアイコンは公開されません。
+- アイコンはロールを設定しません。ロールとラベルなしで `ariaHidden` を `false` に設定すると、スクリーン リーダーはリガチャ アイコンを `home` などのテキストとして読み上げます。
+- 意味を伝えるアイコンを公開するには、`ariaHidden` を `false` に設定し、`img` ロールと `aria-label` を追加します。
+- `active` 入力はスタイルのみを変更します。非アクティブな状態は支援技術に公開されません。
+
+### アクセシビリティ準拠
+
+Infragistics は、Ignite UI for Angular のアクセシビリティ サポートを、Section 508 および WCAG 2.1 ガイドライン領域について、[アクセシビリティ準拠](../interactivity/accessibility-compliance.mdx)トピックで文書化しています。
+
+| 基準 | コンポーネントの準拠方法 |
+| --- | --- |
+| [1.1.1 非テキスト コンテンツ](https://www.w3.org/WAI/WCAG21/Understanding/non-text-content) | アイコンは既定で支援技術から隠されるため、装飾的なアイコンは無視でき、公開する場合は、設定した `aria-label` を代替テキストとして使用します。 |
+
+ユーザー側の責任:
+
+- それ自体で意味を伝えるすべてのアイコンにアクセシブルな名前を付け、装飾的なアイコンは隠したままにします。[アクセシブルな名前](#アクセシブルな名前)を参照してください。
+- 情報を伝えるアイコンと背景の間で、特にテーマの色をオーバーライドする場合は、[1.4.11 非テキストのコントラスト](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast)が要求する 3:1 以上のコントラスト比を維持します。
+- ユーザーが操作するアクションには、Icon ではなく Icon Button を使用します。
+- [1.4.1 色の使用](https://www.w3.org/WAI/WCAG21/Understanding/use-of-color)が要求するように、非アクティブなスタイルだけに依存して状態を伝えないでください。状態をテキストまたはアクセシブルな名前で記述します。
+
+## トラブルシューティング
+
+Angular Icon が表示されない場合や、期待どおりに表示されない場合は、次の回答を参照してください。
+
+### アイコンが空なのはなぜですか?
+
+次の原因を確認します:
+
+- リガチャ アイコンには、既定の `material` ファミリの Material Icons など、そのファミリのフォントが必要です。フォントのスタイルシートが読み込まれていることを確認します。
+- SVG アイコンには、登録と同じ名前とファミリが必要です。
+- `addSvgIcon` がファイルを取得するには `HttpClient` が必要です。失敗したリクエストがないかネットワーク パネルを確認します。
+- サービスは SVG アイコンをブラウザーでのみキャッシュするため、サーバー側レンダリング中は SVG アイコンが表示されません。
+
+### SVG アイコンにテーマの色が適用されないのはなぜですか?
+
+Angular Icon はルートの `<svg>` 要素に色を適用し、子要素はそれを塗りつぶしとして継承します。色がハードコードされている子要素は、その色を保持します:
+
+```html
+<svg viewBox="0 0 24 24">
+  <path fill="#050d42" d="..." />
+</svg>
+```
+
+子要素からハードコードされた色を削除するか、テーマがオーバーライドするルートの `<svg>` 要素に色を設定します。アイコンの一部を意図的に着色するには、`fill="var(--ig-primary-500)"` などのテーマ カラー変数を使用します。
+
+### アイコンにカーソルを合わせるとツールチップが表示されるのはなぜですか?
+
+ブラウザーは、SVG の `<title>` 要素をネイティブのツールチップとして表示します。
+
+`addSvgIcon` または `addSvgIconFromText` の `stripMeta` 引数に `true` を渡すと、キャッシュされた SVG から `<title>` 要素と `<desc>` 要素が削除されます:
+
+```ts
+this.iconService.addSvgIcon('contains', 'assets/images/svg/contains.svg', 'filter-icons', true);
+```
+
+### 既知の制限事項
+
+Angular Icon には次の制限事項があります:
+
+- Icon は対話型ではない視覚要素です。フォーカスを受け取らず、キーボード入力も処理しません。
+- テーマの色は、ルートの `<svg>` 要素と、その塗りつぶしを継承する子要素に適用されます。色がハードコードされている子要素は、その色を保持します。
+- Angular Icon には、右から左へのレイアウトでアイコンを反転するオプションがありません。
+
+## API リファレンス
+
+Angular Icon の API リファレンスには、対象プラットフォームの完全な API が記載されています。
+
+- <ApiLink pkg="core" type="Icon" />
+- <ApiLink pkg="core" type="IconService" />
+- <ApiLink kind="sass" module="themes" type="function-icon-theme" label="icon-theme" />
+
+## 依存関係
+
+Angular Icon が、テーマベースのサイズと色を適用するには、テーマ スタイルシートが必要です。フレームワーク固有のセットアップについては、[**作業の開始**](../general/getting-started.mdx)を参照してください。
+
+既定の `material` ファミリのリガチャ アイコンには Material Icons フォントも必要で、`addSvgIcon` には Angular の `HttpClient` が必要です。
+
+## その他のリソース
+
+次のリソースでは、Angular Icon に関するその他のガイダンスとプロジェクト サポートを提供しています:
+
+- [Icon - Design System Component](https://www.infragistics.com/products/indigo-design/help/components/icon)
+- [Ignite UI for Angular **フォーラム**](https://www.infragistics.com/community/forums/f/ignite-ui-for-angular)
+- [Ignite UI for Angular **GitHub**](https://github.com/IgniteUI/igniteui-angular)
+
+アイコン ファミリ、アイコン参照、および拡張 Material アイコン セットについては、[Icon Service](../icon-service.mdx) および [Material Icons Extended](../material-icons-extended.mdx) トピックを参照してください。
+
+## 関連コンポーネント
+
+Angular Icon は、他のコンポーネント内に表示されることがよくあります。アイコンがシンボルの表示以上のことを行う必要がある場合は、次のコンポーネントを使用します:
+
+- [Icon Button](../icon-button.mdx) - ユーザーがアイコンをクリックまたは押してアクションを実行する場合は、Icon Button を使用します。
+- [Avatar](./avatar.mdx) - アイコン、イニシャル、または画像で、人物やエンティティを表すには、Avatar を使用します。
+- [Badge](../inputs/badge.mdx) - 別の要素の横に短いステータスや数を表示するには、Badge を使用します。
+
+## FAQ
+
+これらの質問では、Angular Icon の一般的なセットアップ、アクセシビリティ、および使用シナリオについて説明します。
+
+<Faq>
+  <FaqItem question="Icon に Material Icons は含まれていますか?" indicatorPosition="end">
+    はい。Material Icons フォントが読み込まれている場合、Angular Icon は既定の `material` ファミリを通じて Material Icons のリガチャを表示します。`ng add igniteui-angular` コマンドがそのフォントを追加します。その他のアイコン フォントと SVG アイコンは、`IgxIconService` で登録します。
+  </FaqItem>
+  <FaqItem question="カスタム SVG アイコンを追加するにはどうすればよいですか?" indicatorPosition="end">
+    SVG を `IgxIconService` の `addSvgIcon` または `addSvgIconFromText` メソッドで登録し、Angular Icon に同じ `name` と `family` を設定します。サービスが SVG をキャッシュするため、その名前とファミリを持つすべての Angular Icon が SVG を表示します。
+  </FaqItem>
+  <FaqItem question="アイコンをスクリーン リーダーで利用できるようにするにはどうすればよいですか?" indicatorPosition="end">
+    Angular Icon は、`aria-hidden="true"` により、既定ではスクリーン リーダーから隠されます。それ自体で意味を伝えるアイコンには、`[ariaHidden]="false"` を設定し、`role="img"` を追加し、意味を説明する `aria-label` を追加します。
+  </FaqItem>
+  <FaqItem question="Icon をクリック可能にできますか?" indicatorPosition="end">
+    Angular Icon はフォーカスを受け取らず、キーボード入力も処理しないため、Icon にクリック ハンドラーを設定すると、キーボード ユーザーが除外されます。アクションには、フォーカス可能なボタン内にアイコンを配置する Angular Icon Button を使用します。
+  </FaqItem>
+  <FaqItem question="Icon は右から左へのレイアウトをサポートしていますか?" indicatorPosition="end">
+    Angular Icon には、アイコンを反転するオプションがありません。右から左へのレイアウトで方向を示すアイコンには、`arrow_forward` の代わりに `arrow_back` など、読み順の方向を指すアイコンを使用します。
+  </FaqItem>
+</Faq>

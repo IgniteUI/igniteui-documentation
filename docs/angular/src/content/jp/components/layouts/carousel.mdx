@@ -1,0 +1,503 @@
+---
+title: "Carousel"
+description: "Ignite UI for Angular Carousel コンポーネントを使用して、ナビゲーション、インジケーター、アニメーション、自動トランジションを備えたスライド ベースのコンテンツを表示します。"
+keywords: "Ignite UI for Angular, UI controls, Angular widgets, web widgets, UI widgets, Angular, Native Angular Components Suite, Native Angular Controls, Native Angular Components Library, Angular Carousel component, Angular Carousel control"
+license: MIT
+mentionedTypes: ["Carousel", "CarouselSlide", "CarouselIndicator", "Icon", "Input", "Button"]
+relatedComponents: ["Tabs", "Stepper"]
+last_updated: "2026-08-17"
+_language: ja
+llms:
+  description: "Ignite UI for Angular Carousel は、ナビゲーション コントロールとインジケーターを使用して画像、カード、その他のコンテンツを表示するためのスライド ベースのレイアウト コンポーネントです。"
+---
+import DocsAside from 'igniteui-astro-components/components/mdx/DocsAside.astro';
+import Sample from 'igniteui-astro-components/components/mdx/Sample.astro';
+import Anatomy from 'igniteui-astro-components/components/mdx/Anatomy.astro';
+import ApiLink from 'igniteui-astro-components/components/mdx/ApiLink.astro';
+import Faq from 'igniteui-astro-components/components/mdx/Faq.astro';
+import FaqItem from 'igniteui-astro-components/components/mdx/FaqItem.astro';
+import { Image } from 'astro:assets';
+import carouselAnatomy from '@xplat-images/anatomy-content-light/carousel-lt-a.png';
+import carouselDo1 from '@xplat-images/carousel/carousel_do1.png';
+import carouselDo1_2x from '@xplat-images/carousel/carousel_do1@2x.png';
+import carouselDo2 from '@xplat-images/carousel/carousel_do2.png';
+import carouselDo2_2x from '@xplat-images/carousel/carousel_do2@2x.png';
+import carouselDoNot1 from '@xplat-images/carousel/carousel_do_not1.png';
+import carouselDoNot1_2x from '@xplat-images/carousel/carousel_do_not1@2x.png';
+import carouselDoNot2 from '@xplat-images/carousel/carousel_do_not2.png';
+import carouselDoNot2_2x from '@xplat-images/carousel/carousel_do_not2@2x.png';
+
+# Carousel (カルーセル) コンポーネント
+
+Ignite UI for Angular Carousel は、画像、カード、その他のコンテンツをナビゲーション コントロールとインジケーターとともに表示するためのスライド ベースのレイアウト コンポーネントです。
+
+関連する少数のスライドをユーザーが 1 枚ずつ閲覧する場合は、Carousel を使用します。必要に応じて、アニメーション、カスタム ナビゲーション、自動トランジションを追加できます。
+
+## ライブ デモ
+
+<Sample src="/layouts/carousel-overview-sample" showThemePicker height={500} noBackground={true} noBorder={true} alt="Angular Carousel overview example" />
+
+## 構造
+
+Carousel コンポーネントは、ホスト要素、投影されたスライド、ナビゲーション コントロール、およびアクティブなスライドを選択するインジケーターで構成されます。
+
+<Anatomy
+  class="carousel-anatomy"
+  name="Angular Carousel の構造"
+  description="カルーセルの構造は、スライド領域、ナビゲーション コントロール、およびインジケーターにラベルを付けます。"
+  src={carouselAnatomy.src}
+  alt="Angular Carousel の構造: スライド領域、ナビゲーション コントロール、およびインジケーター"
+/>
+
+<style>{`
+  .carousel-anatomy {
+    --igd-anatomy-padding: 48px 32px;
+  }
+
+  .carousel-anatomy .igd-anatomy__image {
+    max-width: 420px;
+  }
+`}</style>
+
+<span class="ig-typography__body-2" style="display: block; margin-bottom: 24px;"><strong>1. スライド:</strong> Carousel 内を循環するコンテンツ パネルで、それぞれが画像、テキスト、またはメディアを表示します。<br />
+<strong>2. ナビゲーション アイコン ボタン:</strong> 前後のスライドに移動します。<br />
+<strong>3. インジケーター:</strong> スライドの総数を表示し、現在アクティブなスライドを強調表示します。</span>
+
+```text
+igx-carousel                     // ホスト - スライド、ナビゲーション、インジケーターを調整します
+|- igx-slide                      // スライド アイテム
+|- ng-template[igxCarouselIndicator]   // 任意のカスタム インジケーター テンプレート
+|- ng-template[igxCarouselPrevButton]  // 前へ移動するナビゲーションの任意のテンプレート
+`- ng-template[igxCarouselNextButton]  // 次へ移動するナビゲーションの任意のテンプレート
+```
+
+## 作業の開始
+
+Angular Carousel では、スライドを宣言する前に、Carousel コンポーネント、Slide コンポーネント、テーマ スタイルシートを用意しておく必要があります。
+
+Carousel をアプリケーションに追加する前に、[作業の開始](../general/getting-started.mdx)トピックで Ignite UI for Angular をインストールし、テーマを構成してください。
+
+Carousel ディレクティブと Ignite UI テーマ スタイルシートをインポートします。
+
+```ts
+import { Component } from '@angular/core';
+import { IGX_CAROUSEL_DIRECTIVES } from 'igniteui-angular/carousel';
+
+@Component({
+    selector: 'app-carousel-sample',
+    imports: [IGX_CAROUSEL_DIRECTIVES],
+    template: `
+        <igx-carousel>
+            <igx-slide>
+                <img src="assets/images/carousel/ignite-ui-angular-indigo-design.png" alt="Ignite UI Indigo Design" />
+            </igx-slide>
+        </igx-carousel>
+    `,
+})
+export class CarouselSampleComponent {}
+```
+
+## 使用方法
+
+Angular Carousel は、ホスト内に Slide コンポーネントを配置し、レイアウトに必要なナビゲーション、インジケーター、トランジション動作を有効にすることで構成します。
+
+### スライド
+
+<ApiLink pkg="core" type="Carousel" /> セレクターを使用してスライドをラップします。スライドには画像、テキスト、フォーム、その他のコンポーネントを含めることができます。
+
+```html
+<igx-carousel>
+    <igx-slide>
+        <img src="assets/images/carousel/ignite-ui-angular-indigo-design.png" alt="Ignite UI Indigo Design" />
+    </igx-slide>
+    <igx-slide>
+        <img src="assets/images/carousel/slider-image-chart.png" alt="Chart preview" />
+    </igx-slide>
+    <igx-slide>
+        <img src="assets/images/carousel/ignite-ui-angular-charts.png" alt="Ignite UI Charts" />
+    </igx-slide>
+</igx-carousel>
+```
+
+### アクティブなスライド
+
+Carousel のレンダリング時に選択するスライドに <ApiLink type="Slide" member="active" label="active" /> 入力を設定します。
+
+```html
+<igx-carousel>
+    <igx-slide>
+        ...
+    </igx-slide>
+    <igx-slide [active]="true">
+        ...
+    </igx-slide>
+</igx-carousel>
+```
+
+<DocsAside type="info">
+アクティブなスライドが設定されていない場合、最初のスライドがデフォルトでアクティブになります。初期レンダリングまたはその後の更新時に複数のスライドがアクティブになっている場合は、アクティブに設定されたスライドのうち最後のものが使用されます。
+</DocsAside>
+
+### 構成
+
+ループ、インジケーターの配置、ナビゲーションの表示、方向を制御するには、Carousel の構成プロパティを使用します。
+
+<Sample src="/layouts/carousel-configuration-sample" showThemePicker height={460} noBackground={false} alt="Angular Carousel configuration example" />
+
+<ApiLink type="Carousel" member="loop" label="loop" /> 入力を使用して、最後のスライドから最初のスライドへ、または最初のスライドから最後のスライドへループするかどうかを制御します。
+
+```html
+<igx-carousel [loop]="false">
+    ...
+</igx-carousel>
+```
+
+<ApiLink pkg="core" type="Carousel" member="indicatorsOrientation" label="indicatorsOrientation" /> プロパティを使用して、インジケーターの配置位置を変更します。
+
+```html
+<igx-carousel indicatorsOrientation="start">
+    ...
+</igx-carousel>
+```
+
+インジケーターを非表示にするには <ApiLink type="Carousel" member="indicators" label="indicators" /> を使用し、ナビゲーション ボタンを非表示にするには <ApiLink type="Carousel" member="navigation" label="navigation" /> を使用します。
+
+```html
+<igx-carousel [navigation]="false" [indicators]="false">
+    ...
+</igx-carousel>
+```
+
+Carousel を垂直モードで表示するには、<ApiLink pkg="core" type="Carousel" member="vertical" label="vertical" /> プロパティを使用します。
+
+```html
+<igx-carousel [vertical]="true">
+    ...
+</igx-carousel>
+```
+
+### カスタム インジケーター
+
+デフォルトのインジケーター コンテンツを置き換えるには、<ApiLink type="CarouselIndicatorDirective" /> テンプレート ディレクティブを使用します。
+
+```html
+<igx-carousel>
+    <ng-template igxCarouselIndicator let-slide>
+        <div [ngClass]="{ selected: slide.current === current }"></div>
+    </ng-template>
+    <igx-slide>
+        <img src="assets/images/carousel/ignite-ui-angular-indigo-design.png" alt="Ignite UI Indigo Design" />
+    </igx-slide>
+    <igx-slide>
+        <img src="assets/images/carousel/slider-image-chart.png" alt="Chart preview" />
+    </igx-slide>
+</igx-carousel>
+```
+
+### カスタム ナビゲーション ボタン
+
+カスタム ナビゲーション ボタンのコンテンツを指定するには、<ApiLink type="CarouselPrevButtonDirective" /> と <ApiLink type="CarouselNextButtonDirective" /> テンプレート ディレクティブを使用します。
+
+```html
+<igx-carousel>
+    <ng-template igxCarouselPrevButton let-disabled>
+        <button igxButton="fab" igxRipple="white" [disabled]="disabled">
+            <igx-icon fontSet="material">navigate_before</igx-icon>
+        </button>
+    </ng-template>
+    <ng-template igxCarouselNextButton let-disabled>
+        <button igxButton="fab" igxRipple="white" [disabled]="disabled">
+            <igx-icon fontSet="material">navigate_next</igx-icon>
+        </button>
+    </ng-template>
+    ...
+</igx-carousel>
+```
+
+デフォルトのナビゲーション コントロールがデザインに合わない場合は、これらのテンプレートにテキスト、SVG、または <ApiLink type="Icon" /> コンテンツを使用してください。
+
+### スライドのコンテンツ
+
+Carousel の各ステップでより充実したコンテンツが必要な場合は、スライド内にフォーム、画像、その他のコンポーネントを配置します。
+
+```html
+<igx-carousel>
+    <igx-slide>
+        <div>
+            <img src="assets/images/svg/carousel/SignUp.svg" alt="Sign up" />
+            <form>
+                <igx-input-group>
+                    <igx-prefix>
+                        <igx-icon>person</igx-icon>
+                    </igx-prefix>
+                    <input igxInput type="text" placeholder="Username" />
+                </igx-input-group>
+                <igx-input-group>
+                    <igx-prefix>
+                        <igx-icon>password</igx-icon>
+                    </igx-prefix>
+                    <input igxInput type="password" placeholder="Password" />
+                </igx-input-group>
+                <button igxButton="contained" type="reset">Sign In</button>
+            </form>
+        </div>
+    </igx-slide>
+</igx-carousel>
+```
+
+<Sample src="/layouts/carousel-components-sample" showThemePicker height={500} noBackground={false} alt="Angular Carousel with components example" />
+
+### アニメーション
+
+スライド遷移アニメーションを変更するには、<ApiLink pkg="core" type="Carousel" member="animationType" label="animationType" /> プロパティを設定します。
+
+```html
+<igx-carousel animationType="fade">
+    ...
+</igx-carousel>
+```
+
+<ApiLink pkg="core" type="Carousel" member="animationType" label="animationType" /> プロパティを `none` に設定すると、アニメーションが無効になります。
+
+<Sample src="/layouts/carousel-animations" showThemePicker height={460} noBackground={false} alt="Angular Carousel animations example" />
+
+### タッチ ジェスチャー
+
+設定されたスライド遷移をスワイプ ナビゲーションに反映させる必要がある場合は、タッチ対応デバイスで Carousel を使用します。
+
+パン ジェスチャーを無効にする必要がある場合は、<ApiLink type="Carousel" member="gesturesSupport" label="gesturesSupport" /> 入力を `false` に設定します。
+
+```html
+<igx-carousel [gesturesSupport]="false">
+    ...
+</igx-carousel>
+```
+
+### 自動トランジション
+
+自動スライドショーを作成するには <ApiLink type="Carousel" member="interval" label="interval" /> 入力を設定し、操作時にトランジションを一時停止させたくない場合は <ApiLink type="Carousel" member="pause" label="pause" /> を `false` に設定します。
+
+```html
+<igx-carousel [interval]="2000" [pause]="false">
+    ...
+</igx-carousel>
+```
+
+<DocsAside type="info">
+Carousel のコンテンツにマウスを乗せるか、キーボード フォーカスを Carousel のコンテンツに移動すると、自動トランジションが一時停止します。ポインターまたはキーボード フォーカスが Carousel から離れると、自動トランジションが再開します。
+</DocsAside>
+
+### サムネイル インジケーター
+
+インジケーターで対応するスライドをプレビューする場合は、<ApiLink type="CarouselIndicatorDirective" /> テンプレート ディレクティブを使用して、各インジケーターにサムネイル画像を表示します。
+
+```html
+<igx-carousel [navigation]="false" [pause]="false" [interval]="2000" [vertical]="true" animationType="fade">
+    <ng-template igxCarouselIndicator let-slide>
+        <img
+            [class.blurred]="!slide.active"
+            [src]="slides[slide.index].thumbnail"
+            [alt]="slides[slide.index].alt + ' thumbnail'"
+            width="50"
+            height="60" />
+    </ng-template>
+
+    @for (slide of slides; track slide.image) {
+        <igx-slide>
+            <img class="slide-image" [src]="slide.image" [alt]="slide.alt" />
+        </igx-slide>
+    }
+</igx-carousel>
+```
+
+<Sample src="/layouts/carousel-thumbnail" showThemePicker height={470} noBackground={false} alt="Angular Carousel thumbnail indicators example" />
+
+### 使用すべき場合と使用すべきでない場合
+
+**使用すべき場合:** 関連する画像や複数種類のコンテンツを含む少数のスライドを、ユーザーが 1 枚ずつ閲覧できるように表示する必要がある場合に Carousel を使用します。
+
+**使用すべきでない場合:** プライマリ ナビゲーション、長い連続的なワークフロー、またはユーザーが並べて比較する必要があるコンテンツには Carousel を使用しないでください。名前付きセクションを切り替えるには [Tabs](../tabs.mdx) を、ガイド付きの連続タスクには [Stepper](../stepper.mdx) を使用してください。
+
+<div class="table-responsive">
+<table class="table" style="width: 100%; table-layout: fixed; border-collapse: collapse; border: 1px solid #d3d3d3; margin-bottom: 24px;">
+<thead>
+<tr>
+<th style="width: 50%; background-color: #d3d3d3; text-align: left; padding: 16px 20px; font-size: 18px; font-weight: 500;">使用すべき</th>
+<th style="width: 50%; background-color: #d3d3d3; text-align: left; padding: 16px 20px; font-size: 18px; font-weight: 500;">使用すべきでない</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border: 1px solid #d3d3d3; padding: 16px 20px;"><Image src={carouselDo1} srcset={`${carouselDo1.src} 1x, ${carouselDo1_2x.src} 2x`} alt="Angular Carousel do guidance" class="responsive-img" style="display: block; width: 100%; max-width: 100%; height: auto;" /></td>
+<td style="border: 1px solid #d3d3d3; padding: 16px 20px;"><Image src={carouselDoNot1} srcset={`${carouselDoNot1.src} 1x, ${carouselDoNot1_2x.src} 2x`} alt="Angular Carousel don't guidance" class="responsive-img" style="display: block; width: 100%; max-width: 100%; height: auto;" /></td>
+</tr>
+<tr>
+<td style="border: 1px solid #d3d3d3; padding: 16px 20px;"><Image src={carouselDo2} srcset={`${carouselDo2.src} 1x, ${carouselDo2_2x.src} 2x`} alt="Angular Carousel do guidance with visual slides" class="responsive-img" style="display: block; width: 100%; max-width: 100%; height: auto;" /></td>
+<td style="border: 1px solid #d3d3d3; padding: 16px 20px;"><Image src={carouselDoNot2} srcset={`${carouselDoNot2.src} 1x, ${carouselDoNot2_2x.src} 2x`} alt="Angular Carousel don't guidance with dense content" class="responsive-img" style="display: block; width: 100%; max-width: 100%; height: auto;" /></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+## プロパティ
+
+以下の Carousel プロパティは、スライド ベースのレイアウトで最もよく使用される構成をカバーしています。
+
+| 名前 | 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| <ApiLink type="Carousel" member="loop" label="loop" /> | `boolean` | `true` | 最初のスライドと最後のスライド間のループを有効にします。 |
+| <ApiLink type="Carousel" member="navigation" label="navigation" /> | `boolean` | `true` | 前後のナビゲーション ボタンを表示または非表示にします。 |
+| <ApiLink type="Carousel" member="indicators" label="indicators" /> | `boolean` | `true` | スライド インジケーターを表示または非表示にします。 |
+| <ApiLink type="Carousel" member="indicatorsOrientation" label="indicatorsOrientation" /> | `string` | API を参照 | インジケーターの配置位置を制御します。 |
+| <ApiLink type="Carousel" member="interval" label="interval" /> | `number` | API を参照 | 自動トランジションの間隔をミリ秒単位で設定します。 |
+| <ApiLink type="Carousel" member="pause" label="pause" /> | `boolean` | API を参照 | 操作時に自動トランジションを一時停止するかどうかを制御します。 |
+| <ApiLink type="Carousel" member="vertical" label="vertical" /> | `boolean` | `false` | Carousel を垂直方向に表示します。 |
+| <ApiLink type="Carousel" member="gesturesSupport" label="gesturesSupport" /> | `boolean` | API を参照 | パン ジェスチャーを有効または無効にします。 |
+| <ApiLink type="Carousel" member="animationType" label="animationType" /> | `string` | API を参照 | スライド遷移アニメーションを設定します。 |
+
+## スタイル設定
+
+Carousel は、公開されたパーツ、カスタム インジケーター コンテンツ、カスタム ナビゲーション スロットを通じてスタイル設定できます。
+
+<Sample src="/layouts/carousel-styling" height={460} noBackground={false} alt="Angular Carousel styling example" />
+
+### Sass テーマ
+
+Carousel にアプリケーション全体で一貫性を保つべきテーマ レベルの変更が必要な場合は、Sass テーマを使用します。
+
+主要なテーマ パラメーターとして `$button-background` と `$indicator-background` を使用してください。テーマはこれらから関連するインタラクション状態の色を導出します。特定の微調整には残りのパラメーターを使用してください。
+
+| パラメーター | 説明 |
+| --- | --- |
+| `$button-background` | アイドル状態の前後のナビゲーション ボタンの背景の主要パラメーター。 |
+| `$indicator-background` | インジケーター コンテナーの背景の主要パラメーター。 |
+| `$slide-background` | 各スライドの背景色。 |
+| `$button-hover-background` | ホバー時のナビゲーション ボタンの背景。 |
+| `$button-disabled-background` | 無効時のナビゲーション ボタンの背景。 |
+| `$button-arrow-color` | アイドル状態のナビゲーション矢印の色。 |
+| `$button-hover-arrow-color` | ホバー時のナビゲーション矢印の色。 |
+| `$button-focus-arrow-color` | フォーカス時のナビゲーション矢印の色。 |
+| `$button-disabled-arrow-color` | 無効時のナビゲーション矢印の色。 |
+| `$button-border-color` | アイドル状態のナビゲーション ボタンの境界線の色。 |
+| `$button-hover-border-color` | ホバー時のナビゲーション ボタンの境界線の色。 |
+| `$button-focus-border-color` | フォーカス時のナビゲーション ボタンの境界線の色。 |
+| `$button-disabled-border-color` | 無効時のナビゲーション ボタンの境界線の色。 |
+| `$label-indicator-background` | テキスト ベースのインジケーター ラベルの背景色。 |
+| `$indicator-dot-color` | アイドル状態のインジケーター ドットの色。 |
+| `$indicator-hover-dot-color` | ホバー時のインジケーター ドットの色。 |
+| `$indicator-focus-color` | フォーカス時のインジケーター ドットと境界線の色。 |
+| `$indicator-border-color` | アイドル状態のインジケーター境界線の色。 |
+| `$indicator-active-dot-color` | アクティブなインジケーター ドットの色。 |
+| `$indicator-active-border-color` | アクティブなインジケーター境界線の色。 |
+| `$indicator-active-hover-dot-color` | ホバー時のアクティブなインジケーター ドットと境界線の色。 |
+| `$button-shadow` | ナビゲーション ボタンの下のエレベーションまたはシャドウ。 |
+| `$border-radius` | ナビゲーション ボタンとインジケーター コンテナーの境界線の半径。 |
+
+### パーツとスロット
+
+Carousel の特定のサーフェスのみにカスタム コンテンツやローカル スタイル設定が必要な場合は、公開されているスロットとパーツを使用します。
+
+| サーフェス | カスタマイズする内容 |
+| --- | --- |
+| <ApiLink type="CarouselPrevButtonDirective" /> | 前へのナビゲーション ボタンのコンテンツを置き換えます。 |
+| <ApiLink type="CarouselNextButtonDirective" /> | 次へのナビゲーション ボタンのコンテンツを置き換えます。 |
+| <ApiLink type="CarouselIndicatorDirective" /> | デフォルトのスライド インジケーターのコンテンツを置き換えます。 |
+
+### Tailwind によるスタイル設定
+
+Ignite UI コンポーネント トークンと共にユーティリティ ファーストのレイアウト スタイリングが必要な場合は、Ignite UI for Angular Carousel で Tailwind ユーティリティ クラスを使用します。
+
+<Sample src="/layouts/carousel-tailwind-styling" height={460} noBackground={false} alt="Angular Carousel Tailwind styling example" />
+
+## アクセシビリティ
+
+Angular Carousel は、キーボードおよび支援技術を使用するユーザー向けに、カルーセル、スライド、インジケーターのセマンティクスを公開します。
+
+### キーボード インタラクション
+
+| キー | アクション |
+| --- | --- |
+| <kbd>Space</kbd> または <kbd>Enter</kbd> | フォーカスされているナビゲーション ボタンをアクティブにします。 |
+| <kbd>Arrow Left</kbd> | インジケーターのフォーカスを前のスライド インジケーターに移動します (右から左モードでは次のインジケーター)。 |
+| <kbd>Arrow Right</kbd> | インジケーターのフォーカスを次のスライド インジケーターに移動します (右から左モードでは前のインジケーター)。 |
+| <kbd>Home</kbd> | インジケーターのフォーカスを最初のスライド インジケーターに移動します (右から左モードでは最後のインジケーター)。 |
+| <kbd>End</kbd> | インジケーターのフォーカスを最後のスライド インジケーターに移動します (右から左モードでは最初のインジケーター)。 |
+
+### スクリーン リーダー / ARIA
+
+Carousel は、ホスト、スライド、インジケーター、ナビゲーション コントロールに ARIA の役割と状態を提供します。
+
+| 要素 | 役割または属性 | 目的 |
+| --- | --- | --- |
+| Carousel ホスト | `role="region"` および `aria-roledescription="carousel"` | Carousel をナビゲート可能なコンテンツ領域として識別します。 |
+| スライド コンテナー | `aria-live="polite"` または `aria-live="off"` | 自動再生が有効でない場合にスライドの変更をアナウンスします。 |
+| スライド | `role="tabpanel"`、`aria-roledescription="slide"`、`aria-label` | 各スライドとそのセット内での位置を識別します。 |
+| インジケーター コンテナー | `role="tablist"` | スライド インジケーターをグループ化します。 |
+| インジケーター | `role="tab"`、`aria-label`、`aria-selected` | インジケーターが表すスライドとそれが選択されているかどうかを識別します。 |
+| ナビゲーション ボタン | `aria-label` | 前へおよび次へのスライド アクションに名前を付けます。 |
+
+### アクセシビリティ準拠
+
+インフラジスティックスは、[アクセシビリティ準拠](../interactivity/accessibility-compliance.mdx) トピックで、Section 508 および WCAG 2.1 ガイドライン領域における Ignite UI for Angular のアクセシビリティ サポートを文書化しています。
+
+| 基準 | コンポーネントの準拠方法 |
+| --- | --- |
+| [2.1.1 キーボード](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) | ナビゲーション ボタンとインジケーターはキーボード操作をサポートしています。 |
+| [2.1.2 キーボード トラップなし](https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html) | Carousel のキーボード インタラクションでは、フォーカスがコンポーネント内にとどまる必要はありません。 |
+| [4.1.2 名前、役割、値](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) | ホスト、スライド、インジケーター、ナビゲーション コントロールは、役割、名前、選択状態を公開します。 |
+
+アプリケーションの作成者は、意味のあるスライド コンテンツ、画像の代替テキスト、カスタム インジケーターまたはナビゲーション コンテンツに対する十分なコントラストを引き続き提供する必要があります。
+
+## API リファレンス
+
+生成された API リファレンスには、Carousel、Slide、Indicator、および関連するサポート コンポーネントの API がすべて記載されています。
+
+<ApiLink type="Carousel" />
+<ApiLink type="Slide" />
+<ApiLink type="CarouselIndicatorDirective" />
+<ApiLink type="CarouselPrevButtonDirective" />
+<ApiLink type="CarouselNextButtonDirective" />
+<ApiLink type="Icon" />
+<ApiLink type="InputGroup" />
+<ApiLink type="ButtonDirective" />
+
+## 依存関係
+
+Carousel の例は、Carousel の Slide 型と Indicator 型、およびテーマ スタイルシートに依存しています。スライドやナビゲーション スロット内で Input、Icon、Button の各コンポーネントを使用する場合は、それらのコンポーネントにも依存します。
+
+## その他のリソース
+
+より広範な製品サポートおよびソース情報については、これらのリソースを使用してください。
+
+- [Ignite UI for Angular **フォーラム (英語)**](https://www.infragistics.com/community/forums/f/ignite-ui-for-angular)
+- [Ignite UI for Angular **GitHub (英語)**](https://github.com/IgniteUI/igniteui-angular)
+
+## 関連コンポーネント
+
+Carousel が最適なインタラクション モデルでない場合は、これらの関連レイアウト コンポーネントを使用してください。
+
+- [Tabs](../tabs.mdx) - スライド形式のナビゲーションなしで名前付きセクションを切り替える必要がある場合は Tabs を使用します。
+- [Stepper](../stepper.mdx) - ガイド付きの一連の手順を完了する必要がある場合は Stepper を使用します。
+
+## FAQ
+
+<Faq>
+  <FaqItem question="カルーセルは自動再生すべきですか?" indicatorPosition="end">
+    可能な場合は手動ナビゲーションを優先します。カルーセルが自動的に切り替わる場合は、ユーザーが各スライドを読んだり操作したりする十分な時間を確保できるように、一時停止と再開の明確な方法を提供してください。
+  </FaqItem>
+  <FaqItem question="カルーセルにホバーまたはフォーカスした場合はどうなるべきですか?" indicatorPosition="end">
+    ユーザーがカルーセルを読んだり操作したりしている間は自動切り替えを一時停止します。ユーザーが明示的に続行を選択するまで再開しないでください。
+  </FaqItem>
+  <FaqItem question="カルーセルには何枚のスライドを含めるべきですか?" indicatorPosition="end">
+    スライドの数は少なくし、内容を絞り込みます。関連するスライドを短くまとめたほうが、非表示のコンテンツを含む長い一連のスライドよりも、内容を見つけやすく、ざっと確認しやすくなります。
+  </FaqItem>
+  <FaqItem question="スライドにフォーム、ボタン、複数のアクションを含めることはできますか?" indicatorPosition="end">
+    インタラクティブなコンテンツに予測可能なフォーカス順序があり、ユーザーが操作している間にスライドが変化しない場合は可能です。アクションはスライドの主要なタスクに集中させてください。
+  </FaqItem>
+  <FaqItem question="インジケーターのドットはインタラクティブにすべきですか?" indicatorPosition="end">
+    インジケーターが個々のスライドへの直接ナビゲーションを表す場合は、インタラクティブにします。これにより、ユーザーは前後を繰り返し選択することなく、特定のコンテンツに到達できます。
+  </FaqItem>
+  <FaqItem question="カルーセルの代わりに静的なレイアウトを使用すべきなのはどのような場合ですか?" indicatorPosition="end">
+    ユーザーが項目を比較したり、すべての項目を読んだり、特定の項目をすぐに見つけたりする必要がある場合は、静的なリスト、グリッド、タブ、またはステッパーを使用します。カルーセルは、関連するコンテンツのコンパクトなシーケンスに最適です。
+  </FaqItem>
+</Faq>
