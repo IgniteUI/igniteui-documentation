@@ -2,11 +2,12 @@
 
 ---
 title: Editing Rows in Angular Data Grid - Ignite UI for Angular
-description: Want to enable row editing in Angular Data Grid? Need a powerful API for CRUD operations? Try our Ignite UI for Angular Data Grid rows editing component!
+description: "Row Editing in the Angular {ComponentTitle} lets users change the cells of a row and confirm or discard all of them together."
 keywords: row editing, igniteui for angular, infragistics
 license: commercial
+last_updated: "2026-11-30"
 llms:
-  description: "The {ComponentTitle} provides a convenient way to perform data manipulations through inline editing and a powerful API for Angular CRUD operations."
+  description: "Row Editing in the Ignite UI for Angular {ComponentTitle} lets users change the cells of a row and confirm or discard all of them together."
 ---
 
 </ComponentBlock>
@@ -14,81 +15,63 @@ llms:
 
 ---
 title: Editing Rows in Angular {ComponentTitle} - Ignite UI for Angular
-description: Want to enable row editing in Angular {ComponentTitle}? Need a powerful API for CRUD operations? Try our Ignite UI for Angular Data Grid rows editing component!
+description: "Row Editing in the Angular {ComponentTitle} lets users change the cells of a row and confirm or discard all of them together."
 keywords: row editing, igniteui for angular, infragistics
 license: commercial
+last_updated: "2026-11-30"
 _canonicalLink: grid/row-editing
 llms:
-  description: "The {ComponentTitle} provides a convenient way to perform data manipulations through inline editing and a powerful API for Angular CRUD operations."
+  description: "Row Editing in the Ignite UI for Angular {ComponentTitle} lets users change the cells of a row and confirm or discard all of them together."
 ---
 
 </ComponentBlock>
-
 
 import DocsAside from 'igniteui-astro-components/components/mdx/DocsAside.astro';
 import Sample from 'igniteui-astro-components/components/mdx/Sample.astro';
 import ApiLink from 'igniteui-astro-components/components/mdx/ApiLink.astro';
 
-# Angular {ComponentTitle} Row Editing
+# Row Editing
 
-The {ComponentTitle} provides a convenient way to perform data manipulations through inline editing and a powerful API for Angular CRUD operations. Click on a row and press **Enter key** or simply double click with the mouse on the row that needs to be modified.
+Row Editing in the Angular {ComponentTitle} lets users change the cells of a row and confirm or discard all of them together. Set <ApiLink type="{ComponentApiType}" member="rowEditable" label="rowEditable" /> on the {ComponentTitle}, then press <kbd>Enter</kbd> on a cell or double-click it to start editing its row; the row stays in edit mode until Done or Cancel. Pending values are held by the grid's transaction service, and the full CRUD API is available for programmatic edits. This topic assumes the {ComponentTitle} is installed and bound to data — see [Getting Started](/{igPath}/{ComponentMainTopic}).
 
-## Angular {ComponentTitle} Row Editing Example
-
-The following sample demonstrates how to enable row editing in the {ComponentTitle}. Changing a cell value and then clicking or navigating to another cell on the same row won't  update the row value until confirmed by using the **Done** button, or discarded by using **Cancel** button.
+## Live Demo
 
 <ComponentBlock for="Grid">
 
-<Sample src="/grid/grid-row-editing" height={550} alt="Angular {ComponentTitle} Row Editing Example" />
+<Sample src="/grid/grid-row-editing" showThemePicker height={550} noBorder={false} spacing="md" alt="Angular Grid of products whose rows switch to edit mode with Cancel and Done buttons in an overlay below the row" />
 
 </ComponentBlock>
 <ComponentBlock for="TreeGrid">
 
-<Sample src="/tree-grid/treegrid-row-edit" height={590} alt="Angular {ComponentTitle} Row Editing Example" />
+<Sample src="/tree-grid/treegrid-row-edit" showThemePicker height={590} noBorder={false} spacing="md" alt="Angular Tree Grid of employees whose rows switch to edit mode with Cancel and Done buttons in an overlay below the row" />
 
 </ComponentBlock>
 <ComponentBlock for="HierarchicalGrid">
 
-<Sample src="/hierarchical-grid/hierarchical-grid-row-editing" height={510} alt="Angular {ComponentTitle} Row Editing Example" />
+<Sample src="/hierarchical-grid/hierarchical-grid-row-editing" showThemePicker height={510} noBorder={false} spacing="md" alt="Angular Hierarchical Grid of artists, albums, songs and tours whose rows switch to edit mode with Cancel and Done buttons" />
 
 </ComponentBlock>
 
-<DocsAside type="info">
-When a row is in edit mode, then clicking on a cell on another row will act like the Done button is pressed - submit all the changes of the previous row. If the new cell that gets focus is editable, then the new row also enters edit mode, while if the cell is not editable, then only the previous row exits edit mode.
-</DocsAside>
+## Usage
 
-## Row Editing Usage
+### Enabling
 
-To get started import the `{ComponentName}Module` in the **app.module.ts** file:
+Define the {ComponentTitle} with a bound data source, a <ApiLink type="{ComponentApiType}" member="primaryKey" label="primaryKey" /> and <ApiLink type="{ComponentApiType}" member="rowEditable" label="rowEditable" /> set to `true`. Enabling editing per column is not necessary: every column with a field, except the primary key column, becomes editable, so set <ApiLink type="Column" member="editable" label="editable" /> to `false` only on the columns that should stay read-only.
 
-```typescript
-// app.module.ts
-
-...
-import { {ComponentName}Module } from 'igniteui-angular';
-
-@NgModule({
-    ...
-    imports: [..., {ComponentName}Module],
-    ...
-})
-export class AppModule {}
-```
-
-Then define a {ComponentTitle} with bound data source and <ApiLink type="{ComponentApiType}" member="rowEditable" label="rowEditable" /> set to true:
 <ComponentBlock for="Grid">
 
 ```html
 <igx-grid [data]="data" [primaryKey]="'ProductID'" width="100%" height="500px" [rowEditable]="true">
-    <igx-column field="ProductID" header="Product ID" editable="false"></igx-column>
+    <igx-column field="ProductID" header="Product ID" [editable]="false"></igx-column>
     <igx-column field="ReorderLevel" header="Reorder Level" [dataType]="'number'"></igx-column>
     <igx-column field="ProductName" header="Product Name" [dataType]="'string'"></igx-column>
     <igx-column field="UnitsInStock" header="Units In Stock" [dataType]="'number'">
+        <!-- optional: a custom editor for this column -->
         <ng-template igxCellEditor let-cell="cell">
-            <input name="units" [(ngModel)]="cell.value" style="color: black" />
+            <input name="units" [(ngModel)]="cell.editValue" />
         </ng-template>
     </igx-column>
-    <igx-column field="OrderDate" [dataType]="'date'"></igx-column>
+    <igx-column field="OrderDate" header="Order Date" [dataType]="'date'"></igx-column>
     <igx-column field="Discontinued" header="Discontinued" [dataType]="'boolean'"></igx-column>
 </igx-grid>
 ```
@@ -97,17 +80,11 @@ Then define a {ComponentTitle} with bound data source and <ApiLink type="{Compon
 <ComponentBlock for="TreeGrid">
 
 ```html
-<igx-tree-grid [data]="data" [primaryKey]="EmployeID" [foreignKey]="PID"
-               [rowEditable]="true" [rowSelection]="'multiple'" [moving]="true">
-    <igx-column *ngFor="let c of columns"
-        [editable] ="c.editable"
-        [field]="c.field"
-        [dataType]="c.dataType"
-        [header]="c.label"
-        [resizable]="c.resizable"
-        [sortable]="c.sortable"
-        [filterable]="c.filterable">
-    </igx-column>
+<igx-tree-grid [data]="data" primaryKey="ID" foreignKey="ParentID" width="100%" height="550px" [rowEditable]="true">
+    <igx-column field="Name" header="Full Name" [dataType]="'string'"></igx-column>
+    <igx-column field="Age" header="Age" [dataType]="'number'"></igx-column>
+    <igx-column field="Title" header="Title" [dataType]="'string'"></igx-column>
+    <igx-column field="HireDate" header="Hire Date" [dataType]="'date'"></igx-column>
 </igx-tree-grid>
 ```
 
@@ -115,31 +92,22 @@ Then define a {ComponentTitle} with bound data source and <ApiLink type="{Compon
 <ComponentBlock for="HierarchicalGrid">
 
 ```html
-<igx-hierarchical-grid [data]="localdata" [autoGenerate]="false" [rowEditable]="true">
-    <igx-column field="Artist" [editable]="true" [dataType]="'string'"></igx-column>
-    <igx-column field="HasGrammyAward" [editable]="true" [dataType]="'boolean'">
-    </igx-column>
-    <igx-column field="Debut" [editable]="true" [dataType]="'number'"></igx-column>
-    <igx-column field="GrammyNominations" [editable]="true" [dataType]="'number'" [hasSummary]="true"></igx-column>
-    <igx-column field="GrammyAwards" [editable]="true" [dataType]="'number'"
-    [hasSummary]="true"></igx-column>
-    <igx-column width="10%">
-        <ng-template igxCell let-cell="cell">
-            <button igxIconButton="flat" (click)="removeRow(cell.cellID.rowIndex)">
-                <igx-icon>delete</igx-icon>
-            </button>
-        </ng-template>
-    </igx-column>
+<igx-hierarchical-grid [data]="localdata" primaryKey="ID" [autoGenerate]="false" [rowEditable]="true">
+    <igx-column field="Artist" [dataType]="'string'"></igx-column>
+    <igx-column field="Photo" [editable]="false"></igx-column>
+    <igx-column field="Debut" [dataType]="'number'"></igx-column>
+    <igx-column field="GrammyNominations" header="Grammy Nominations" [dataType]="'number'"></igx-column>
+    <igx-column field="GrammyAwards" header="Grammy Awards" [dataType]="'number'"></igx-column>
 
-    <igx-row-island [key]="'Albums'" #layout1 [autoGenerate]="false">
-        <igx-column field="Album" [editable]="true" [dataType]="'string'"></igx-column>
-        <igx-column field="Launch Date" [editable]="true" [dataType]="'date'"></igx-column>
-        <igx-column field="Billboard Review" [editable]="true" [dataType]="'number'"></igx-column>
-        <igx-column field="US Billboard 200" [editable]="true" [dataType]="'number'"></igx-column>
-        <igx-row-island [key]="'Songs'" [autoGenerate]="false">
-            <igx-column field="No."></igx-column>
+    <igx-row-island [key]="'Albums'" primaryKey="Album" [autoGenerate]="false" [rowEditable]="true">
+        <igx-column field="Album" [dataType]="'string'"></igx-column>
+        <igx-column field="LaunchDate" header="Launch Date" [dataType]="'date'"></igx-column>
+        <igx-column field="BillboardReview" header="Billboard Review" [dataType]="'number'"></igx-column>
+        <igx-column field="USBillboard200" header="US Billboard 200" [dataType]="'number'"></igx-column>
+        <igx-row-island [key]="'Songs'" primaryKey="Number" [autoGenerate]="false" [rowEditable]="true">
+            <igx-column field="Number" header="No."></igx-column>
             <igx-column field="Title"></igx-column>
-            <igx-column field="Released"></igx-column>
+            <igx-column field="Released" [dataType]="'date'"></igx-column>
             <igx-column field="Genre"></igx-column>
         </igx-row-island>
     </igx-row-island>
@@ -148,66 +116,82 @@ Then define a {ComponentTitle} with bound data source and <ApiLink type="{Compon
 
 </ComponentBlock>
 
-<DocsAside type="info">
-Setting primary key is mandatory for row editing operations.
-</DocsAside>
+Setting a primary key is mandatory for row editing: without one, rows don't enter edit mode. While a row is being edited, the grid keeps the pending cell changes in an internal transaction service, <ApiLink type="BaseTransactionService" label="IgxBaseTransactionService" />, until the row is submitted or cancelled.
 
-<DocsAside type="info">
-It's not needed to enable editing for individual columns. Using the <ApiLink type="{ComponentApiType}" member="rowEditable" label="rowEditable" /> property in the {ComponentTitle}, will mean that all rows, with defined `field` property, excluding primary one, will be editable. If you want to disable editing for specific column, then you set the <ApiLink type="Column" member="editable" label="editable" /> column's input to `false`.
-</DocsAside>
+### Interaction
+
+<kbd>Enter</kbd>, <kbd>F2</kbd> or a double-click puts the row in edit mode. <kbd>Tab</kbd> moves through the editable cells of the row and on to the Cancel and Done buttons; <kbd>Esc</kbd> leaves edit mode and discards every change made in the row. Done submits the changes to the data source (or to a transaction, if available) and Cancel reverts them. Clicking a cell in another row acts like Done: the previous row is submitted and, if the clicked cell is editable, the new row enters edit mode. A row stays in edit mode while it is scrolled out of view or when the user clicks outside the {ComponentTitle}. Each modified cell keeps the edited style until the row edit is finished — or, with transactions, until the changes are committed.
+
+Clicking or tabbing to another cell of the same row keeps the row in edit mode, and its changes reach the data only when the row edit ends. When the row is scrolled back into view, its overlay appears again.
+
+### Overlay position
+
+The Done / Cancel overlay opens below the row in edit mode, or above it when there is no space below. Once shown, it keeps that position while the {ComponentTitle} scrolls, until the overlay is closed.
+
+### Templates
+
+The text and the buttons of the row editing overlay can both be replaced through templates.
+
+Custom text — <ApiLink type="{ComponentApiType}" member="rowEditTextTemplate" label="rowEditTextTemplate" />, or an `ng-template` inside the {ComponentTitle} marked with the `igxRowEditText` directive, receives the number of changed cells:
+
+```html
+<ng-template igxRowEditText let-rowChangesCount>
+    Changes: {{ rowChangesCount }}
+</ng-template>
+```
+
+Custom buttons — <ApiLink type="{ComponentApiType}" member="rowEditActionsTemplate" label="rowEditActionsTemplate" />, or an `ng-template` marked with the `igxRowEditActions` directive, receives the `endRowEdit` callback; call it with `true` to commit the row or `false` to cancel:
+
+```html
+<ng-template igxRowEditActions let-endRowEdit>
+    <button igxButton igxRowEditTabStop (click)="endRowEdit(false)">Cancel</button>
+    <button igxButton igxRowEditTabStop (click)="endRowEdit(true)">Apply</button>
+</ng-template>
+```
+
+To keep the custom buttons in the keyboard navigation of the row, add the `igxRowEditTabStop` directive to each of them.
+
+### Component Setup
+
+The {ComponentTitle}, its columns and the row editing directives (`igxRowEditText`, `igxRowEditActions` and `igxRowEditTabStop`) are standalone and are part of the directive collection of the {ComponentTitle}. Import the collection in the component that hosts the {ComponentTitle} and set the data:
 
 <ComponentBlock for="Grid">
 
 ```typescript
-import { IgxGridComponent } from 'igniteui-angular/grids/grid';
-// import { IgxGridComponent } from '@infragistics/igniteui-angular'; for licensed package
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { IGX_GRID_DIRECTIVES } from 'igniteui-angular/grids/grid';
+// import { IGX_GRID_DIRECTIVES } from '@infragistics/igniteui-angular/grids/grid'; for licensed package
+import { DATA } from './data';
 
 @Component({
     selector: 'app-grid-row-edit',
-    styleUrls: [`grid-row-editing-sample.component.css`],
-    templateUrl: 'grid-row-editing-sample.component.html'
+    templateUrl: 'grid-row-edit.component.html',
+    imports: [IGX_GRID_DIRECTIVES, FormsModule]
 })
-export class GridRowEditSampleComponent {
-    @ViewChild('gridRowEdit', { read: IgxGridComponent }) public gridRowEdit: IgxGridComponent;
-
-    public data: any[];
-
-    constructor() {
-        this.data = data;
-    }
+export class GridRowEditComponent {
+    public data = DATA;
 }
 ```
 
-</ComponentBlock>
+`FormsModule` is needed only for the `ngModel` of the custom editor above.
 
+</ComponentBlock>
 <ComponentBlock for="TreeGrid">
 
 ```typescript
-import { IgxTreeGridComponent } from 'igniteui-angular/grids/tree-grid';
-// import { IgxTreeGridComponent } from '@infragistics/igniteui-angular'; for licensed package
+import { Component } from '@angular/core';
+import { IGX_TREE_GRID_DIRECTIVES } from 'igniteui-angular/grids/tree-grid';
+// import { IGX_TREE_GRID_DIRECTIVES } from '@infragistics/igniteui-angular/grids/tree-grid'; for licensed package
+import { EMPLOYEES } from './data';
 
 @Component({
-   providers: [],
-    selector: 'app-tree-grid-row-editing-sample',
-    styleUrls: ['tree-grid-row-editing-sample.component.scss'],
-    templateUrl: 'tree-grid-row-editing-sample.component.html'
+    selector: 'app-tree-grid-row-edit',
+    templateUrl: 'tree-grid-row-edit.component.html',
+    imports: [IGX_TREE_GRID_DIRECTIVES]
 })
-export class TreeGridRowEditSampleComponent implements OnInit {
-
-    public data: any[];
-    public columns: any[];
-
-    @ViewChild('treeGrid') public treeGrid: IgxTreeGridComponent;
-    public ngOnInit(): void {
-        this.data = FLAT_DATA;
-
-        this.columns = [
-            { field: 'FirstName', label: 'First Name', resizable: true, sortable: true, filterable: true, editable: true, dataType: 'string' },
-            { field: 'LastName', label: 'Last Name', resizable: false, sortable: false, filterable: false, editable: true, dataType: 'string' },
-            { field: 'Title', label: 'Title', resizable: true, sortable: true, filterable: true, editable: true, dataType: 'string' },
-            { field: 'HireDate', label: 'Hire Date', resizable: true, sortable: true, filterable: true, editable: true, dataType: 'date' }
-        ];
-    }
+export class TreeGridRowEditComponent {
+    public data = EMPLOYEES;
 }
 ```
 
@@ -215,183 +199,53 @@ export class TreeGridRowEditSampleComponent implements OnInit {
 <ComponentBlock for="HierarchicalGrid">
 
 ```typescript
-import { IgxRowIslandComponent, IgxHierarchicalGridComponent } from 'igniteui-angular/grids/hierarchical-grid';
-// import { IgxRowIslandComponent, IgxHierarchicalGridComponen } from '@infragistics/igniteui-angular'; for licensed package
+import { Component } from '@angular/core';
+import { IGX_HIERARCHICAL_GRID_DIRECTIVES } from 'igniteui-angular/grids/hierarchical-grid';
+// import { IGX_HIERARCHICAL_GRID_DIRECTIVES } from '@infragistics/igniteui-angular/grids/hierarchical-grid'; for licensed package
+import { SINGERS } from './data';
 
 @Component({
-    selector: 'hierarchical-grid-row-editing',
-    styleUrls: ['./hierarchical-grid-row-editing.component.scss'],
-    templateUrl: 'hierarchical-grid-row-editing.component.html'
+    selector: 'app-hierarchical-grid-row-edit',
+    templateUrl: 'hierarchical-grid-row-edit.component.html',
+    imports: [IGX_HIERARCHICAL_GRID_DIRECTIVES]
 })
-
-export class HGridRowEditingSampleComponent implements OnInit {
-    public localdata;
-
-    @ViewChild('layout1')
-    layout1: IgxRowIslandComponent;
-
-    @ViewChild('hierarchicalGrid')
-    hierarchicalGrid: IgxHierarchicalGridComponent;
-
-    constructor() {
-        this.localdata = SINGERS;
-    }
+export class HierarchicalGridRowEditComponent {
+    public localdata = SINGERS;
 }
 ```
 
 </ComponentBlock>
 
-<DocsAside type="info">
-The {ComponentTitle} uses internally a provider <ApiLink type="BaseTransactionService" /> that holds pending cell changes, until row state submitted or cancelled.
-</DocsAside>
-
-## Positioning
-
-- Default position of the overlay will be below the row that is in edit mode
-
-- If there is no space below the row then overlay will appear above the row.
-
-- Once shown - top or bottom, overlay will maintain this position during scrolling, until the overlay is closed.
-
-## Behavior
-
-- If row is in edit mode, then editing will continue, if a cell from the same row is clicked.
-
-- Clicking "Done" button will finish row editing and will submit changes either to the data source, or to a transaction if available. In addition row will exit edit mode.
-
-- Clicking "Cancel" button will revert all current changes in the row and row will exit edit mode.
-
-- If row is in edit mode, then clicking a cell from another row will finish the current row edit and will submit new row changes (the same behavior clicking "Done" button). If the new cell that gets focus is editable, then the new row also enters edit mode, while if the cell is not editable, then only the previous row exits edit mode.
-
-- If row is in edit mode and {ComponentTitle} is scrolled so that row goes outside the visible area, the latter will be still in edit mode. When {ComponentTitle} is scrolled, so that the row is visible again, the row will be still in edit mode. When clicked outside the {ComponentTitle}, the cell will also stay in edit mode.
-
-- When perform _sorting_, _filtering_, _searching_ and _hiding_ operations, will revert all current changes in the row and row will exit edit mode.
-
-- When perform _paging_, _resizing_, _pinning_ and _moving_ operations, will exit edit mode and will submit latest value.
-
-- Each modified cell gets edited style until row edit is finished. This is the behavior, when {ComponentTitle} is not provided with transactions. When transactions are available - then cell edit style is applied until all the changes are committed.
-
-## Keyboard Navigation
-
-- `Enter` and `F2` enters row edit mode
-
-- `Esc` exits row edit mode and doesn't submit any of the cell changes, made while the row was in edit mode.
-
-- `Tab` move focus from one editable cell in the row to the next and from the right-most editable cell to the CANCEL and DONE buttons. Navigation from DONE button goes to the left-most editable cell within the currently edited row.
+An application that still uses NgModules can import `{ComponentName}Module` from the same entry point instead.
 
 ## Feature Integration
 
-- Any data changing operation will terminate row editing operations and will submit current row changes. This will include operations like sorting, changing grouping and filtering criteria, paging, etc.
-
-- Summaries will be updated after row edit is finished. Same is valid for the other features like sorting, filtering, etc.
-
-<ComponentBlock for="Grid">
-
-- Expanding and collapsing grouped rows will not terminate editing for the current row.
-</ComponentBlock>
-
-## Customizing Row Editing Overlay
-
-### Customizing Text
-
-Customizing the text of the row editing overlay is possible using the `igxRowEditTextDirective`.
-The `rowChangesCount` property is exposed and it holds the count of the changed cells.
-
-```html
-<ng-template igxRowEditText let-rowChangesCount>
- Changes: {{rowChangesCount}}
-</ng-template>
- ```
-
-### Customizing Buttons
-
-Customizing the buttons of the row editing overlay is possible using the `igxRowEditActionsDirective`.
-If you want the buttons to be part of the keyboard navigation, then each on of them should have the `igxRowEditTabStopDirective`.
-
- ```html
- <ng-template igxRowEditActions let-endRowEdit>
- <button igxButton igxRowEditTabStop (click)="endRowEdit(false)">Cancel</button>
- <button igxButton igxRowEditTabStop (click)="endRowEdit(true)">Apply</button>
-</ng-template>
- ```
+Any data-changing operation of another feature ends the row edit: sorting, filtering, searching, <ComponentBlock for="Grid">grouping, </ComponentBlock>paging, row pinning, and column hiding, pinning and moving revert the pending changes, while adding or deleting a row through the API submits them. Resizing a column does not end the edit. Summaries, sorting and filtering are recalculated once the row edit is finished.<ComponentBlock for="Grid"> Expanding or collapsing a group row ends the edit and reverts the changes when a cell is in edit mode; otherwise, the row stays in edit mode.</ComponentBlock><ComponentBlock for="TreeGrid"> Expanding or collapsing a row does not end the edit.</ComponentBlock>
 
 ## Styling
 
-Using the [Ignite UI for Angular Theme Library](/themes), we can greatly alter the Row Editing overlay.
-The Row Editing overlay is a composite element - its UI is comprised of a couple of other components:
-    - [`igx-banner`](/banner) in order to render its contents
-    - [`igx-button`](inputs/button)s are rendered in the default template (for the `Done` and `Cancel` buttons).
-
-In the below example, we will make use of those two components' styling options, [`button styling`](inputs/button#styling) & [`banner-styling`](/banner#styling), to customize the experience of our {ComponentName}'s Row Editing.
-We will also style the current cell's editor and background to make it more distinct.
-
-<ComponentBlock for="Grid, TreeGrid, HierarchicalGrid">
-You can learn more about cell styling in the [Cell Styling section](/{igPath}/cell-editing#styling).
-</ComponentBlock>
-
-### Import theme
-
-The easiest way to style the Row Editing banner is to define styles in our `app`'s global style file (typically `styles.scss`).
-The first thing we need to do is import the `themes/index` file - this gives us access to all the powerful tools of the Ignite UI for Angular Sass framework:
-
-```scss
-@use "igniteui-angular/theming" as *;
-
-// IMPORTANT: Prior to Ignite UI for Angular version 13 use:
-// @import '~igniteui-angular/lib/core/styles/themes/index';
-```
-
-Once we've imported the themes file, we can create custom themes.
-
-#### Define the theme
-
-We can now define a custom <ApiLink kind="sass" module="themes" type="function-banner-theme" label="banner theme" code={true} /> that will affect our Row Editing background and make use of one of the predefined palettes namely `$purple-palette` :
-
-```scss
-$banner-theme: banner-theme(
-  $banner-background: #e3e3e3,
-  $banner-message-color: color($purple-palette, "secondary", 600)
-);
-```
-
-Here we are using `my-banner-palette` in conjunction with <ApiLink kind="sass" module="palettes" type="function-color" label="igx-color" code={true} /> (exposed by the theme library) for generating our colors.
-
-### Include the theme
-
-All we have to do now is apply the theme with a Sass `@include` statement. We pass our newly defined `$banner-theme` through the <ApiLink kind="sass" module="themes" type="mixin-tokens" label="tokens mixin" code={true} />:
-
-```scss
-:host {
-  @include tokens($banner-theme);
-}
-```
-
-### Component styles
-
-Since the Row Editing overlay makes use of a lot of other components' themes, styling it via the global styles can affect other parts of our application (e.g. banners, buttons, etc.). The best way to prevent that is to scope the banner theme to the style file of the specific component it's applied to.
-
-<DocsAside type="info">
-In some component templates, Emulated View Encapsulation can still prevent the generated token declarations from reaching nested Ignite UI elements. If the theme does not take effect, use `::ng-deep` as shown below or move the theme to a global stylesheet.
-</DocsAside>
-
-```scss
-// custom.component.scss
-
-:host {
-  ::ng-deep {
-    @include tokens($banner-theme);
-  }
-}
-```
-
-With the above syntax, our custom banner theme properly applies to the grid's Row Editing overlay.
-
-### Custom Templates
-
-To further customize our Row Editing overlay, we can pass a custom template so we can style the `Done` and `Cancel` buttons separately:
+In addition to the predefined themes, the grid could be further customized by setting some of the available CSS properties. To build a complete theme from just a few colors, see the [theming topic](/{igPath}/theming). Give the grid a class:
 
 ```html
-<!-- in component.html -->
+<{ComponentSelector} class="grid"></{ComponentSelector}>
+```
+
+Then set the related CSS properties for that class:
+
+```css
+.grid {
+    --ig-grid-background: #e3e3e3;
+    --ig-grid-foreground: #423589;
+}
+```
+
+The overlay takes its background and text color from the {ComponentTitle}, so these properties also color the parts that the {ComponentTitle} derives from them, such as the toolbar, the Excel style filtering menu and the summaries.
+
+### Sass Theming
+
+The theme functions and the `tokens()` mixin come from `igniteui-angular/theming`. With Sass, the overlay follows the `$background` and `$foreground` of the <ApiLink kind="sass" module="themes" type="function-grid-theme" label="grid-theme" code={true} /> function together with the rest of the {ComponentTitle}, and its default Cancel and Done buttons are [flat buttons](/inputs/button) in the `$accent-color` of the grid theme. To style the buttons on their own, replace them with a template:
+
+```html
 <{ComponentSelector}>
     <ng-template igxRowEditActions let-endRowEdit>
         <div class="custom-buttons">
@@ -406,83 +260,86 @@ To further customize our Row Editing overlay, we can pass a custom template so w
 </{ComponentSelector}>
 ```
 
-After we've defined our custom buttons, we can make use of the <ApiLink kind="sass" module="themes" type="function-flat-icon-button-theme" label="flat-icon-button-theme" code={true} /> to style them. You can learn more about `igx-icon-button` styling in the [Icon Button Styling documentation](/icon-button#icon-button-styling). We can create a custom theme for our `Done` and `Cancel`:
+Then create a <ApiLink kind="sass" module="themes" type="function-flat-icon-button-theme" label="flat-icon-button-theme" code={true} /> and include it with the <ApiLink kind="sass" module="themes" type="mixin-tokens" label="tokens" code={true} /> mixin in `.custom-buttons`, so that it applies only to these two buttons. The [Icon Button](/icon-button#icon-button-styling) topic lists the other parameters.
 
 ```scss
-// custom.component.scss
-...
+@use "igniteui-angular/theming" as *;
 
 $button-theme: flat-icon-button-theme(
   $background: #e3e3e3,
   $foreground: #423589
 );
 
-...
 .custom-buttons {
   @include tokens($button-theme);
 }
 ```
 
-We scope our `@include` statement in `.custom-buttons` so that it is only applied to the `Done`and `Cancel` buttons.
+<DocsAside type="info">
+Instead of hard-coded colors, you can take the colors from a palette with the <ApiLink kind="sass" module="palettes" type="function-palette" label="palette" code={true} /> and <ApiLink kind="sass" module="palettes" type="function-color" label="color" code={true} /> functions. See the [Palettes](/themes/sass/palettes) topic.
+</DocsAside>
 
-### Demo
-
-<ComponentBlock for="Grid, TreeGrid, HierarchicalGrid">
-After styling the banner and buttons, we also define a custom style for [the cell in edit mode](/{igPath}/cell-editing#styling). The result of all the combined styles can be seen below:
-</ComponentBlock>
+The samples below replace the text and the buttons of the overlay with templates and style them.<ComponentBlock for="Grid, TreeGrid, HierarchicalGrid"> For the styles of the cell in edit mode, see [Cell Editing](/{igPath}/cell-editing#styling).</ComponentBlock>
 
 <ComponentBlock for="Grid">
 
-<Sample src="/grid/grid-row-edit-style" height={560} alt="" />
+<Sample src="/grid/grid-row-edit-style" height={560} noBackground={false} noBorder={false} spacing="md" alt="Angular Grid whose row editing overlay shows a custom change count and clear and check icon buttons" />
 
 </ComponentBlock>
-
-<ComponentBlock for="HierarchicalGrid">
-
-<Sample src="/hierarchical-grid/hierarchical-grid-row-edit-style" height={560} alt="" />
-
-</ComponentBlock>
-
 <ComponentBlock for="TreeGrid">
 
-<Sample src="/tree-grid/treegrid-row-edit-style" height={560} alt="" />
+<Sample src="/tree-grid/treegrid-row-edit-style" height={560} noBackground={false} noBorder={false} spacing="md" alt="Angular Tree Grid whose row editing overlay shows a custom change count and clear and check icon buttons" />
+
+</ComponentBlock>
+<ComponentBlock for="HierarchicalGrid">
+
+<Sample src="/hierarchical-grid/hierarchical-grid-row-edit-style" height={560} noBackground={false} noBorder={false} spacing="md" alt="Angular Hierarchical Grid whose row editing overlay shows a custom change count and clear and check icon buttons" />
 
 </ComponentBlock>
 
-<DocsAside type="info">
-The sample will not be affected by the selected global theme from `Change Theme`.
-</DocsAside>
+## Accessibility
 
-## Known Issues and Limitations
+### Keyboard Navigation
 
-- When the grid has no `primaryKey` set and remote data scenarios are enabled (when paging, sorting, filtering, scrolling trigger requests to a remote server to retrieve the data to be displayed in the grid), a row will lose the following state after a data request completes:
-  - Row Selection
-  - Row Expand/collapse
-  - Row Editing
-  - Row Pinning
+<kbd>Enter</kbd> or <kbd>F2</kbd> on a focused editable cell puts its row in edit mode and moves focus into that cell's editor. <kbd>Tab</kbd> and <kbd>Shift</kbd> + <kbd>Tab</kbd> move through the editable cells of the row and on to the Cancel and Done buttons in the overlay; <kbd>Tab</kbd> on Done returns to the first editable cell, and <kbd>Shift</kbd> + <kbd>Tab</kbd> on Cancel to the last one. <kbd>Enter</kbd> activates a button, and <kbd>Enter</kbd> or <kbd>F2</kbd> in an editor submits the row, like Done. <kbd>Esc</kbd> leaves edit mode and discards the changes, returning focus to the {ComponentTitle} on the last active cell.<ComponentBlock for="Grid, TreeGrid, HierarchicalGrid"> The complete key list is on the [Keyboard Navigation](/{igPath}/keyboard-navigation) page.</ComponentBlock>
+
+### Screen readers
+
+The row editing overlay opens inside the {ComponentTitle} and is hidden from assistive technology while it is closed. Its text, with the number of changed cells and hidden columns, is updated each time the change of a cell is committed to the row, for example when the focus moves to the next cell, and its Cancel and Done buttons are native buttons labelled by their text. Cells of read-only columns have `aria-readonly="true"`, and when validation fails, the cell is marked `aria-invalid` and described by the error message, and so are the default text and number inputs.
+
+## Known Limitations
+
+| Limitation | Description |
+| --- | --- |
+| Remote data without a primary key | When <ApiLink type="{ComponentApiType}" member="primaryKey" label="primaryKey" /> is not set and the {ComponentTitle} works with remote data (paging, sorting, filtering or scrolling request data from a server), a row loses its selection, expand/collapse and pinning state after each data request completes. Without a primary key, rows don't enter edit mode at all. |
 
 ## API References
+
+- <ApiLink type="{ComponentApiType}" />
+- <ApiLink type="Column" />
+- <ApiLink type="GridRowEditTextTemplateContext" />
+- <ApiLink type="GridRowEditActionsTemplateContext" />
 - <ApiLink type="{ComponentApiType}" member="rowEditable" label="rowEditable" />
 - <ApiLink type="{ComponentApiType}" member="rowEditEnter" label="rowEditEnter" />
 - <ApiLink type="{ComponentApiType}" member="rowEdit" label="rowEdit" />
 - <ApiLink type="{ComponentApiType}" member="rowEditDone" label="rowEditDone" />
 - <ApiLink type="{ComponentApiType}" member="rowEditExit" label="rowEditExit" />
 - <ApiLink type="{ComponentApiType}" member="endEdit" label="endEdit" />
+- <ApiLink type="{ComponentApiType}" member="primaryKey" label="primaryKey" />
 - <ApiLink type="Column" member="field" label="field" />
 - <ApiLink type="Column" member="editable" label="editable" />
-- <ApiLink type="{ComponentApiType}" member="primaryKey" label="primaryKey" />
-- <ApiLink type="{ComponentApiType}" />
+- <ApiLink kind="sass" module="themes" type="function-grid-theme" label="grid-theme" />
+- <ApiLink kind="sass" module="themes" type="function-flat-icon-button-theme" label="flat-icon-button-theme" />
+
 ## Additional Resources
 
-
-- [Build CRUD operations with igxGrid](/general/how-to/how-to-perform-crud)
-- [{ComponentTitle} Overview](/{igPath}/{ComponentMainTopic})
-<ComponentBlock for="Grid, TreeGrid, HierarchicalGrid">
-- [{ComponentTitle} Editing](/{igPath}/editing)
-</ComponentBlock>
+<ComponentBlock for="Grid, TreeGrid, HierarchicalGrid">- [Editing Overview](/{igPath}/editing)</ComponentBlock>
+<ComponentBlock for="Grid, TreeGrid, HierarchicalGrid">- [Cell Editing](/{igPath}/cell-editing)</ComponentBlock>
+- [Row Adding](/{igPath}/row-adding)
+<ComponentBlock for="Grid, TreeGrid, HierarchicalGrid">- [Keyboard Navigation](/{igPath}/keyboard-navigation)</ComponentBlock>
+- [Row Actions](/{igPath}/row-actions)
 - [{ComponentTitle} Transactions](/{igPath}/batch-editing)
-
-Our community is active and always welcoming to new ideas.
-
+- [{ComponentTitle} overview](/{igPath}/{ComponentMainTopic})
+- [Build CRUD operations with igxGrid](/general/how-to/how-to-perform-crud)
 - [Ignite UI for Angular **Forums**](https://www.infragistics.com/community/forums/f/ignite-ui-for-angular)
 - [Ignite UI for Angular **GitHub**](https://github.com/IgniteUI/igniteui-angular)
