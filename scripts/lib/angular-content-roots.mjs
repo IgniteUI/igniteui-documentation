@@ -33,10 +33,11 @@ export const ANGULAR_OVERLAY_ROOT = 'docs/xplat/generated/Angular';
 
 /**
  * Overlay subtrees, relative to `{lang}/components`, that the site does not
- * serve: `changelog/` and `grids/` stay Angular-owned even though xplat emits
- * them too.
+ * serve: `changelog/` and the subdirectories of `grids/` stay Angular-owned
+ * even though xplat emits them too. A grid topic moved to xplat sits at the
+ * top of `grids/`, as the Data Grid overview (`grids/data-grid`) does.
  */
-export const ANGULAR_OVERLAY_EXCLUDE = ['changelog/**', 'grids/**'];
+export const ANGULAR_OVERLAY_EXCLUDE = ['changelog/**', 'grids/*/**'];
 
 /** The docs/angular npm script that generates each language's overlay. */
 export const OVERLAY_GENERATE_SCRIPTS = { en: 'xplat:generate', jp: 'xplat:generate:jp' };
@@ -123,8 +124,8 @@ export function isShadowedAuthoredFile(filePath) {
     const parsed = parseAngularPath(filePath);
     if (parsed?.root !== ANGULAR_AUTHORED_ROOT || componentsRel(parsed.rest) === null) return false;
     const overlayCandidate = peerPath(parsed);
-    // An overlay file the site excludes shadows nothing — `grids/` and
-    // `changelog/` stay Angular-owned even though xplat also emits them.
+    // An overlay file the site excludes shadows nothing — `changelog/` and the
+    // `grids/` subdirectories stay Angular-owned even though xplat also emits them.
     return !isUnservedOverlayFile(overlayCandidate) && existsSync(overlayCandidate);
 }
 

@@ -621,7 +621,7 @@ console.log(`Platforms: ${targetPlatforms.join(', ')}\n`);
 
 let mdxFiles = SRC_DIRS.flatMap(d => walkMdx(resolve(d)));
 if (PLATFORM === 'angular') {
-    // Only files the Angular site renders: the overlay's excluded grids/ and
+    // Only files the Angular site renders: the overlay's excluded grids/ subdirectories and
     // changelog/ are on disk but never served, and an authored topic whose slug
     // xplat also provides is shadowed — xplat always wins.
     const beforeFilter = mdxFiles.length;

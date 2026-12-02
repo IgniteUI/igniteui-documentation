@@ -1120,6 +1120,8 @@ function processDir(srcDir, outDir, relBase = '') {
                 // Rewrite _shared/ cross-references so generated files resolve correctly.
                 //   top-level (relBase=''):     ./grids/_shared/X.mdx → ./grids/grid/X.mdx
                 //   grids/ level (relBase='grids'):  ./_shared/X.mdx → ./grid/X.mdx
+                //     Angular serves its grid topics from its own grid/ tree, so there every
+                //     ./grid/X.mdx becomes ../grid/X.mdx.
                 //   grid subdir (relBase='grids/grid' etc.): ../_shared/X.mdx → ./X.mdx
                 if (relBase === '') {
                     content = content.replace(/\(\.\/grids\/_shared\/([^)]+)\)/g, '(./grids/grid/$1)');
@@ -1127,6 +1129,10 @@ function processDir(srcDir, outDir, relBase = '') {
                 } else if (relBase === 'grids') {
                     content = content.replace(/\(\.\/_shared\/([^)]+)\)/g, '(./grid/$1)');
                     content = content.replace(/href="\.\/\_shared\/([^"]+)"/g, 'href="./grid/$1"');
+                    if (PLATFORM === 'Angular') {
+                        content = content.replace(/\(\.\/grid\//g, '(../grid/');
+                        content = content.replace(/href="\.\/grid\//g, 'href="../grid/');
+                    }
                 } else if (relBase.startsWith('grids/')) {
                     content = content.replace(/\(\.\.\/_shared\/([^)]+)\)/g, '(./$1)');
                     content = content.replace(/href="\.\.\/_shared\/([^"]+)"/g, 'href="./$1"');

@@ -32,13 +32,13 @@ beforeEach(() => {
     // one under a directory the site keeps for itself.
     touch(`${authored('en')}/components/charts/pie.md`);
     touch(`${authored('en')}/components/unique.md`);
-    touch(`${authored('en')}/components/grids/grid.md`);
+    touch(`${authored('en')}/components/grids/grid/filtering.md`);
     touch(`${authored('jp')}/components/charts/pie.md`);
     touch(`${authored('kr')}/components/charts/pie.md`);
 
     // Overlay tree: the generated twins, plus the excluded subtrees.
     touch(`${overlay('en')}/components/charts/pie.md`);
-    touch(`${overlay('en')}/components/grids/grid.md`);
+    touch(`${overlay('en')}/components/grids/grid/filtering.md`);
     touch(`${overlay('en')}/components/changelog/notes.md`);
     touch(`${overlay('jp')}/components/charts/pie.md`);
 });
@@ -48,12 +48,16 @@ afterEach(() => {
 });
 
 describe('isUnservedOverlayFile', () => {
-    it.each(['changelog', 'grids'])('treats the overlay %s directory as unserved', dir => {
+    it.each(['changelog', 'grids/grid'])('treats the overlay %s directory as unserved', dir => {
         expect(isUnservedOverlayFile(`${ANGULAR_OVERLAY_ROOT}/en/components/${dir}/topic.md`)).toBe(true);
     });
 
     it('serves an overlay file outside the excluded directories', () => {
         expect(isUnservedOverlayFile(`${ANGULAR_OVERLAY_ROOT}/en/components/charts/pie.md`)).toBe(false);
+    });
+
+    it('serves an overlay topic at the top of grids/', () => {
+        expect(isUnservedOverlayFile(`${ANGULAR_OVERLAY_ROOT}/en/components/grids/data-grid.md`)).toBe(false);
     });
 
     it('does not match a directory that merely starts with an excluded name', () => {
@@ -65,12 +69,12 @@ describe('isUnservedOverlayFile', () => {
     });
 
     it('normalises Windows separators', () => {
-        expect(isUnservedOverlayFile(`${ANGULAR_OVERLAY_ROOT}/en/components/grids/grid.md`.replace(/\//g, '\\')))
+        expect(isUnservedOverlayFile(`${ANGULAR_OVERLAY_ROOT}/en/components/grids/grid/filtering.md`.replace(/\//g, '\\')))
             .toBe(true);
     });
 
     it('never treats an authored file as an unserved overlay file', () => {
-        expect(isUnservedOverlayFile(`${ANGULAR_AUTHORED_ROOT}/en/components/grids/grid.md`)).toBe(false);
+        expect(isUnservedOverlayFile(`${ANGULAR_AUTHORED_ROOT}/en/components/grids/grid/filtering.md`)).toBe(false);
     });
 });
 
@@ -84,8 +88,8 @@ describe('isShadowedAuthoredFile', () => {
     });
 
     it('does not report an authored topic whose twin the site excludes', () => {
-        // `grids/` stays Angular-owned, so the generated copy shadows nothing.
-        expect(isShadowedAuthoredFile(`${authored('en')}/components/grids/grid.md`)).toBe(false);
+        // The `grids/` subdirectories stay Angular-owned, so the generated copy shadows nothing.
+        expect(isShadowedAuthoredFile(`${authored('en')}/components/grids/grid/filtering.md`)).toBe(false);
     });
 
     it('does not report a topic in a language the generator does not emit', () => {
@@ -161,7 +165,7 @@ describe('requireAngularOverlayRoot', () => {
         const root = requireAngularOverlayRoot('en', repo);
 
         expect(root.dir.replace(/\\/g, '/')).toBe(`${overlay('en')}/components`);
-        expect(root.exclude).toEqual(['changelog/**', 'grids/**']);
+        expect(root.exclude).toEqual(['changelog/**', 'grids/*/**']);
     });
 
     it('throws for a generated language whose overlay is missing, naming the command', () => {
