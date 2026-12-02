@@ -54,11 +54,24 @@ The move is finished only when all of these are done, in the same change:
 3. **Update both tables of contents.** In `docs/angular/src/content/en/components/toc.json`, change
    the entry's `href` to the xplat path (`tabs.mdx` → `layouts/tabs.mdx`); in
    `docs/xplat/src/content/en/toc.json`, remove `"exclude": ["Angular"]` from the entry.
-4. **Run `npm run check-relative-links:ci`** and fix what it reports.
+4. **Redirect the old Angular URL.** The page now has the xplat path, so add a permanent redirect
+   from the old path to the new one in `docs/angular/public/web.config`, with the condition that the
+   old page is gone (`{REQUEST_FILENAME}.html` is not a file): the Japanese site keeps the old page
+   until the JP sync moves it. Without the redirect, the old URL lands on Getting Started, as the
+   Tabs and Rating URLs did.
+5. **Run `npm run check-relative-links:ci`** and fix what it reports.
+
+**Grid topics move the same way.** A grid template (`docs/angular/src/content/en/grids_templates/`)
+serves every grid, so its move covers each grid page it generates: delete the template, point each
+grid's Angular TOC entry at `grids/<grid>/<topic>.mdx`, and remove Angular from each grid's xplat TOC
+entry. The generator takes a `grids/` page to Angular by its own TOC entry, even under a grid overview
+that still excludes Angular, and points the page's links to the grid topics Angular keeps at the
+Angular pages. The templates link a moved topic through `/{ComponentXplatPath}/<topic>`, and a moved
+overview through `/{ComponentOverviewPath}`.
 
 Until a topic is rewritten, its Angular file is the live source, and a small fix to it (a typo, a
 link, one snippet) is made there, in place. A topic stays in the Angular tree for good only when it
-has no xplat counterpart and is not getting one (an Angular-only component, the grid templates).
+has no xplat counterpart and is not getting one (an Angular-only component).
 
 The **same section list, order, and names apply to both sets.** Differences are mechanical only (see
 Per-framework mechanics), never the shape of the page. **Dependencies** appears in both sets — it
