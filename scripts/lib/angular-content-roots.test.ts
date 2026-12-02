@@ -32,13 +32,13 @@ beforeEach(() => {
     // one under a directory the site keeps for itself.
     touch(`${authored('en')}/components/charts/pie.md`);
     touch(`${authored('en')}/components/unique.md`);
-    touch(`${authored('en')}/components/grids/grid/filtering.md`);
+    touch(`${authored('en')}/components/grids/grid/topic.md`);
     touch(`${authored('jp')}/components/charts/pie.md`);
     touch(`${authored('kr')}/components/charts/pie.md`);
 
     // Overlay tree: the generated twins, plus the excluded subtrees.
     touch(`${overlay('en')}/components/charts/pie.md`);
-    touch(`${overlay('en')}/components/grids/grid/filtering.md`);
+    touch(`${overlay('en')}/components/grids/grid/topic.md`);
     touch(`${overlay('en')}/components/changelog/notes.md`);
     touch(`${overlay('jp')}/components/charts/pie.md`);
 });
@@ -69,12 +69,12 @@ describe('isUnservedOverlayFile', () => {
     });
 
     it('normalises Windows separators', () => {
-        expect(isUnservedOverlayFile(`${ANGULAR_OVERLAY_ROOT}/en/components/grids/grid/filtering.md`.replace(/\//g, '\\')))
+        expect(isUnservedOverlayFile(`${ANGULAR_OVERLAY_ROOT}/en/components/grids/grid/topic.md`.replace(/\//g, '\\')))
             .toBe(true);
     });
 
     it('never treats an authored file as an unserved overlay file', () => {
-        expect(isUnservedOverlayFile(`${ANGULAR_AUTHORED_ROOT}/en/components/grids/grid/filtering.md`)).toBe(false);
+        expect(isUnservedOverlayFile(`${ANGULAR_AUTHORED_ROOT}/en/components/grids/grid/topic.md`)).toBe(false);
     });
 });
 
@@ -89,7 +89,7 @@ describe('isShadowedAuthoredFile', () => {
 
     it('does not report an authored topic whose twin the site excludes', () => {
         // The `grids/` subdirectories stay Angular-owned, so the generated copy shadows nothing.
-        expect(isShadowedAuthoredFile(`${authored('en')}/components/grids/grid/filtering.md`)).toBe(false);
+        expect(isShadowedAuthoredFile(`${authored('en')}/components/grids/grid/topic.md`)).toBe(false);
     });
 
     it('does not report a topic in a language the generator does not emit', () => {
