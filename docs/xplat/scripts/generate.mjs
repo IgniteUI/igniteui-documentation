@@ -1081,15 +1081,19 @@ function expandSharedFiles(sharedSrcDir, gridsOutDir) {
 
             // 3. Apply replacements + component tokens to frontmatter only.
             //    Body tokens ({Platform} etc.) are still handled by the Vite plugin
-            //    at build time via _componentKey.
+            //    at build time via _componentKey. The Angular site has no such plugin,
+            //    so on Angular the body is resolved here too.
             const compTokens = [...comp.tokens].sort((a, b) => b.name.length - a.name.length);
-            content = content.replace(/^(---[\s\S]*?^---)/m, fm => {
-                let resolved = applyReplacements(fm);
+            const resolveTokens = text => {
+                let resolved = applyReplacements(text);
                 for (const { name, value } of compTokens) {
                     resolved = resolved.replaceAll(name, value);
                 }
                 return resolved;
-            });
+            };
+            content = PLATFORM === 'Angular'
+                ? resolveTokens(content)
+                : content.replace(/^(---[\s\S]*?^---)/m, resolveTokens);
 
             // 4. Add _componentKey to frontmatter and strip docfx-only fields
             content = content.replace(/^(---)([\s\S]*?)(^---)/m, (_m, open, body, close) => {
