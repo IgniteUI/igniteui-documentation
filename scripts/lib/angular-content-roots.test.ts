@@ -32,13 +32,12 @@ beforeEach(() => {
     // one under a directory the site keeps for itself.
     touch(`${authored('en')}/components/charts/pie.md`);
     touch(`${authored('en')}/components/unique.md`);
-    touch(`${authored('en')}/components/grids/grid/topic.md`);
+    touch(`${authored('en')}/components/changelog/notes.md`);
     touch(`${authored('jp')}/components/charts/pie.md`);
     touch(`${authored('kr')}/components/charts/pie.md`);
 
     // Overlay tree: the generated twins, plus the excluded subtrees.
     touch(`${overlay('en')}/components/charts/pie.md`);
-    touch(`${overlay('en')}/components/grids/grid/topic.md`);
     touch(`${overlay('en')}/components/changelog/notes.md`);
     touch(`${overlay('jp')}/components/charts/pie.md`);
 });
@@ -48,20 +47,21 @@ afterEach(() => {
 });
 
 describe('isUnservedOverlayFile', () => {
-    it.each(['changelog', 'grids/grid'])('treats the overlay %s directory as unserved', dir => {
-        expect(isUnservedOverlayFile(`${ANGULAR_OVERLAY_ROOT}/en/components/${dir}/topic.md`)).toBe(true);
+    it('treats the overlay changelog directory as unserved', () => {
+        expect(isUnservedOverlayFile(`${ANGULAR_OVERLAY_ROOT}/en/components/changelog/topic.md`)).toBe(true);
     });
 
     it('serves an overlay file outside the excluded directories', () => {
         expect(isUnservedOverlayFile(`${ANGULAR_OVERLAY_ROOT}/en/components/charts/pie.md`)).toBe(false);
     });
 
-    it('serves an overlay topic at the top of grids/', () => {
-        expect(isUnservedOverlayFile(`${ANGULAR_OVERLAY_ROOT}/en/components/grids/data-grid.md`)).toBe(false);
+    // The generator emits a grids/ page for Angular only when the xplat TOC lists it.
+    it.each(['grids/data-grid.md', 'grids/grid/topic.md'])('serves the overlay grid topic %s', rel => {
+        expect(isUnservedOverlayFile(`${ANGULAR_OVERLAY_ROOT}/en/components/${rel}`)).toBe(false);
     });
 
     it('does not match a directory that merely starts with an excluded name', () => {
-        expect(isUnservedOverlayFile(`${ANGULAR_OVERLAY_ROOT}/en/components/gridsy/topic.md`)).toBe(false);
+        expect(isUnservedOverlayFile(`${ANGULAR_OVERLAY_ROOT}/en/components/changelogs/topic.md`)).toBe(false);
     });
 
     it('matches when the repo-relative path is prefixed by an absolute directory', () => {
@@ -69,12 +69,12 @@ describe('isUnservedOverlayFile', () => {
     });
 
     it('normalises Windows separators', () => {
-        expect(isUnservedOverlayFile(`${ANGULAR_OVERLAY_ROOT}/en/components/grids/grid/topic.md`.replace(/\//g, '\\')))
+        expect(isUnservedOverlayFile(`${ANGULAR_OVERLAY_ROOT}/en/components/changelog/notes.md`.replace(/\//g, '\\')))
             .toBe(true);
     });
 
     it('never treats an authored file as an unserved overlay file', () => {
-        expect(isUnservedOverlayFile(`${ANGULAR_AUTHORED_ROOT}/en/components/grids/grid/topic.md`)).toBe(false);
+        expect(isUnservedOverlayFile(`${ANGULAR_AUTHORED_ROOT}/en/components/changelog/notes.md`)).toBe(false);
     });
 });
 
@@ -88,8 +88,8 @@ describe('isShadowedAuthoredFile', () => {
     });
 
     it('does not report an authored topic whose twin the site excludes', () => {
-        // The `grids/` subdirectories stay Angular-owned, so the generated copy shadows nothing.
-        expect(isShadowedAuthoredFile(`${authored('en')}/components/grids/grid/topic.md`)).toBe(false);
+        // `changelog/` stays Angular-owned, so the generated copy shadows nothing.
+        expect(isShadowedAuthoredFile(`${authored('en')}/components/changelog/notes.md`)).toBe(false);
     });
 
     it('does not report a topic in a language the generator does not emit', () => {
@@ -165,7 +165,7 @@ describe('requireAngularOverlayRoot', () => {
         const root = requireAngularOverlayRoot('en', repo);
 
         expect(root.dir.replace(/\\/g, '/')).toBe(`${overlay('en')}/components`);
-        expect(root.exclude).toEqual(['changelog/**', 'grids/*/**']);
+        expect(root.exclude).toEqual(['changelog/**']);
     });
 
     it('throws for a generated language whose overlay is missing, naming the command', () => {

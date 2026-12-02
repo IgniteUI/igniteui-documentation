@@ -463,8 +463,8 @@ function resolveLink(fileDir, href, langRoots = []) {
     if (!path) return { resolved: 'hash-only', missingExt: false };
 
     // Candidates re-anchored on a peer root can land on a file the site never
-    // serves (the overlay's excluded changelog/ and grids/ subdirectories); isServedFile()
-    // rejects those, or a broken /grids/... reference would pass.
+    // serves (the overlay's excluded changelog/); isServedFile()
+    // rejects those, or a broken /changelog/... reference would pass.
     const candidates = acrossRoots(resolve(fileDir, path), langRoots);
 
     for (const candidate of candidates) {
