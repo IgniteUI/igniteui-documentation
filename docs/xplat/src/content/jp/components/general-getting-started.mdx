@@ -585,13 +585,6 @@ builder.Services.AddIgniteUIBlazor();
 </head>
 ```
 
-4 - **Components/App.razor** ファイルで、Blazor スクリプトの前にスクリプト参照を追加します。スタイル シートとは異なり、**Assets** を介さずに直接参照します。**Assets** を介すと、コンポーネントはスタイルが適用されない状態で表示され、エラーも表示されません。
-
-```razor
-<script src="_content/IgniteUI.Blazor/app.bundle.js"></script>
-<script src="@Assets["_framework/blazor.web.js"]"></script>
-```
-
 ### コンポーネント モジュール
 
 ほとんどのアプリでは `builder.Services.AddIgniteUIBlazor()` を呼び出すだけで十分です。各コンポーネントは、初めてレンダリングされるときにクライアント リソースを読み込みます。次の場合は、モジュールを明示的に登録します。
@@ -626,7 +619,7 @@ builder.Services.AddIgniteUIBlazor(
 
 ## Ignite UI for Blazor コンポーネントの追加
 
-インタラクティブ レンダー モードが設定された Razor ページに Ignite UI for Blazor コンポーネントを追加します。Interactivity location が Per page/component の場合は、`@rendermode` ディレクティブのあるページが該当します。テンプレートの **Home** ページには `@rendermode` ディレクティブがないため、Interactivity location が Per page/component の場合に **Home** ページに Ignite UI for Blazor コンポーネントを追加しても動作しません (コンポーネントはスタイルが適用されない状態で表示され、エラーも表示されません)。この場合は **Home** ページに `@rendermode` ディレクティブを設定するか、**Home** ページではない `@rendermode` ディレクティブのあるページに Ignite UI for Blazor コンポーネントを追加します。WebAssembly または Auto レンダー モードでは、ページをクライアント プロジェクトに配置する必要があります。
+インタラクティブ レンダー モードが設定された Razor ページに Ignite UI for Blazor コンポーネントを追加します。Interactivity location が Per page/component の場合は、`@rendermode` ディレクティブのあるページが該当しますが、テンプレートの **Home** ページには `@rendermode` ディレクティブがありません。そのため、**Home** ページに追加した Ignite UI for Blazor コンポーネントは動作せず、スタイルが適用されない状態で表示され、エラーも表示されません。この場合は、**Home** ページに `@rendermode` ディレクティブを設定するか、`@rendermode` ディレクティブのある別のページを使用します。WebAssembly または Auto レンダー モードでは、ページをクライアント プロジェクトに配置する必要があります。
 </PlatformBlock>
 
 <PlatformBlock for="WinUI">
@@ -822,16 +815,10 @@ Blazor アプリケーションをビルドして実行します。
 
 ## スタンドアロンの Blazor WebAssembly アプリ
 
-**Blazor WebAssembly Standalone App** テンプレート (`dotnet new blazorwasm`) で作成したアプリでは、すべてのコンポーネントがインタラクティブなため、レンダー モードは必要ありません。上記の手順に従い、次の点を変更します。
-
-- **wwwroot/index.html** ファイルの **`<head>`** 要素にスタイル シートを追加します。このファイルは Razor ではなく通常の HTML のため、**Assets** を使わずに、手順 3 の直接参照の形式で記述します。
-- 手順 4 のスクリプト参照は省略します。
+**Blazor WebAssembly Standalone App** テンプレート (`dotnet new blazorwasm`) で作成したアプリでは、すべてのコンポーネントがインタラクティブなため、レンダー モードは必要ありません。上記の手順に従います。ただし、スタイル シートは **wwwroot/index.html** ファイルの **`<head>`** 要素に追加します。このファイルは Razor ではなく通常の HTML のため、**Assets** を使わずに、手順 3 の直接参照の形式で記述します。
 
 ## 既存の Blazor Server アプリ
 
-.NET 8 より前に **Blazor Server App** テンプレートで作成したアプリは引き続きサポートされていますが、Microsoft は Blazor Web App を推奨しています。[Blazor Server アプリを Blazor Web App に変換する](https://learn.microsoft.com/aspnet/core/migration/70-to-80#convert-a-blazor-server-app-into-a-blazor-web-app)を参照してください。変換するまでは、レンダー モードは必要ありません。上記の手順に従い、次の点を変更します。
-
-- **Pages/_Host.cshtml** ファイル (.NET 6 では **Pages/_Layout.cshtml**) の **`<head>`** 要素にスタイル シートを追加します。
-- 手順 4 のスクリプト参照は省略します。
+.NET 8 より前に **Blazor Server App** テンプレートで作成したアプリは引き続きサポートされていますが、Microsoft は Blazor Web App を推奨しています。[Blazor Server アプリを Blazor Web App に変換する](https://learn.microsoft.com/aspnet/core/migration/70-to-80#convert-a-blazor-server-app-into-a-blazor-web-app)を参照してください。変換するまでは、レンダー モードは必要ありません。上記の手順に従います。ただし、スタイル シートは **Pages/_Host.cshtml** ファイル (.NET 6 では **Pages/_Layout.cshtml**) の **`<head>`** 要素に追加します。
 
 </PlatformBlock>
