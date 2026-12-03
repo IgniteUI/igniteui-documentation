@@ -141,11 +141,7 @@ igx-grid.igx-grid[role="grid"]                         // aria-rowcount and aria
 
 ## Getting Started
 
-<PlatformBlock for="React,WebComponents,Blazor">
-
-To use the {Platform} Data Grid, follow the [{ProductName} Getting Started](../general-getting-started.mdx) topic for the basic project setup.
-
-</PlatformBlock>
+To use the {Platform} Data Grid, follow the <PlatformBlock for="Angular">[{ProductName} Getting Started](../general/getting-started.mdx)</PlatformBlock><PlatformBlock for="React,WebComponents,Blazor">[{ProductName} Getting Started](../general-getting-started.mdx)</PlatformBlock> topic for the basic project setup<PlatformBlock for="Angular">, or install {ProductName} with `ng add igniteui-angular`</PlatformBlock>.
 
 <PlatformBlock for="WebComponents">
 
@@ -233,7 +229,7 @@ Then add the namespace to **_Imports.razor**:
 
 <PlatformBlock for="Angular">
 
-Install {ProductName} with `ng add igniteui-angular`, or follow the [Getting Started](../general/getting-started.mdx) topic. Then add the [`IGX_GRID_DIRECTIVES`](https://github.com/IgniteUI/igniteui-angular/blob/master/projects/igniteui-angular/grids/grid/src/grid.module.ts) token to the `imports` of your component. It holds the <ApiLink type="Grid" />, the column, toolbar and paginator components and the template directives; to import only the grid, use `IgxGridComponent`:
+Then add the [`IGX_GRID_DIRECTIVES`](https://github.com/IgniteUI/igniteui-angular/blob/master/projects/igniteui-angular/grids/grid/src/grid.module.ts) token to the `imports` of your component. It holds the <ApiLink type="Grid" />, the column, toolbar and paginator components and the template directives; to import only the grid, use `IgxGridComponent`:
 
 ```typescript
 // home.component.ts
@@ -313,7 +309,7 @@ With <ApiLink type="Grid" member="autoGenerate" />, the grid creates a <ApiLink 
 
 ### Column Configuration
 
-Each <ApiLink type="Column" /> in the columns collection of the grid defines one column and the features enabled for it, such as **sorting** and **filtering**, and can have cell, header and footer templates.
+Each <ApiLink type="Column" /> in the <PlatformBlock for="Angular,React,WebComponents"><ApiLink type="Grid" member="columns" /></PlatformBlock><PlatformBlock for="Blazor">columns</PlatformBlock> collection of the grid defines one column and the features enabled for it, such as **sorting** and **filtering**, and can have cell, header and footer templates.
 
 #### Defining Columns
 
@@ -378,7 +374,7 @@ constructor() {
 
 Each column takes its templates as `ng-template` elements marked with the template directives of the grid.
 
-To pass your own data to the templates of a column, set its <ApiLink type="CellTemplateContext" member="additionalTemplateContext" /> input:
+To pass your own data to the templates of a column, set its <ApiLink type="Column" member="additionalTemplateContext" /> input:
 
 ```html
 <igx-column [additionalTemplateContext]="contextObject">
@@ -396,7 +392,7 @@ public contextObject = { firstProperty: 'testValue', secondProperty: 'testValue1
 
 #### Header Template
 
-A header template replaces the content of the column header. The snippet below formats the header text in upper case:
+A header template replaces the content of the column header. Its context holds the column object. The snippet below formats the header text in upper case:
 
 <PlatformBlock for="Angular">
 
@@ -444,7 +440,7 @@ public formatUppercase(value: string) {
 <IgbColumn Field="Name" HeaderTemplateScript="UpperCaseTemplate" />
 ```
 
-The `*Script` parameters name templates that a JavaScript file in **wwwroot** registers. The file is an ES module: it imports `registerScript` and `html` from `./_content/IgniteUI.Blazor/api.js`, and the host page loads it with `<script type="module">` after the Blazor script.
+The `*Script` parameters name templates that a JavaScript file in **wwwroot** registers. The file is an ES module: it imports `registerScript` and `html` from `./_content/IgniteUI.Blazor/api.js`, and the host page loads it with `<script type="module">` after the Blazor script. `api.js` comes with {ProductName} 26.2; in earlier versions, register templates with the global `igRegisterScript` function and take `html` from `window.igTemplating.html`.
 
 ```javascript
 import { registerScript, html } from './_content/IgniteUI.Blazor/api.js';
@@ -479,6 +475,8 @@ function formatUppercase(value: string) {
 ```
 
 </PlatformBlock>
+
+When the header template is used along with grouping or moving, see [Why can't I click the elements in my column header template?](#why-cant-i-click-the-elements-in-my-column-header-template)
 
 #### Cell Template
 
@@ -1039,17 +1037,7 @@ This makes the **ProductName** column sortable and editable, and the grid shows 
 
 #### Custom Display Format
 
-<PlatformBlock for="Angular">
-
-The grid formats the values of date, number, currency and percent columns with the Angular [`DatePipe`](https://angular.dev/api/common/DatePipe), [`DecimalPipe`](https://angular.dev/api/common/DecimalPipe), [`CurrencyPipe`](https://angular.dev/api/common/CurrencyPipe) and [`PercentPipe`](https://angular.dev/api/common/PercentPipe). Formatting changes only what the column displays; data operations use the values in your data source. The format follows the <ApiLink type="Grid" member="locale" /> of the grid, which falls back to the application locale (`'en-US'` by default); see [Setting up the locale of your app](https://angular.dev/guide/i18n/locale-id).
-
-</PlatformBlock>
-
-<PlatformBlock for="React,WebComponents,Blazor">
-
-The {Platform} Data Grid formats the values of date, number, currency and percent columns for display, following the <ApiLink type="Grid" member="locale" /> of the grid. Formatting changes only what the column displays; sorting, filtering and the other data operations use the values in your data. The [Column Types](./_shared/column-types.mdx#default-template) topic describes the format options of each column type.
-
-</PlatformBlock>
+The {Platform} Data Grid formats the values of date, number, currency and percent columns <PlatformBlock for="Angular">with the Angular [`DatePipe`](https://angular.dev/api/common/DatePipe), [`DecimalPipe`](https://angular.dev/api/common/DecimalPipe), [`CurrencyPipe`](https://angular.dev/api/common/CurrencyPipe) and [`PercentPipe`](https://angular.dev/api/common/PercentPipe)</PlatformBlock><PlatformBlock for="React,WebComponents,Blazor">for display, following the <ApiLink type="Grid" member="locale" /> of the grid</PlatformBlock>. Formatting changes only what the column displays; sorting, filtering and the other data operations use the values in your data. <PlatformBlock for="Angular">The format follows the <ApiLink type="Grid" member="locale" /> of the grid, which falls back to the application locale (`'en-US'` by default); see [Setting up the locale of your app](https://angular.dev/guide/i18n/locale-id).</PlatformBlock><PlatformBlock for="React,WebComponents,Blazor">The [Column Types](./_shared/column-types.mdx#default-template) topic describes the format options of each column type.</PlatformBlock>
 
 The optional formatting parameters are:
 
@@ -1129,7 +1117,7 @@ const columnPipeArgs: IgrColumnPipeArgs = {
 
 </PlatformBlock>
 
-A date column, such as `OrderDate`, uses only <PlatformBlock for="Angular"><ApiLink type="IColumnPipeArgs" kind="interface" member="format" /></PlatformBlock><PlatformBlock for="React,WebComponents,Blazor"><ApiLink type="ColumnPipeArgs" member="format" /></PlatformBlock> and <PlatformBlock for="Angular"><ApiLink type="IColumnPipeArgs" kind="interface" member="timezone" /></PlatformBlock><PlatformBlock for="React,WebComponents,Blazor"><ApiLink type="ColumnPipeArgs" member="timezone" /></PlatformBlock>, and a number column, such as `UnitPrice`, uses only <PlatformBlock for="Angular"><ApiLink type="IColumnPipeArgs" kind="interface" member="digitsInfo" /></PlatformBlock><PlatformBlock for="React,WebComponents,Blazor"><ApiLink type="ColumnPipeArgs" member="digitsInfo" /></PlatformBlock>.
+A date column, such as `OrderDate`, uses only <PlatformBlock for="Angular"><ApiLink type="IColumnPipeArgs" kind="interface" member="format" /></PlatformBlock><PlatformBlock for="React,WebComponents,Blazor"><ApiLink type="ColumnPipeArgs" member="format" /></PlatformBlock> and <PlatformBlock for="Angular"><ApiLink type="IColumnPipeArgs" kind="interface" member="timezone" /></PlatformBlock><PlatformBlock for="React,WebComponents,Blazor"><ApiLink type="ColumnPipeArgs" member="timezone" /></PlatformBlock>, and a number column, such as `UnitPrice`, uses only <PlatformBlock for="Angular"><ApiLink type="IColumnPipeArgs" kind="interface" member="digitsInfo" /></PlatformBlock><PlatformBlock for="React,WebComponents,Blazor"><ApiLink type="ColumnPipeArgs" member="digitsInfo" /></PlatformBlock>.<PlatformBlock for="Angular"> For details, see [Localizing your app](https://angular.dev/guide/i18n) in the Angular documentation.</PlatformBlock>
 
 <PlatformBlock for="Angular">
 
@@ -1139,26 +1127,7 @@ The [Column Types](./_shared/column-types.mdx#default-template) topic lists all 
 
 ### Data Binding
 
-The {Platform} Data Grid binds to an array of objects.
-
-<PlatformBlock for="Blazor">
-
-A value can be a primitive or a nested object; to show an array value, give its column a cell template. When auto-generation is on, every record must have the same keys.
-
-</PlatformBlock>
-
-<PlatformBlock for="Angular,React,WebComponents">
-
-#### Data Structure
-
-The <ApiLink type="Grid" /> displays flat records and records with nested objects.
-
-<DocsAside type="warning">
-**The key values must not contain arrays**. To show an array value, give its column a cell template, as the [Complex Data Binding](#complex-data-binding) section shows.
-If you use <ApiLink type="Grid" member="autoGenerate" /> columns **the data keys must be identical.**
-</DocsAside>
-
-</PlatformBlock>
+The {Platform} Data Grid binds to an array of objects. A value can be a primitive or a nested object, but not an array; to show an array value, give its column a cell template, as the [Complex Data Binding](#complex-data-binding) section shows. When <ApiLink type="Grid" member="autoGenerate" /> is on, every record must have the same keys.
 
 #### Remote Data Binding
 
@@ -1706,7 +1675,7 @@ The result:
 
 #### Working with Flat Data
 
-With flat data the approach is the same, but the template reads the whole record from the <PlatformBlock for="Angular"><ApiLink type="GridRowComponent" member="data" /></PlatformBlock><PlatformBlock for="React,WebComponents"><ApiLink type="RowType" member="data" /></PlatformBlock><PlatformBlock for="Blazor"><ApiLink type="GridRow" member="data" /></PlatformBlock> property of the <PlatformBlock for="Angular"><ApiLink type="GridRowComponent" /></PlatformBlock><PlatformBlock for="React,WebComponents"><ApiLink type="RowType" /></PlatformBlock><PlatformBlock for="Blazor"><ApiLink type="GridRow" /></PlatformBlock> instead of the cell value, so one column can show several fields of the record.
+With flat data the approach is the same, but the template reads the whole record from the <PlatformBlock for="Angular,React,WebComponents"><ApiLink type="RowType" member="data" /></PlatformBlock><PlatformBlock for="Blazor"><ApiLink type="GridRow" member="data" /></PlatformBlock> property of the <PlatformBlock for="Angular,React,WebComponents"><ApiLink type="RowType" /></PlatformBlock><PlatformBlock for="Blazor"><ApiLink type="GridRow" /></PlatformBlock> instead of the cell value, so one column can show several fields of the record.
 
 The example uses this data:
 
@@ -1900,7 +1869,7 @@ This template only displays the fields; to edit them, add a cell editing templat
 <PlatformBlock for="Angular">
 
 ```html
-<igx-column>
+<igx-column field="Address" header="Address" width="25%" editable="true">
     <ng-template igxCellEditor let-cell="cell">
         <div class="address-container">
             <span>
@@ -2159,9 +2128,8 @@ Each feature of the {Platform} Data Grid has its own topic.
 | [Group By](./grid/groupby.mdx) | Grouping by column values with expandable group rows, group row templates and group summaries. |
 | [Summaries](./_shared/summaries.mdx) | Column summaries in the grid footer with built-in and custom summary operands. |
 | [Search](./_shared/search.mdx) | Text search across the grid with highlighting, case sensitivity and exact match. |
-<PlatformBlock for="Angular">| [Paging](./_shared/paging.mdx) | Built-in paginator, custom paginator templates and remote paging. |
-</PlatformBlock><PlatformBlock for="React,WebComponents,Blazor">| [Paging](./_shared/paging.mdx) | Built-in paginator and [remote paging](./_shared/remote-data-operations.mdx#remote-paging). |
-</PlatformBlock>| [Editing](./_shared/editing.mdx) | [Cell editing](./_shared/cell-editing.mdx), [row editing](./_shared/row-editing.mdx), [row adding](./_shared/row-adding.mdx), [batch editing](./_shared/batch-editing.mdx), editing templates, validation and an API for create, update and delete operations. |
+| [Paging](./_shared/paging.mdx) | Built-in paginator<PlatformBlock for="Angular">, custom paginator templates</PlatformBlock> and [remote paging](./_shared/remote-data-operations.mdx#remote-paging). |
+| [Editing](./_shared/editing.mdx) | [Cell editing](./_shared/cell-editing.mdx), [row editing](./_shared/row-editing.mdx), [row adding](./_shared/row-adding.mdx), [batch editing](./_shared/batch-editing.mdx), editing templates, [validation](./_shared/validation.mdx) and an API for create, update and delete operations. |
 | [Selection](./_shared/selection.mdx) | [Row](./_shared/row-selection.mdx), [cell](./_shared/cell-selection.mdx) and [column](./_shared/column-selection.mdx) selection in single, multiple and none modes. |
 | Columns | [Hiding](./_shared/column-hiding.mdx), [moving](./_shared/column-moving.mdx), [pinning](./_shared/column-pinning.mdx), [resizing](./_shared/column-resizing.mdx), [column data types](./_shared/column-types.mdx), [multi-column headers](./_shared/multi-column-headers.mdx) and [collapsible column groups](./_shared/collapsible-column-groups.mdx). |
 | Rows | [Row pinning](./_shared/row-pinning.mdx), [row dragging](./_shared/row-drag.mdx), [row actions](./_shared/row-actions.mdx), [master-detail](./grid/master-detail.mdx), [multi-row layout](./_shared/multi-row-layout.mdx) and [cell merging](./_shared/cell-merging.mdx). |
@@ -2589,7 +2557,7 @@ The {Platform} Data Grid has the following limitations.
 | --- | --- |
 | Column widths in `%` and `px` | Mixing percentage and pixel column widths is not supported. |
 | Filtering a number column | A value that is not a number in the filter input returns `NaN`. |
-| Data Grid width and column widths | Unless the `width` of the Data Grid is `null`, the column widths do not determine the width of the Data Grid; the width of the Data Grid or of its parent container does. |
+| Data Grid width and column widths | Unless the <ApiLink type="Grid" member="width" /> of the Data Grid is `null`, the column widths do not determine the width of the Data Grid; the width of the Data Grid or of its parent container does. |
 | Minimum column width | Resizing or auto-sizing doesn't make a column narrower than 56 px (small), 64 px (medium) or 80 px (large), depending on `--ig-size`, unless the column has a minimum width of its own. A narrower width that you set yourself applies. |
 <PlatformBlock for="Angular">| `OnPush` change detection | The Data Grid uses `ChangeDetectionStrategy.OnPush`. When a customization changes what the Data Grid shows, make sure that the Data Grid is notified about the change. |
 </PlatformBlock>| Row height and virtualization | A custom cell template that is outside the viewport does not affect the row height until it scrolls into view. |
@@ -2626,7 +2594,7 @@ The {Platform} Data Grid API reference lists the complete API surface for the ta
 - <ApiLink type="CellType" />
 - <ApiLink type="GridToolbar" />
 - <ApiLink type="Paginator" />
-- <ApiLink type="GridRowComponent" />
+- <ApiLink type="RowType" />
 - <ApiLink type="CellTemplateContext" />
 - <ApiLink type="IColumnPipeArgs" kind="interface" />
 - <ApiLink kind="sass" module="themes" type="function-grid-theme" label="grid-theme" />
@@ -2705,7 +2673,7 @@ These questions cover the license of the {Platform} Data Grid,<PlatformBlock for
 
 <Faq>
   <FaqItem question="Is the {Platform} Data Grid free?" indicatorPosition="end">
-    <PlatformBlock for="Angular">No. The Angular Data Grid is a Premium component: `igniteui-angular` is dual-licensed, and the grids are under the Infragistics commercial license, which customer-facing deployments require. The free, open-source grid is [Grid Lite](../grid-lite/overview.mdx), released under the MIT license. [Open-Source vs Premium](../general/open-source-vs-premium.mdx) lists the open-source and the Premium components.</PlatformBlock><PlatformBlock for="React,WebComponents,Blazor">No. The {Platform} Data Grid is a Premium component under the Infragistics Ultimate license, and customer-facing deployments require a commercial license. The free, open-source grid is [Grid Lite](../grid-lite/overview.mdx), released under the MIT license. [Open-Source vs Premium](../general-open-source-vs-premium.mdx) lists the open-source and the Premium components.</PlatformBlock>
+    No. The {Platform} Data Grid is a Premium component<PlatformBlock for="Angular">: `igniteui-angular` is dual-licensed, and the grids are under the Infragistics commercial license, which customer-facing deployments require</PlatformBlock><PlatformBlock for="React,WebComponents,Blazor"> under the Infragistics Ultimate license, and customer-facing deployments require a commercial license</PlatformBlock>. The free, open-source grid is [Grid Lite](../grid-lite/overview.mdx), released under the MIT license. <PlatformBlock for="Angular">[Open-Source vs Premium](../general/open-source-vs-premium.mdx)</PlatformBlock><PlatformBlock for="React,WebComponents,Blazor">[Open-Source vs Premium](../general-open-source-vs-premium.mdx)</PlatformBlock> lists the open-source and the Premium components.
   </FaqItem><PlatformBlock for="Angular"><FaqItem question="Is the Angular Data Grid a page layout grid?" indicatorPosition="end">
     No. The Angular Data Grid is a data component that displays records in rows and columns; it doesn't arrange the content of a page. For a responsive, Bootstrap-like page layout, {ProductName} has the flex-based [Layout Manager](../layout.mdx) directives. The size of the Angular Data Grid itself follows its container and its `width` and `height`; see [Grid Sizing](./_shared/sizing.mdx).
   </FaqItem></PlatformBlock>
