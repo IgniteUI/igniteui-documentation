@@ -11,7 +11,7 @@ Version: v9 · 2026-11-26 · igniteui doc-skill set. Restructured out of SKILL.m
    `<PlatformBlock for="Angular">`. Most Angular component topics still sit in the Angular tree;
    rewriting one to the standard is what moves it — write it in the xplat tree and, in the same
    change, delete the old Angular `.mdx`, repoint every link to it, update both `toc.json` files,
-   redirect the old Angular URL, and run the relative-link check (the five steps in house-style →
+   redirect the old Angular URL, and run the link checks (the five steps in house-style →
    "Two doc sets"; a grid template moves the same way). A small fix
    to a topic that is not being rewritten stays in its Angular file. A topic with no xplat
    counterpart, and none planned, is written in the Angular set: its own file, plain prose, no

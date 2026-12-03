@@ -50,24 +50,54 @@ The move is finished only when all of these are done, in the same change:
    grid templates, xplat topics that link the Angular page from a `<PlatformBlock for="Angular">`,
    and the links inside the moved topic itself, whose relative paths now start from a different
    folder (Tabs links `../general/getting-started.mdx` for Angular and
-   `../general-getting-started.mdx` for the other platforms).
+   `../general-getting-started.mdx` for the other platforms). When only a link differs by platform,
+   put just the link in a pair of inline PlatformBlocks, as Tabs does, instead of copying its
+   paragraph per platform; a link inside a sentence is the inline context the PlatformBlock skill
+   allows. Keep a link's `#anchor` only if the new page has that heading; no check validates anchors.
 3. **Update both tables of contents.** In `docs/angular/src/content/en/components/toc.json`, change
    the entry's `href` to the xplat path (`tabs.mdx` → `layouts/tabs.mdx`); in
-   `docs/xplat/src/content/en/toc.json`, remove `"exclude": ["Angular"]` from the entry.
+   `docs/xplat/src/content/en/toc.json`, remove `Angular` from the entry's `exclude` and leave the
+   other platforms there. If xplat has no entry, add one that excludes the platforms the page
+   doesn't cover.
 4. **Redirect the old Angular URL.** The page now has the xplat path, so add a permanent redirect
    from the old path to the new one in `docs/angular/public/web.config`, with the condition that the
    old page is gone (`{REQUEST_FILENAME}.html` is not a file): the Japanese site keeps the old page
    until the JP sync moves it. Without the redirect, the old URL lands on Getting Started, as the
    Tabs and Rating URLs did.
-5. **Run `npm run check-relative-links:ci`** and fix what it reports.
+5. **Run `npm run check-relative-links:ci` and `npm run check-mdx-links:angular`** and fix what
+   they report. CI runs only the first. The second resolves the moved page's ApiLinks against the
+   Angular registry, where a missing symbol renders as plain code with no error.
 
 **Grid topics move the same way.** A grid template (`docs/angular/src/content/en/grids_templates/`)
 serves every grid, so its move covers each grid page it generates: delete the template, point each
 grid's Angular TOC entry at `grids/<grid>/<topic>.mdx`, and remove Angular from each grid's xplat TOC
-entry. The generator takes a `grids/` page to Angular by its own TOC entry, even under a grid overview
-that still excludes Angular, and points the page's links to the grid topics Angular keeps at the
-Angular pages. The templates link a moved topic through `/{ComponentXplatPath}/<topic>`, and a moved
-overview through `/{ComponentOverviewPath}`.
+entry. The generator takes a `grids/` page to Angular by its own TOC entry, even under a grid
+overview that still excludes Angular, and points the page's links to the grid topics and overviews
+Angular keeps at the Angular pages, so a moved page keeps its xplat links to other grid pages. Also:
+
+- **Names.** Angular's `treegrid`, `hierarchicalgrid` and `pivotgrid` folders are `tree-grid`,
+  `hierarchical-grid` and `pivot-grid` in xplat, and a single-grid topic can have another name there
+  (`pivotgrid/pivot-grid-features` is `grids/pivot-grid/features`). TOC hrefs and redirect targets
+  take the xplat names, and no check validates a redirect target.
+- **Redirects.** Redirect each page the template generated, including a copy that no TOC lists; a
+  Pivot Grid copy redirects to the Grid's page.
+- **Angular content.** An xplat grid page usually has Angular blocks already. Angular never served
+  them and they are older than the template, so take the Angular content from the template.
+- **Tokens.** A `_shared` page resolves the docConfig tokens and the `{Component*}` tokens of
+  `buildSharedComponents` in `docs/xplat/scripts/generate.mjs`. The template's `{igPath}`,
+  `{ComponentObjectRef}`, `{ComponentApiType}` and `{ComponentMainTopic}` would print as literal
+  text, so write their values per grid in `<ComponentBlock>`.
+- **Samples.** On Angular, `<Sample src="/{ComponentSample}/…">` resolves to `grids/<grid>/…`, not
+  the Angular samples' `grid/…` routes. Put it in `<PlatformBlock for="React,WebComponents,Blazor">`
+  and add the template's Angular demos per grid, as `_shared/filtering.mdx` does.
+- **Template links.** The templates link a moved topic through `/{ComponentXplatPath}/<topic>`, and
+  a grid's overview through `/{ComponentOverviewPath}`, so moving an overview means setting that
+  grid's `ComponentOverviewPath` in `docs/angular/src/scripts/grid-configs.mjs` to the xplat path. A
+  Pivot Grid copy that links a moved topic Angular's Pivot Grid doesn't have puts that link in
+  `<ComponentBlock for="Grid, TreeGrid, HierarchicalGrid">`.
+- **Local copies.** The build doesn't delete a deleted template's copies from your checkout
+  (`components/treegrid/<topic>.mdx` and the other grid folders, ignored by git). Delete them before
+  step 5, or the local checks see pages that CI doesn't have.
 
 Until a topic is rewritten, its Angular file is the live source, and a small fix to it (a typo, a
 link, one snippet) is made there, in place. A topic stays in the Angular tree for good only when it
