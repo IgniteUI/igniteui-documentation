@@ -1,6 +1,6 @@
 # Create workflow
 
-Version: v8 · 2026-11-20 · igniteui doc-skill set. Restructured out of SKILL.md v2 so the workflow can evolve without touching the router; steps 2, 3, 4 and 6 changed in v8 (see `.agents/CHANGELOG.md`). Blueprints, mechanics, and the frontmatter contract live in `house-style.md`; run the rubric self-check from `audit-rubric.md` before delivering.
+Version: v9 · 2026-11-26 · igniteui doc-skill set. Restructured out of SKILL.md v2 so the workflow can evolve without touching the router; step 5 changed in v9, steps 2, 3, 4 and 6 in v8 (see `.agents/CHANGELOG.md`). Blueprints, mechanics, and the frontmatter contract live in `house-style.md`; run the rubric self-check from `audit-rubric.md` before delivering.
 
 ## Steps
 
@@ -11,7 +11,8 @@ Version: v8 · 2026-11-20 · igniteui doc-skill set. Restructured out of SKILL.m
    `<PlatformBlock for="Angular">`. Most Angular component topics still sit in the Angular tree;
    rewriting one to the standard is what moves it — write it in the xplat tree and, in the same
    change, delete the old Angular `.mdx`, repoint every link to it, update both `toc.json` files,
-   and run the relative-link check (the four steps in house-style → "Two doc sets"). A small fix
+   redirect the old Angular URL, and run the link checks (the five steps in house-style →
+   "Two doc sets"; a grid template moves the same way). A small fix
    to a topic that is not being rewritten stays in its Angular file. A topic with no xplat
    counterpart, and none planned, is written in the Angular set: its own file, plain prose, no
    tokens.
@@ -49,7 +50,9 @@ Version: v8 · 2026-11-20 · igniteui doc-skill set. Restructured out of SKILL.m
      topics with close siblings only). Then run the companion `igniteui-topic-frontmatter` skill's
      cross-field consistency and body-support checks before delivery.
 5. **Lay out the canonical sections** in order for that topic type, required ones always present.
-   Feature-specific content goes as sub-headings under **Usage**, never as new top-level sections.
+   Feature-specific content goes as sub-headings under **Usage**, never as new top-level sections,
+   unless the topic's Figma design draws the section at that level (house-style → *Component topic —
+   canonical section order*; tell the author).
 6. **Fill each section in its mode**, in six passes:
    - **6a — Leads and modes.** Lead every section with one plain, specific sentence that names the
      component (and platform token where the set uses them) — except **Live Demo**, which holds
