@@ -197,8 +197,10 @@ function linkAngularGridTopics(content, linkRe, ownDir, up) {
     content = content.replace(linkRe, (match, lead, dir, name, hash = '') => {
         const xplatDir = dir || ownDir;
         const ngDir = ANGULAR_GRID_DIRS[xplatDir];
-        if (!ngDir || emitsGridPage(`grids/${xplatDir}/${name}`) || !hasAngularGridTopic(ngDir, name)) return match;
-        return `${lead}${up}${ngDir}/${name}.mdx${hash}`;
+        // Angular names a grid's overview after the grid: treegrid/tree-grid.
+        const ngName = name === 'overview' ? xplatDir : name;
+        if (!ngDir || emitsGridPage(`grids/${xplatDir}/${name}`) || !hasAngularGridTopic(ngDir, ngName)) return match;
+        return `${lead}${up}${ngDir}/${ngName}.mdx${hash}`;
     });
     if (linkRe !== GRID_DIR_LINK_RE) return content;
     return content.replace(UP_TO_GRIDS_LINK_RE, (match, lead, name, hash = '') => {
@@ -1028,8 +1030,8 @@ function ensureMdxImports(content) {
  * For each component:
  *  - Filters <!-- ComponentStart/End --> blocks (keep only the target component)
  *  - Filters <!-- Platform -->...<!-- end: Platform --> blocks for current PLATFORM
- *  - Applies replacements to frontmatter only (body handled by Vite plugin at build time)
- *  - Applies component-specific token replacements to frontmatter
+ *  - Applies replacements and component-specific token replacements to frontmatter, and on
+ *    Angular, which has no Vite plugin for the body, to the body too
  *  - Adds _componentKey frontmatter so the Vite plugin resolves {Component*} tokens in body
  *  - Strips docfx-only frontmatter fields (mentionedTypes, sharedComponents, namespace)
  *  - Ensures required MDX imports are present (Sample, PlatformBlock, ApiLink)
