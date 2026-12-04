@@ -355,7 +355,7 @@ import '@webcomponents/custom-elements/src/native-shim.js';
 
 ### Step 3 - Install Ignite UI for Web Components and lit-html
 
-1 - Install the Ignite UI for Web Component using **npm**. In this example, we will install the Map web component:
+1 - Install Ignite UI for Web Components using **npm**. In this example, we will install the Map web component:
 
 ```cmd
 npm install --save {PackageCore}
@@ -422,7 +422,7 @@ This command will run the build script we created earlier. The build script will
 Live Server is an extension to Visual Studio Code that allows you to launch a local development server with live reload feature for static & dynamic pages. This extension can be installed via the Visual Studio Code Extensions tab, or by downloading it from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer).
 </DocsAside>
 
-4 - Navigate to the **index.html** using a web browser on your local server. The final result should show interactive map of the world:
+4 - Navigate to the **index.html** using a web browser on your local server. The final result should show an interactive map of the world:
 
 {/*<Image src={geoMap} alt="geo-map" />*/}
 
@@ -606,7 +606,7 @@ For more information on installing Ignite UI for Blazor using NuGet, read the [I
 builder.Services.AddIgniteUIBlazor();
 ```
 
-2 - Add the **IgniteUI.Blazor.Controls** namespace in the **_Imports.razor** file (in both projects when there is a client project):
+2 - Add the **IgniteUI.Blazor.Controls** namespace to **_Imports.razor**. For solutions with both a server and a client project, add it to each project's **_Imports.razor** file:
 
 ```razor
 @using IgniteUI.Blazor.Controls
@@ -628,13 +628,6 @@ For .NET 9 or later applications, it is recommended to use the **Assets** collec
 </head>
 ```
 
-4 - Add the script reference before the Blazor script in the **Components/App.razor** file. Reference it directly, not through **Assets**:
-
-```razor
-<script src="_content/IgniteUI.Blazor/app.bundle.js"></script>
-<script src="@Assets["_framework/blazor.web.js"]"></script>
-```
-
 ### Component Modules
 
 Calling `builder.Services.AddIgniteUIBlazor()` is all most apps need: each component loads its client resources the first time it renders. Register modules explicitly to:
@@ -643,9 +636,11 @@ Calling `builder.Services.AddIgniteUIBlazor()` is all most apps need: each compo
 - use a component that is created only on the client, for example by a JavaScript template, where no Razor component requests its module;
 - enable features that no component requests on its own, such as chart interactivity (<ApiLink raw type="DataChartInteractivityModule" />) or the `*FullModule` bundles, all in the **{PackageCore}** package.
 
-List the modules in `\AddIgniteUIBlazor`, which loads them when the Ignite UI runtime starts:
+List the modules in `\AddIgniteUIBlazor`, which loads them when the Ignite UI runtime starts. The `@using` in **_Imports.razor** applies only to Razor files, so **Program.cs** needs its own `using`:
 
 ```csharp
+using IgniteUI.Blazor.Controls;
+
 builder.Services.AddIgniteUIBlazor(
     typeof(IgbBadgeModule),
     typeof(IgbDataChartInteractivityModule)
@@ -667,7 +662,7 @@ Or register a module later, with the injected runtime:
 
 ## Add Ignite UI for Blazor Component
 
-Add an Ignite UI for Blazor component to a razor page that has an interactive render mode. With the WebAssembly or Auto render mode, the page must be in the client project:
+Add an Ignite UI for Blazor component to a razor page that has an interactive render mode. With the Per page/component interactivity location, the template's **Home** page has no `@rendermode` directive, so components added there do not work, and no error is shown. Add the directive to the **Home** page, or use another page that has one. With the WebAssembly or Auto render mode, the page must be in the client project:
 </PlatformBlock>
 
 <PlatformBlock for="WinUI">
@@ -712,12 +707,24 @@ Licensed users take these from the Infragistics private NuGet feed. Add it as a 
 Visual Studio under **Tools** → **NuGet Package Manager** → **Package Manager Settings**, with the
 source set to `https://packages.infragistics.com/nuget/licensed/v3/index.json`.
 
+## Register the Infragistics platform services and set app to use Skia rendering (App.xaml.cs - OnLaunched)
+
+```csharp
+
+Infragistics.Core.WinUIPlatformRegistration.Register();
+Infragistics.SkiaSharpRenderer.Use();
+
+```
+
+*Note: Currently, Skia rendering is the only recommended approach.*
+
 ## Declare the Namespaces
 
 Each package of controls lives in its own namespace, and a XAML file declares the ones it uses. WinUI and
-Uno Platform uses the `using:` form:
+Uno Platform use the `using:` form:
 
 ```xml
+
 <Window
     xmlns:ig="using:Infragistics.Controls"
     xmlns:igCharts="using:Infragistics.Controls.Charts"
@@ -728,6 +735,7 @@ Uno Platform uses the `using:` form:
     xmlns:igInputs="using:Infragistics.Controls.Inputs"
     xmlns:igLayouts="using:Infragistics.Controls.Layouts">
 </Window>
+
 ```
 
 You only need the ones a file actually uses. Every code snippet in these topics is written with these
@@ -778,17 +786,31 @@ run `uno-check`, then come back here to add {ProductName}.
 | `\Infragistics.Uno.Charts` | charts and graphs | `\Infragistics.Controls.Charts` |
 | `\Infragistics.Uno.DataGrid` | the data grid | `\Infragistics.Controls.Grids` |
 | `\Infragistics.Uno.Gauges` | radial, linear and bullet gauges | `\Infragistics.Controls.Gauges` |
+| `\Infragistics.Uno.Maps` | the geographic map | `\Infragistics.Controls.Maps` |
+| `\Infragistics.Uno.Inputs` | inputs and editors | `\Infragistics.Controls.Inputs` |
+| `\Infragistics.Uno.Layouts` | toolbars and layout panels | `\Infragistics.Controls.Layouts` |
+| `\Infragistics.Uno.Dashboards` | the dashboard tile | `\Infragistics.Controls.Dashboards` |
+| `\Infragistics.Uno.Sparkline` | the sparkline | `\Infragistics.Controls.Charts` |
+| `\Infragistics.Uno.TreeMap` | the treemap | `\Infragistics.Controls.Charts` |
 | `\Infragistics.Uno.DataVisualization` | shared support for the visualization controls | — |
 
-A WebAssembly head takes the `Infragistics.Uno.Wasm.*` packages instead: **Infragistics.Uno.Wasm.Core**,
-**Infragistics.Uno.Wasm.Charts** and **Infragistics.Uno.Wasm.DataVisualization**.
-
-This is a narrower set than WinUI's. The geographic map, dashboard tile, inputs, layouts, sparkline and
-treemap have no Uno Platform package, so a topic covering those has no Uno Platform code to show.
+The packages are the same for every Uno Platform head, including WebAssembly. There are no
+platform-specific packages. The controls match the ones that WinUI offers.
 
 Licensed users take these from the Infragistics private NuGet feed. Add it as a package source in
 Visual Studio under **Tools** → **NuGet Package Manager** → **Package Manager Settings**, with the
 source set to `https://packages.infragistics.com/nuget/licensed/v3/index.json`.
+
+## Register the Infragistics platform services (App.xaml.cs)
+
+```csharp
+public App()
+{
+   Infragistics.Core.UnoPlatformRegistration.Register();
+   ...
+   this.InitializeComponent();
+}
+```
 
 ## Declare the Namespaces
 
@@ -799,7 +821,11 @@ Uno Platform uses the same `using:` form WinUI does, and the same namespaces:
     xmlns:ig="using:Infragistics.Controls"
     xmlns:igCharts="using:Infragistics.Controls.Charts"
     xmlns:igDataGrids="using:Infragistics.Controls.Grids"
-    xmlns:igGauges="using:Infragistics.Controls.Gauges">
+    xmlns:igGauges="using:Infragistics.Controls.Gauges"
+    xmlns:igMaps="using:Infragistics.Controls.Maps"
+    xmlns:igDashboards="using:Infragistics.Controls.Dashboards"
+    xmlns:igInputs="using:Infragistics.Controls.Inputs"
+    xmlns:igLayouts="using:Infragistics.Controls.Layouts">
 </Page>
 ```
 
@@ -853,13 +879,13 @@ Build and run the Blazor app.
 In an app created from the **Blazor WebAssembly Standalone App** template (`dotnet new blazorwasm`), every component is interactive, so no render mode is needed. Follow the steps above with these differences:
 
 - Add the style sheet in the **`<head>`** element of the **wwwroot/index.html** file.
-- Skip the script reference in step 4.
+- This file is plain HTML, not Razor, so use the direct link from step 3, not the **Assets** one.
 
 ## Existing Blazor Server Apps
 
 Apps created from the **Blazor Server App** template before .NET 8 are still supported, but Microsoft recommends Blazor Web Apps (see [Convert a Blazor Server app into a Blazor Web App](https://learn.microsoft.com/aspnet/core/migration/70-to-80#convert-a-blazor-server-app-into-a-blazor-web-app)). Until you convert, no render mode is needed. Follow the steps above with these differences:
 
 - Add the style sheet in the **`<head>`** element of the **Pages/_Host.cshtml** file (**Pages/_Layout.cshtml** in .NET 6).
-- Skip the script reference in step 4.
+- This file is a Razor Pages file, not a Razor component, so use the direct link from step 3, not the **Assets** one.
 
 </PlatformBlock>
