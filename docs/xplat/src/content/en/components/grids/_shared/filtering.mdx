@@ -1,335 +1,214 @@
 ---
 title: "{Platform} {ComponentTitle} Filtering - {ProductName}"
-description: Start using angular filter to return specific data with {Platform} {ComponentTitle}. Check the advanced filtering options, including data-type Excel-style filtering.
+description: "Filtering in the {Platform} {ComponentTitle} shows only the rows that match conditions set in the quick filter row, Excel Style Filtering, Advanced Filtering or code."
 keywords: filter, {Platform}, {ComponentKeywords}, {ProductName}, Infragistics
 license: commercial
+last_updated: "2026-11-30"
 mentionedTypes: [{ComponentApiMembers}]
 sharedComponents: ["Grid", "TreeGrid", "HierarchicalGrid"]
 namespace: Infragistics.Controls
 _canonicalLink: "{CanonicalLinkToGridFiltering}"
 llms:
-  description: "The {ProductName} Filtering in {Platform} {ComponentTitle} is a feature that allows for selectively displaying or hiding data based on specific criteria or conditions."
+  description: "Filtering in the {ProductName} {ComponentTitle} shows only the rows that match one or more conditions, set in a filtering UI or in code."
+platformType: web-only
 ---
 import DocsAside from 'igniteui-astro-components/components/mdx/DocsAside.astro';
 import Sample from 'igniteui-astro-components/components/mdx/Sample.astro';
 import PlatformBlock from 'igniteui-astro-components/components/mdx/PlatformBlock.astro';
 import ApiLink from 'igniteui-astro-components/components/mdx/ApiLink.astro';
 
+# Filtering
 
-# {Platform} {ComponentTitle} Filtering
+Filtering in the {Platform} {ComponentTitle} shows only the rows that match one or more conditions. The {ComponentTitle} provides three filtering UIs — the quick filter row, [Excel Style Filtering](excel-style-filtering.mdx) and [Advanced Filtering](advanced-filtering.mdx) — on top of one filtering API, so conditions can be set from the UI or from code and combined with AND or OR. This topic covers the quick filter row; the other two UIs have their own topics. This topic assumes the {ComponentTitle} is installed and bound to data — see <ComponentBlock for="Grid">[Getting Started](../data-grid.mdx)</ComponentBlock><ComponentBlock for="TreeGrid, HierarchicalGrid">[Getting Started](overview.mdx)</ComponentBlock>.
 
-The {ProductName} Filtering in {Platform} {ComponentTitle} is a feature that allows for selectively displaying or hiding data based on specific criteria or conditions. There is a bound data container through which the <ApiLink type="{ComponentName}" /> Component provides rich filtering API and all the filtering capabilities. The available filtering types here are three:
+## Live Demo
 
-- Quick filtering
-- [Excel Style Filtering](excel-style-filtering.mdx)
-- [Advanced Filtering](advanced-filtering.mdx)
-
-## {Platform} {ComponentTitle} Filtering Example
-
-The sample below demonstrates <ApiLink type="{ComponentName}" />'s **Quick Filter** user experience.
-
-<Sample src="/{ComponentSample}/filtering-options" height={500} alt="{Platform} {ComponentTitle} Filtering Example" />
-
-
-
-## Setup
-
-In order to specify if filtering is enabled and which filtering mode should be used, the <ApiLink type="{ComponentName}" /> exposes the following properties - <ApiLink type="{ComponentName}" member="allowFiltering" />, <ApiLink type="{ComponentName}" member="allowAdvancedFiltering" />, <ApiLink type="{ComponentName}" member="filterMode" /> and <ApiLink type="Column" member="filterable" />.
-
-Property <ApiLink type="{ComponentName}" member="allowFiltering" /> enables you to specify the following options:
-- **false** - the filtering for the corresponding grid will be disabled. This is the default value.
-- **true** - the filtering for the corresponding grid will be enabled.
-
-Property <ApiLink type="{ComponentName}" member="allowAdvancedFiltering" /> enables you to specify the following options:
-- **false** - the advanced filtering for the corresponding grid will be disabled. This is the default value.
-- **true** - the advanced filtering for the corresponding grid will be enabled.
-
-Property <ApiLink type="{ComponentName}" member="filterMode" /> enables you to specify the following options:
-- **QuickFilter** - a simplistic filtering UI. This is the default value.
-- **ExcelStyleFilter** - an Excel-like filtering UI.
-
-Property <ApiLink type="Column" member="filterable" /> enables you to specify the following options:
-- **true** - the filtering for the corresponding column will be enabled. This is the default value.
-- **false** - the filtering for the corresponding column will be disabled.
-
+<ComponentBlock for="Grid">
 <PlatformBlock for="Angular">
+
+<Sample src="/grid/grid-filtering-sample" showThemePicker height={600} noBorder={false} spacing="md" alt="Angular Grid filtering example with a quick filter row and an input above the grid that filters the product names" />
+
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="TreeGrid">
+<PlatformBlock for="Angular">
+
+<Sample src="/tree-grid/treegrid-filtering" showThemePicker height={600} noBorder={false} spacing="md" alt="Angular Tree Grid filtering example with a quick filter row and an input above the grid that filters the product names" />
+
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="HierarchicalGrid">
+<PlatformBlock for="Angular">
+
+<Sample src="/hierarchical-grid/hierarchical-grid-filtering" showThemePicker height={610} noBorder={false} spacing="md" alt="Angular Hierarchical Grid filtering example with a quick filter row for the artists and for their albums" />
+
+</PlatformBlock>
+</ComponentBlock>
+
+<PlatformBlock for="React,WebComponents,Blazor">
+
+<Sample src="/{ComponentSample}/filtering-options" showThemePicker height={500} noBorder={false} spacing="md" alt="{Platform} {ComponentTitle} filtering example with a quick filter row" />
+
+</PlatformBlock>
+
+## Usage
+
+### Enabling
+
+Set <ApiLink type="{ComponentName}" member="allowFiltering" /> to `true` on the {ComponentTitle}; it is `false` by default. The default <ApiLink type="{ComponentName}" member="filterMode" /> is <PlatformBlock for="Blazor">`QuickFilter`</PlatformBlock><PlatformBlock for="Angular,React,WebComponents">`quickFilter`</PlatformBlock>; set it to <PlatformBlock for="Blazor">`ExcelStyleFilter`</PlatformBlock><PlatformBlock for="Angular,React,WebComponents">`excelStyleFilter`</PlatformBlock> for the Excel-like menu. You can also switch the mode at run time; an open filter row closes. Filtering is on for every column by default — set <ApiLink type="Column" member="filterable" /> to `false` on the columns that should not be filterable. Depending on the column <ApiLink type="Column" member="dataType" />, the matching set of filtering operations is loaded in the filter UI.
+
+<ComponentBlock for="Grid">
+<PlatformBlock for="Angular">
+
 ```html
-<{ComponentSelector} #grid1 [data]="data" [autoGenerate]="false" [allowFiltering]="true">
+<{ComponentSelector} [data]="data" [autoGenerate]="false" [allowFiltering]="true">
     <igx-column field="ProductName" dataType="string"></igx-column>
-    <igx-column field="Price" [dataType]="'number'" [filterable]="false"></igx-column>
-<{ComponentSelector}>
-```
-</PlatformBlock>
-
-<PlatformBlock for="Blazor">
-```razor
-<{ComponentSelector} Data=data AutoGenerate=false AllowFiltering=true>
-    <IgbColumn Field="ProductName" DataType="GridColumnDataType.String"></IgbColumn>
-    <IgbColumn Field="Price" DataType="GridColumnDataType.Number" Filterable=false></IgbColumn>
+    <igx-column field="UnitPrice" dataType="number" [filterable]="false"></igx-column>
 </{ComponentSelector}>
 ```
-</PlatformBlock>
 
-<PlatformBlock for="WebComponents">
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="TreeGrid">
+<PlatformBlock for="Angular">
+
 ```html
-<{ComponentSelector} id="grid1" auto-generate="false" allow-filtering="true">
-    <igc-column field="ProductName" data-type="string"></igc-column>
-    <igc-column field="Price" data-type="number" filterable="false"></igc-column>
+<{ComponentSelector} [data]="data" [autoGenerate]="false" [allowFiltering]="true">
+    <igx-column field="Name" header="Order Product"></igx-column>
+    <igx-column field="Units" header="Units" dataType="number" [filterable]="false"></igx-column>
 </{ComponentSelector}>
 ```
+
 </PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="HierarchicalGrid">
+<PlatformBlock for="Angular">
+
+```html
+<{ComponentSelector} [data]="localdata" [autoGenerate]="false" [allowFiltering]="true">
+    <igx-column field="Artist"></igx-column>
+    <igx-column field="Photo" [filterable]="false"></igx-column>
+</{ComponentSelector}>
+```
+
+</PlatformBlock>
+<PlatformBlock for="WebComponents">
+
+```html
+<{ComponentSelector} auto-generate="false" allow-filtering="true">
+    <igc-column field="Artist"></igc-column>
+    <igc-column field="Photo" filterable="false"></igc-column>
+</{ComponentSelector}>
+```
+
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="Grid, TreeGrid">
+<PlatformBlock for="WebComponents">
+
+```html
+<{ComponentSelector} auto-generate="false" allow-filtering="true">
+    <igc-column field="ProductName" data-type="string"></igc-column>
+    <igc-column field="UnitPrice" data-type="number" filterable="false"></igc-column>
+</{ComponentSelector}>
+```
+
+</PlatformBlock>
+</ComponentBlock>
 
 <PlatformBlock for="React">
+
 ```tsx
-<{ComponentSelector} data={nwindData} autoGenerate={false} ref={gridRef} allowFiltering={true}>
+<{ComponentSelector} data={nwindData} autoGenerate={false} allowFiltering={true}>
     <IgrColumn field="ProductName" dataType="string"></IgrColumn>
     <IgrColumn field="UnitPrice" dataType="number" filterable={false}></IgrColumn>
 </{ComponentSelector}>
 ```
-</PlatformBlock>
 
-<ComponentBlock for="Grid, TreeGrid, HierarchicalGrid">
-To enable the [Advanced filtering](advanced-filtering.mdx) however, you need to set the <ApiLink type="{ComponentName}" member="allowAdvancedFiltering" /> input property to **true**
-</ComponentBlock>
-
-<PlatformBlock for="Angular">
-```html
-<{ComponentSelector}  [data]="data" [autoGenerate]="true" [allowAdvancedFiltering]="true">
-</{ComponentSelector}>
-```
 </PlatformBlock>
 
 <PlatformBlock for="Blazor">
+
 ```razor
-<{ComponentSelector} Data=data AutoGenerate=true AllowAdvancedFiltering=true />
-```
-</PlatformBlock>
-
-<PlatformBlock for="WebComponents">
-```html
-<{ComponentSelector}  data="data" auto-generate="true" allow-advanced-filtering="true">
-</{ComponentSelector}>
-```
-</PlatformBlock>
-
-<PlatformBlock for="React">
-```tsx
-<{ComponentSelector} data={nwindData} autoGenerate={false} ref={gridRef} allowAdvancedFiltering={true}>
-</{ComponentSelector}>
-```
-</PlatformBlock>
-
-<DocsAside type="info">
-You can enable both the `QuickFilter` or `ExcelStyleFilter` and the advanced filtering user interfaces in the <ApiLink type="{ComponentName}" />. Both filtering user interfaces will work independently of one another. The final filtered result in the <ApiLink type="{ComponentName}" /> is the intersection between the results of the two filters.
-</DocsAside>
-
-## Interaction
-
-In order to open the filter row for a particular column, the 'Filter' chip below its header should be clicked. To add conditions you should choose filter operand using the dropdown on the left of the input and enter value. For **number** and **date** columns 'Equals' is selected by default, for **string** - 'Contains' and for **boolean** - 'All'. Pressing 'Enter' confirms the condition and you are now able to add another one. There is a dropdown, between 'condition' chips, which determines the logical operator between them, 'AND' is selected by default. To remove a condition you can click the 'X' button of the chip, and to edit it you should select the chip and the input will be populated with the chip's data. While filter row is opened you can click on any filterable column's header in order to select it and to be able to add filter conditions for it.
-
-While some filtering conditions have been applied to a column, and the filter row is closed, you can either remove the conditions by clicking the chip's close button, or you can open the filter row by selecting any of the chips. When there is not enough space to show all the conditions, a filter icon is shown with a badge that indicates how many more conditions there are. It can also be clicked in order to open the filter row.
-
-## Usage
-
-There's a default filtering strategy provided out of the box, as well as all the standard filtering conditions, which the developer can replace with their own implementation. In addition, we've provided a way to easily plug in your own custom filtering conditions. The <ApiLink type="{ComponentName}" /> currently provides not only a simplistic filtering UI, but also more complex filtering options. Depending on the set <ApiLink type="Column" member="dataType" /> of the column, the correct set of **filtering operations** is loaded inside the filter UI dropdown. Additionally, you can set the <ApiLink type="FilteringExpression" member="ignoreCase" label="IgnoreCase" /> and the initial <ApiLink type="BooleanFilteringOperand" member="condition" label="Condition" /> properties.
-
-The filtering feature is enabled for the <ApiLink type="{ComponentName}" /> component by setting the <ApiLink type="{ComponentName}" member="allowFiltering" /> input to **true**. The default <ApiLink type="{ComponentName}" member="filterMode" /> is `QuickFilter` and it **cannot** be changed run time. To disable this feature for a certain column – set the <ApiLink type="Column" member="filterable" /> input to **false**.
-
-<ComponentBlock for="Grid, TreeGrid">
-<PlatformBlock for="Angular">
-```html
-<{ComponentSelector} [data]="data" [autoGenerate]="false" [allowFiltering]="true">
-    <igx-column field="ProductName" dataType="string"></igx-column>
-    <igx-column field="Price" dataType="number"></igx-column>
-    <igx-column field="Discontinued" [dataType]="'boolean'" [filterable]="false"></igx-column>
-</{ComponentSelector}>
-```
-</PlatformBlock>
-
-<PlatformBlock for="WebComponents">
-```html
-<{ComponentSelector} auto-generate="false" allow-filtering="true">
-    <igc-column field="ProductName" data-type="string"></igc-column>
-    <igc-column field="Price" datdata-typeaType="number"></igc-column>
-    <igc-column field="Discontinued" data-type="boolean" filterable="false"></igc-column>
-</{ComponentSelector}>
-```
-</PlatformBlock>
-
-<PlatformBlock for="React">
-```tsx
-<{ComponentSelector} autoGenerate={false} allowFiltering={true}>
-    <IgrColumn field="ProductName" dataType="string"></IgrColumn>
-    <IgrColumn field="Price" dataType="number"></IgrColumn>
-    <IgrColumn field="Discontinued" dataType="boolean" filterable={false}></IgrColumn>
-</{ComponentSelector}>
-```
-</PlatformBlock>
-</ComponentBlock>
-
-<ComponentBlock for="HierarchicalGrid">
-<PlatformBlock for="Angular">
-```html
-<igx-hierarchical-grid [data]="localdata" [autoGenerate]="false" [allowFiltering]="true">
-    <igx-column field="Artist" [filterable]="true"></igx-column>
-    <igx-column field="Photo" [filterable]="false"></igx-column>
-</igx-hierarchical-grid>
-```
-</PlatformBlock>
-
-<PlatformBlock for="WebComponents">
-```html
-<igc-hierarchical-grid auto-generate="false" allow-filtering="true">
-    <igc-column field="Artist" filterable="true"></igc-column>
-    <igc-column field="Photo" filterable="false"></igc-column>
-</igc-hierarchical-grid>
-```
-</PlatformBlock>
-</ComponentBlock>
-
-<PlatformBlock for="Blazor">
-```razor
-<{ComponentSelector} Data=data AutoGenerate=false AllowFiltering=true>
+<{ComponentSelector} Data="data" AutoGenerate="false" AllowFiltering="true">
     <IgbColumn Field="ProductName" DataType="GridColumnDataType.String"></IgbColumn>
-    <IgbColumn Field="Price" DataType="GridColumnDataType.Number" Filterable=false></IgbColumn>
+    <IgbColumn Field="UnitPrice" DataType="GridColumnDataType.Number" Filterable="false"></IgbColumn>
 </{ComponentSelector}>
 ```
-</PlatformBlock>
-
-
-<DocsAside type="info">
-If values of type **string** are used by a column of data type **date**, the <ApiLink type="{ComponentName}" /> won't parse them to **date** objects and using filtering conditions won't be possible. If you want to use **string** objects, additional logic should be implemented on the application level, in order to parse the values to **date** objects.
-</DocsAside>
-
-<PlatformBlock for="Angular, WebComponents">
-You can filter any column or a combination of columns through the <ApiLink type="{ComponentName}" /> API. The <ApiLink type="{ComponentName}" /> exposes several methods for this task - <ApiLink type="Filter" />, `FilterGlobal` and `ClearFilter`.
-
-- <ApiLink type="Filter" /> - filter a single column or a combination of columns.
-
-There are five filtering operand classes exposed:
-
-- <ApiLink type="FilteringOperand" />: this is a base filtering operand, which can be inherited when defining custom filtering conditions.
-- <ApiLink type="BooleanFilteringOperand" /> defines all default filtering conditions for **boolean** type.
-- <ApiLink type="NumberFilteringOperand" /> defines all default filtering conditions for **numeric** type.
-- <ApiLink type="StringFilteringOperand" /> defines all default filtering conditions for **string** type.
-- <ApiLink type="DateFilteringOperand" /> defines all default filtering conditions for **date** type.
-
-```typescript
-// Single column filtering
-
-// Filter the `ProductName` column for values which `contains` the `myproduct` substring, ignoring case
-this.grid.filter('ProductName', 'myproduct', IgcStringFilteringOperand.instance().condition('contains'), true);
-```
-
-The only required parameters are the column field key and the filtering term. Both the condition and the case sensitivity will be inferred from the column properties if not provided. In the case of multiple filtering, the method accepts an array of filtering expressions.
-
-
-<DocsAside type="info">
-The filtering operation **DOES NOT** change the underlying data source of the `{ComponentName}`.
-</DocsAside>
-
-<DocsAside type="info">
-The filtering operation **DOES NOT** change the underlying data source of the <ApiLink type="{ComponentName}" />.
-</DocsAside>
-
-
-<PlatformBlock for="Angular">
-```typescript
-// Multi column filtering
-
-const gridFilteringExpressionsTree = new FilteringExpressionsTree(FilteringLogic.And);
-const productFilteringExpressionsTree = new FilteringExpressionsTree(FilteringLogic.And, 'ProductName');
-const productExpression = {
-    condition: IgxStringFilteringOperand.instance().condition('contains'),
-    fieldName: 'ProductName',
-    ignoreCase: true,
-    searchVal: 'ch'
-};
-productFilteringExpressionsTree.filteringOperands.push(productExpression);
-gridFilteringExpressionsTree.filteringOperands.push(productFilteringExpressionsTree);
-
-const priceFilteringExpressionsTree = new FilteringExpressionsTree(FilteringLogic.And, 'Price');
-const priceExpression = {
-    condition: IgxNumberFilteringOperand.instance().condition('greaterThan'),
-    fieldName: 'UnitPrice',
-    ignoreCase: true,
-    searchVal: 20
-};
-priceFilteringExpressionsTree.filteringOperands.push(priceExpression);
-gridFilteringExpressionsTree.filteringOperands.push(priceFilteringExpressionsTree);
-
-this.@@igObjectRef.filteringExpressionsTree = gridFilteringExpressionsTree;
-
-```
 
 </PlatformBlock>
 
-```typescript
-// Multi column filtering
+<ApiLink type="{ComponentName}" member="allowAdvancedFiltering" />, also `false` by default, adds the [Advanced Filtering](advanced-filtering.mdx) dialog next to the quick filter row or Excel Style Filtering; the two UIs work independently and the final result is the intersection of both filters. <PlatformBlock for="Angular,React,WebComponents">A column of data type `date` filters `Date` objects, numbers of milliseconds and ISO date-time strings — convert date strings in other formats to `Date` objects in the application first.</PlatformBlock><PlatformBlock for="Blazor">A column of data type `Date` filters `DateTime` values and ISO date-time strings — convert date strings in other formats to `DateTime` values in the application first.</PlatformBlock>
 
-const gridFilteringExpressionsTree = new IgcFilteringExpressionsTree(FilteringLogic.And);
-const productFilteringExpressionsTree = new IgcFilteringExpressionsTree(FilteringLogic.And, 'ProductName');
-const productExpression = {
-    condition: IgcStringFilteringOperand.instance().condition('contains'),
-    fieldName: 'ProductName',
-    ignoreCase: true,
-    searchVal: 'ch'
-};
-productFilteringExpressionsTree.filteringOperands.push(productExpression);
-gridFilteringExpressionsTree.filteringOperands.push(productFilteringExpressionsTree);
-
-const priceFilteringExpressionsTree = new IgcFilteringExpressionsTree(FilteringLogic.And, 'Price');
-const priceExpression = {
-    condition: IgcNumberFilteringOperand.instance().condition('greaterThan'),
-    fieldName: 'UnitPrice',
-    ignoreCase: true,
-    searchVal: 20
-};
-priceFilteringExpressionsTree.filteringOperands.push(priceExpression);
-gridFilteringExpressionsTree.filteringOperands.push(priceFilteringExpressionsTree);
-
-this.grid.filteringExpressionsTree = gridFilteringExpressionsTree;
-```
-
-- `FilterGlobal` - clears all existing filters and applies the new filtering condition to all {ComponentTitle}'s columns.
-
-```typescript
-// Filter all cells for a value which contains `myproduct`
-this.grid.filteringLogic = FilteringLogic.Or;
-this.grid.filterGlobal('myproduct', IgcStringFilteringOperand.instance().condition('contains'), false);
-```
-
-- `ClearFilter` - removes any applied filtering from the target column. If called with no arguments it will clear the filtering of all columns.
+To enable only the Advanced Filtering dialog, set <PlatformBlock for="Angular,React,WebComponents">`allowAdvancedFiltering` without `allowFiltering`</PlatformBlock><PlatformBlock for="Blazor">`AllowAdvancedFiltering` without `AllowFiltering`</PlatformBlock>:
 
 <PlatformBlock for="Angular">
-```typescript
-// Remove the filtering state from the ProductName column
-this.@@igObjectRef.clearFilter('ProductName');
 
-// Clears the filtering state from all columns
-this.@@igObjectRef.clearFilter();
-
+```html
+<{ComponentSelector} [data]="data" [autoGenerate]="true" [allowAdvancedFiltering]="true">
+</{ComponentSelector}>
 ```
+
 </PlatformBlock>
 
 <PlatformBlock for="WebComponents">
-```typescript
-// Remove the filtering state from the ProductName column
-this.grid.clearFilter('ProductName');
 
-// Clears the filtering state from all columns
-this.grid.clearFilter();
+```html
+<{ComponentSelector} auto-generate="true" allow-advanced-filtering="true">
+</{ComponentSelector}>
 ```
 
 </PlatformBlock>
 
+<PlatformBlock for="React">
+
+```tsx
+<{ComponentSelector} data={nwindData} autoGenerate={true} allowAdvancedFiltering={true}>
+</{ComponentSelector}>
+```
+
 </PlatformBlock>
 
-## Initial filtered state
+<PlatformBlock for="Blazor">
 
-To set the initial filtering state of the <ApiLink type="{ComponentName}" />, set the <ApiLink type="{ComponentName}" /> <ApiLink type="FilteringExpressionsTree" /> property to an array of <ApiLink type="FilteringExpressionsTree" /> for each column to be filtered.
+```razor
+<{ComponentSelector} Data="data" AutoGenerate="true" AllowAdvancedFiltering="true" />
+```
 
+</PlatformBlock>
+
+### Initial state
+
+Set <ApiLink type="{ComponentName}" member="filteringExpressionsTree" /> to an expressions tree with one operand per column that should start filtered:
+
+<ComponentBlock for="TreeGrid">
 <PlatformBlock for="Angular">
+
+```typescript
+constructor(private cdr: ChangeDetectorRef) { }
+
+public ngAfterViewInit() {
+    const gridFilteringExpressionsTree = new FilteringExpressionsTree(FilteringLogic.And);
+    const productFilteringExpressionsTree = new FilteringExpressionsTree(FilteringLogic.And, 'Name');
+    const productExpression = {
+        condition: IgxStringFilteringOperand.instance().condition('contains'),
+        fieldName: 'Name',
+        ignoreCase: true,
+        searchVal: 'c'
+    };
+    productFilteringExpressionsTree.filteringOperands.push(productExpression);
+    gridFilteringExpressionsTree.filteringOperands.push(productFilteringExpressionsTree);
+
+    this.grid.filteringExpressionsTree = gridFilteringExpressionsTree;
+    this.cdr.detectChanges();
+}
+```
+
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="Grid, HierarchicalGrid">
+<PlatformBlock for="Angular">
+
 ```typescript
 constructor(private cdr: ChangeDetectorRef) { }
 
@@ -345,14 +224,16 @@ public ngAfterViewInit() {
     productFilteringExpressionsTree.filteringOperands.push(productExpression);
     gridFilteringExpressionsTree.filteringOperands.push(productFilteringExpressionsTree);
 
-    this.@@igObjectRef.filteringExpressionsTree = gridFilteringExpressionsTree;
+    this.grid.filteringExpressionsTree = gridFilteringExpressionsTree;
     this.cdr.detectChanges();
 }
-
 ```
+
 </PlatformBlock>
+</ComponentBlock>
 
 <PlatformBlock for="WebComponents">
+
 ```typescript
 constructor() {
     const gridFilteringExpressionsTree: IgcFilteringExpressionsTree = { operator: FilteringLogic.And };
@@ -378,7 +259,25 @@ constructor() {
 
 </PlatformBlock>
 
+<PlatformBlock for="React">
+
+```tsx
+const filteringExpressions: IgrFilteringExpressionsTree = {
+  operator: FilteringLogic.And,
+  filteringOperands: [
+    { fieldName: "ProductName", conditionName: "contains", ignoreCase: true, searchVal: "Chai" },
+    { fieldName: "QuantityPerUnit", conditionName: "contains", ignoreCase: true, searchVal: "1" }
+  ]
+};
+
+<{ComponentSelector} filteringExpressionsTree={filteringExpressions} allowFiltering={true} filterMode="quickFilter">
+</{ComponentSelector}>
+```
+
+</PlatformBlock>
+
 <PlatformBlock for="Blazor">
+
 ```razor
 <{ComponentSelector}
     FilteringExpressionsTree="filteringExpressions"
@@ -387,13 +286,14 @@ constructor() {
 </{ComponentSelector}>
 
 @code {
+    public IgbFilteringExpressionsTree filteringExpressions;
 
     protected override async Task OnInitializedAsync()
     {
         IgbFilteringExpressionsTree gridFilteringExpressionsTree = new IgbFilteringExpressionsTree() { Operator = FilteringLogic.And };
 
         IgbFilteringExpression categoryFilteringExpressionsTree = new IgbFilteringExpression()
-            {
+        {
             FieldName = "Category",
             ConditionName = "contains",
             IgnoreCase = true,
@@ -412,104 +312,349 @@ constructor() {
 
         filteringExpressions = gridFilteringExpressionsTree;
     }
-
-    public IgbFilteringExpressionsTree filteringExpressions;
 }
-
-```
-</PlatformBlock>
-
-<PlatformBlock for="React">
-```tsx
-const filteringExpressions: IgrFilteringExpressionsTree = {
-  operator: FilteringLogic.And,
-  filteringOperands: [
-    {
-      fieldName: "ProductName",
-      conditionName: "contains",
-      ignoreCase: true,
-      searchVal: "Chai"
-    },
-    {
-      fieldName: "QuantityPerUnit",
-      conditionName: "contains",
-      ignoreCase: true,
-      searchVal: "1"
-    },
-  ],
-};
-
-return (
-    <{ComponentSelector}
-        filteringExpressionsTree={filteringExpressions}
-        аllowFiltering={true}
-        filterMode="quickFilter">
-    </{ComponentSelector}>
-);
-
 ```
 
 </PlatformBlock>
 
-### Filtering logic
-
-The <ApiLink type="FilteringLogic" /> property of the <ApiLink type="{ComponentName}" /> controls how filtering multiple columns will resolve in the <ApiLink type="{ComponentName}" />. You can change it at any time through the <ApiLink type="{ComponentName}" /> API, or through the <ApiLink type="{ComponentName}" /> input property.
-
-<PlatformBlock for="Blazor">
-```razor
- <{ComponentSelector} FilteringLogic="FilteringLogic.Or"></{ComponentSelector}>
-```
-</PlatformBlock>
+<ApiLink type="{ComponentName}" member="filteringLogic" /> decides how conditions on different columns combine. The default `And` returns only the rows that match every applied expression; `Or` returns the rows that match any of them. It can be changed at any time through the property or the API.
 
 <PlatformBlock for="Angular">
+
 ```typescript
-import { FilteringLogic } from 'igniteui-angular';
+import { FilteringLogic } from 'igniteui-angular/core';
+// import { FilteringLogic } from '@infragistics/igniteui-angular/core'; for licensed package
 
-this.@@igObjectRef.filteringLogic = FilteringLogic.OR;
-
+this.grid.filteringLogic = FilteringLogic.Or;
 ```
+
 </PlatformBlock>
 
 <PlatformBlock for="WebComponents">
-```typescript
-import { FilteringLogic } from "igniteui-webcomponents-grids/grids";
 
-this.grid.filteringLogic = FilteringLogic.OR;
+```typescript
+import { FilteringLogic } from 'igniteui-webcomponents-grids/grids';
+
+this.grid.filteringLogic = FilteringLogic.Or;
 ```
 
 </PlatformBlock>
 
 <PlatformBlock for="React">
+
 ```tsx
-import { FilteringLogic } from "igniteui-react-grids";
+import { FilteringLogic } from 'igniteui-react-grids';
 
-<{ComponentName} filteringLogic={FilteringLogic.Or}></{ComponentName}>
-
+<{ComponentSelector} filteringLogic={FilteringLogic.Or}></{ComponentSelector}>
 ```
+
 </PlatformBlock>
 
-The default value of `AND` returns only the rows that match all the currently applied filtering expressions. Following the example above, a row will be returned when both the 'ProductName' cell value contains 'myproduct' and the 'Price' cell value is greater than 55.
+<PlatformBlock for="Blazor">
 
-When set to `OR`, a row will be returned when either the 'ProductName' cell value contains 'myproduct' or the 'Price' cell value is greater than 55.
+```razor
+<{ComponentSelector} FilteringLogic="FilteringLogic.Or"></{ComponentSelector}>
+```
 
+</PlatformBlock>
+
+Each <PlatformBlock for="Angular"><ApiLink kind="interface" type="IFilteringExpression" label="filtering expression" /></PlatformBlock><PlatformBlock for="React,WebComponents,Blazor"><ApiLink type="FilteringExpression" label="filtering expression" /></PlatformBlock> names the column, the condition, the value to compare with and whether the comparison ignores case.
+
+### Interaction
+
+Click the Filter chip under a column header to open the filter row, pick an operand from the dropdown on the left of the input and enter a value — Equals is preselected for number and date columns, Contains for strings and All for booleans. Enter commits the condition; the dropdown between condition chips sets the logical operator (AND by default). Click a chip's X to remove a condition, or select the chip to edit it. While the filter row is open, clicking any filterable header switches the row to that column. When the row is closed, applied conditions stay visible as chips; if there is not enough space for all of them, a filter icon with a badge shows how many more there are, and clicking it reopens the row.
+
+After Enter, the row is ready for the next condition. Under a closed row, click a chip to reopen the row with that condition selected, or click the chip's X to remove the condition.
+
+<PlatformBlock for="Angular,WebComponents">
+
+### Filtering from Code
+
+To filter the {ComponentTitle} from code, call <ApiLink type="{ComponentName}" member="filter" label="filter()" /> or <ApiLink type="{ComponentName}" member="clearFilter" label="clearFilter()" />; <ApiLink type="{ComponentName}" member="filterGlobal" label="filterGlobal()" /> is deprecated. Filtering doesn't change the data source of the {ComponentTitle}.
+
+</PlatformBlock>
+
+<ComponentBlock for="Grid, TreeGrid">
 <PlatformBlock for="Angular">
-<ComponentBlock for="Grid, HierarchicalGrid">
-## Remote Filtering
 
-The <ApiLink type="{ComponentName}" /> supports remote filtering, which is demonstrated in the [{ComponentTitle} Remote Data Operations](remote-data-operations.mdx) topic.
+The [Live Demo](#live-demo) calls `filter()` from the input above the {ComponentTitle} to apply a Contains condition to the product names.
+
+</PlatformBlock>
 </ComponentBlock>
+
+<PlatformBlock for="Angular,WebComponents">
+
+The conditions are the <PlatformBlock for="Angular"><ApiLink kind="interface" type="IFilteringOperation" label="filtering operations" /></PlatformBlock><PlatformBlock for="WebComponents"><ApiLink type="FilteringOperation" label="filtering operations" /></PlatformBlock> of the filtering operand classes, one class for each data type:
+
+- <ApiLink type="FilteringOperand" /> — the base class, which you extend for custom conditions.
+- <ApiLink type="BooleanFilteringOperand" /> — `boolean` columns.
+- <ApiLink type="NumberFilteringOperand" /> — `number`, `currency` and `percent` columns.
+- <ApiLink type="StringFilteringOperand" /> — `string` columns.
+- <ApiLink type="DateFilteringOperand" /> — `date` columns.
+- <ApiLink type="DateTimeFilteringOperand" /> — `dateTime` columns.
+- <ApiLink type="TimeFilteringOperand" /> — `time` columns.
+
+`filter()` filters one column:
+
 </PlatformBlock>
 
-<PlatformBlock for="Angular, WebComponents">
-## Custom Filtering Operands
+<ComponentBlock for="TreeGrid">
+<PlatformBlock for="Angular">
 
-You can customize the filtering menu by adding, removing or modifying the filtering operands. By default, the filtering menu contains certain operands based on the column’s data type (<ApiLink type="BooleanFilteringOperand" />, <ApiLink type="DateFilteringOperand" />, <ApiLink type="NumberFilteringOperand" /> and <ApiLink type="StringFilteringOperand" />). You can extend these classes or their base class <ApiLink type="FilteringOperand" /> to change the filtering menu items’ behavior.
+```typescript
+// Filter the Name column for values that contain "myproduct", ignoring case
+this.grid.filter('Name', 'myproduct', IgxStringFilteringOperand.instance().condition('contains'), true);
+```
 
-In the sample below, inspect the “Product Name” and “Discontinued” columns filters menus. For the “Discontinued” column filter, we have limited the number of operands to All, True and False. For the “Product Name” column filter – we have modified the Contains and Does Not Contain operands logic to perform case sensitive search and added also Empty and Not Empty operands.
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="Grid, HierarchicalGrid">
+<PlatformBlock for="Angular">
 
-To do that, extend the <ApiLink type="StringFilteringOperand" /> and <ApiLink type="BooleanFilteringOperand" />, modify the operations and their logic, and set the column `filters` input to the new operands.
+```typescript
+// Filter the ProductName column for values that contain "myproduct", ignoring case
+this.grid.filter('ProductName', 'myproduct', IgxStringFilteringOperand.instance().condition('contains'), true);
+```
+
+</PlatformBlock>
+</ComponentBlock>
+
+<PlatformBlock for="WebComponents">
+
+```typescript
+// Filter the ProductName column for values that contain "myproduct", ignoring case
+this.grid.filter('ProductName', 'myproduct', IgcStringFilteringOperand.instance().condition('contains'), true);
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular,WebComponents">
+
+The column field and the value are required. When you omit the condition, `filter()` reuses the current expressions of the column and throws an error if there are none. When you omit the last argument, `ignoreCase`, the column's <ApiLink type="Column" member="filteringIgnoreCase" /> applies. To combine several conditions in one column, pass an expressions tree instead of a condition. To filter several columns at once, set `filteringExpressionsTree`:
+
+</PlatformBlock>
+
+<ComponentBlock for="TreeGrid">
+<PlatformBlock for="Angular">
+
+```typescript
+// Multi column filtering
+
+const gridFilteringExpressionsTree = new FilteringExpressionsTree(FilteringLogic.And);
+const productFilteringExpressionsTree = new FilteringExpressionsTree(FilteringLogic.And, 'Name');
+const productExpression = {
+    condition: IgxStringFilteringOperand.instance().condition('contains'),
+    fieldName: 'Name',
+    ignoreCase: true,
+    searchVal: 'ch'
+};
+productFilteringExpressionsTree.filteringOperands.push(productExpression);
+gridFilteringExpressionsTree.filteringOperands.push(productFilteringExpressionsTree);
+
+const priceFilteringExpressionsTree = new FilteringExpressionsTree(FilteringLogic.And, 'UnitPrice');
+const priceExpression = {
+    condition: IgxNumberFilteringOperand.instance().condition('greaterThan'),
+    fieldName: 'UnitPrice',
+    ignoreCase: true,
+    searchVal: 20
+};
+priceFilteringExpressionsTree.filteringOperands.push(priceExpression);
+gridFilteringExpressionsTree.filteringOperands.push(priceFilteringExpressionsTree);
+
+this.grid.filteringExpressionsTree = gridFilteringExpressionsTree;
+```
+
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="Grid, HierarchicalGrid">
+<PlatformBlock for="Angular">
+
+```typescript
+// Multi column filtering
+
+const gridFilteringExpressionsTree = new FilteringExpressionsTree(FilteringLogic.And);
+const productFilteringExpressionsTree = new FilteringExpressionsTree(FilteringLogic.And, 'ProductName');
+const productExpression = {
+    condition: IgxStringFilteringOperand.instance().condition('contains'),
+    fieldName: 'ProductName',
+    ignoreCase: true,
+    searchVal: 'ch'
+};
+productFilteringExpressionsTree.filteringOperands.push(productExpression);
+gridFilteringExpressionsTree.filteringOperands.push(productFilteringExpressionsTree);
+
+const priceFilteringExpressionsTree = new FilteringExpressionsTree(FilteringLogic.And, 'UnitPrice');
+const priceExpression = {
+    condition: IgxNumberFilteringOperand.instance().condition('greaterThan'),
+    fieldName: 'UnitPrice',
+    ignoreCase: true,
+    searchVal: 20
+};
+priceFilteringExpressionsTree.filteringOperands.push(priceExpression);
+gridFilteringExpressionsTree.filteringOperands.push(priceFilteringExpressionsTree);
+
+this.grid.filteringExpressionsTree = gridFilteringExpressionsTree;
+```
+
+</PlatformBlock>
+</ComponentBlock>
+
+<PlatformBlock for="WebComponents">
+
+```typescript
+// Multi column filtering
+
+const gridFilteringExpressionsTree = new IgcFilteringExpressionsTree(FilteringLogic.And);
+const productFilteringExpressionsTree = new IgcFilteringExpressionsTree(FilteringLogic.And, 'ProductName');
+const productExpression = {
+    condition: IgcStringFilteringOperand.instance().condition('contains'),
+    fieldName: 'ProductName',
+    ignoreCase: true,
+    searchVal: 'ch'
+};
+productFilteringExpressionsTree.filteringOperands.push(productExpression);
+gridFilteringExpressionsTree.filteringOperands.push(productFilteringExpressionsTree);
+
+const priceFilteringExpressionsTree = new IgcFilteringExpressionsTree(FilteringLogic.And, 'UnitPrice');
+const priceExpression = {
+    condition: IgcNumberFilteringOperand.instance().condition('greaterThan'),
+    fieldName: 'UnitPrice',
+    ignoreCase: true,
+    searchVal: 20
+};
+priceFilteringExpressionsTree.filteringOperands.push(priceExpression);
+gridFilteringExpressionsTree.filteringOperands.push(priceFilteringExpressionsTree);
+
+this.grid.filteringExpressionsTree = gridFilteringExpressionsTree;
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular,WebComponents">
+
+`clearFilter()` removes the filtering of one column, or of every column when you call it without an argument:
+
+</PlatformBlock>
+
+<ComponentBlock for="TreeGrid">
+<PlatformBlock for="Angular">
+
+```typescript
+// Remove the filtering state from the Name column
+this.grid.clearFilter('Name');
+
+// Clear the filtering state from all columns
+this.grid.clearFilter();
+```
+
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="Grid, HierarchicalGrid">
+<PlatformBlock for="Angular">
+
+```typescript
+// Remove the filtering state from the ProductName column
+this.grid.clearFilter('ProductName');
+
+// Clear the filtering state from all columns
+this.grid.clearFilter();
+```
+
+</PlatformBlock>
+</ComponentBlock>
+
+<PlatformBlock for="WebComponents">
+
+```typescript
+// Remove the filtering state from the ProductName column
+this.grid.clearFilter('ProductName');
+
+// Clear the filtering state from all columns
+this.grid.clearFilter();
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular,WebComponents">
+
+`filterGlobal()` is deprecated. It replaces all filters with one condition that it applies to every column:
+
+</PlatformBlock>
 
 <PlatformBlock for="Angular">
+
+```typescript
+// Filter all cells for a value that contains "myproduct"
+this.grid.filteringLogic = FilteringLogic.Or;
+this.grid.filterGlobal('myproduct', IgxStringFilteringOperand.instance().condition('contains'), false);
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="WebComponents">
+
+```typescript
+// Filter all cells for a value that contains "myproduct"
+this.grid.filteringLogic = FilteringLogic.Or;
+this.grid.filterGlobal('myproduct', IgcStringFilteringOperand.instance().condition('contains'), false);
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular,WebComponents">
+
+The {ComponentTitle} applies the conditions through a default filtering strategy, which you can replace with your own through <ApiLink type="{ComponentName}" member="filterStrategy" />.
+
+</PlatformBlock>
+
+<ComponentBlock for="Grid, TreeGrid">
+<PlatformBlock for="Angular">
+
+### Remote Filtering
+
+The {ComponentTitle} also filters remote data, as the [Remote Data Operations](remote-data-operations.mdx) topic shows.
+
+</PlatformBlock>
+</ComponentBlock>
+
+<PlatformBlock for="Angular,WebComponents">
+
+### Custom Filtering Operands
+
+The filter UI of a column lists the conditions of the filtering operand for the column's data type, such as <ApiLink type="BooleanFilteringOperand" />, <ApiLink type="DateFilteringOperand" />, <ApiLink type="NumberFilteringOperand" /> or <ApiLink type="StringFilteringOperand" />. To add, remove or change conditions, extend one of these classes, or their base class <ApiLink type="FilteringOperand" />, and set the column's <ApiLink type="Column" member="filters" /> to an instance of your class.
+
+</PlatformBlock>
+
+<ComponentBlock for="Grid">
+<PlatformBlock for="Angular,WebComponents">
+
+In the sample below, the Discontinued column offers only the All, True and False conditions, and the Product Name column offers case-sensitive Contains and Does Not Contain conditions, plus Empty and Not Empty.
+
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="TreeGrid">
+<PlatformBlock for="Angular,WebComponents">
+
+In the sample below, the Delivered column offers only the All, True and False conditions, and the Order Product column offers case-sensitive Contains and Does Not Contain conditions, plus Empty and Not Empty.
+
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="HierarchicalGrid">
+<PlatformBlock for="Angular,WebComponents">
+
+In the sample below, the Has Grammy Award column offers only the All, True and False conditions, and the Artist column offers case-sensitive Contains and Does Not Contain conditions, plus Empty and Not Empty.
+
+</PlatformBlock>
+</ComponentBlock>
+
+<PlatformBlock for="Angular,WebComponents">
+
+The sample extends <ApiLink type="StringFilteringOperand" /> and <ApiLink type="BooleanFilteringOperand" /> and replaces their <ApiLink type="FilteringOperand" member="operations" />:
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular">
+
 ```typescript
 // grid-custom-filtering.component.ts
 
@@ -523,7 +668,7 @@ export class CaseSensitiveFilteringOperand extends IgxStringFilteringOperand {
         super();
         const customOperations = [
             {
-                iconName: 'contains',
+                iconName: 'filter_contains',
                 isUnary: false,
                 logic: (target: string, searchVal: string, ignoreCase?: boolean) => {
                     ignoreCase = false;
@@ -534,7 +679,7 @@ export class CaseSensitiveFilteringOperand extends IgxStringFilteringOperand {
                 name: 'Contains (case sensitive)'
             },
             {
-                iconName: 'does_not_contain',
+                iconName: 'filter_does_not_contain',
                 isUnary: false,
                 logic: (target: string, searchVal: string, ignoreCase?: boolean) => {
                     ignoreCase = false;
@@ -574,8 +719,9 @@ export class BooleanFilteringOperand extends IgxBooleanFilteringOperand {
 
 </PlatformBlock>
 
-```typescript
+<PlatformBlock for="WebComponents">
 
+```typescript
 export class GridCustomFilteringComponent {
     public caseSensitiveFilteringOperand = CaseSensitiveFilteringOperand.instance();
     public booleanFilteringOperand = BooleanFilteringOperand.instance();
@@ -586,7 +732,7 @@ export class CaseSensitiveFilteringOperand extends IgcStringFilteringOperand {
         super();
         const customOperations = [
             {
-                iconName: 'contains',
+                iconName: 'filter_contains',
                 isUnary: false,
                 logic: (target: string, searchVal: string, ignoreCase?: boolean) => {
                     ignoreCase = false;
@@ -597,7 +743,7 @@ export class CaseSensitiveFilteringOperand extends IgcStringFilteringOperand {
                 name: 'Contains (case sensitive)'
             },
             {
-                iconName: 'does_not_contain',
+                iconName: 'filter_does_not_contain',
                 isUnary: false,
                 logic: (target: string, searchVal: string, ignoreCase?: boolean) => {
                     ignoreCase = false;
@@ -635,8 +781,11 @@ export class BooleanFilteringOperand extends IgcBooleanFilteringOperand {
 }
 ```
 
-<ComponentBlock for="Grid, TreeGrid">
+</PlatformBlock>
+
+<ComponentBlock for="Grid">
 <PlatformBlock for="Angular">
+
 ```html
 <!-- grid-custom-filtering.component.html -->
 
@@ -652,13 +801,14 @@ export class BooleanFilteringOperand extends IgcBooleanFilteringOperand {
         </ng-template>
     </igx-column>
 </{ComponentSelector}>
-
 ```
+
+<Sample src="/grid/grid-filter-conditions" showThemePicker height={600} noBorder={false} spacing="md" alt="Angular Grid with a case-sensitive filter on the Product Name column and only All, True and False on the Discontinued column" />
+
 </PlatformBlock>
 <PlatformBlock for="WebComponents">
-```html
-<!-- grid-custom-filtering.component.html -->
 
+```html
 <{ComponentSelector} auto-generate="false" allow-filtering="true">
     <igc-column id="ProductName" field="ProductName" header="Product Name" data-type="string"></igc-column>
     <igc-column id="Discontinued" field="Discontinued" header="Discontinued" data-type="boolean"></igc-column>
@@ -676,15 +826,58 @@ constructor() {
 
 </PlatformBlock>
 </ComponentBlock>
+<ComponentBlock for="TreeGrid">
+<PlatformBlock for="Angular">
 
+```html
+<!-- tree-grid-filtering-custom-sample.component.html -->
+
+<{ComponentSelector} [data]="data" [autoGenerate]="false" [allowFiltering]="true">
+    <igx-column field="Name" header="Order Product" [filters]="caseSensitiveFilteringOperand"></igx-column>
+    <igx-column field="Delivered" header="Delivered" [dataType]="'boolean'" [filters]="booleanFilteringOperand">
+        <ng-template igxCell let-cell="cell" let-val>
+            @if (val) {
+                <img src="assets/images/grid/active.png" title="Delivered" alt="Delivered" />
+            } @else {
+                <img src="assets/images/grid/expired.png" title="Undelivered" alt="Undelivered" />
+            }
+        </ng-template>
+    </igx-column>
+</{ComponentSelector}>
+```
+
+<Sample src="/tree-grid/treegrid-filtering-custom" showThemePicker height={600} noBorder={false} spacing="md" alt="Angular Tree Grid with a case-sensitive filter on the Order Product column and only All, True and False on the Delivered column" />
+
+</PlatformBlock>
+<PlatformBlock for="WebComponents">
+
+```html
+<{ComponentSelector} auto-generate="false" allow-filtering="true">
+    <igc-column id="name" field="Name" header="Order Product" data-type="string"></igc-column>
+    <igc-column id="delivered" field="Delivered" header="Delivered" data-type="boolean"></igc-column>
+</{ComponentSelector}>
+```
+
+```ts
+constructor() {
+    var name = document.getElementById('name') as IgcColumnComponent;
+    var delivered = document.getElementById('delivered') as IgcColumnComponent;
+    name.filters = this.caseSensitiveFilteringOperand;
+    delivered.filters = this.booleanFilteringOperand;
+}
+```
+
+</PlatformBlock>
+</ComponentBlock>
 <ComponentBlock for="HierarchicalGrid">
 <PlatformBlock for="Angular">
+
 ```html
 <!-- hierarchical-grid-custom-filtering.component.html -->
 
-<igx-hierarchical-grid [data]="localdata" [autoGenerate]="false" [allowFiltering]="true">
-    <igx-column field="Artist" [filterable]='true' [dataType]="'string'" [filters]="caseSensitiveFilteringOperand"></igx-column>
-    <igx-column field="HasGrammyAward" [filterable]='true' [dataType]="'boolean'" [filters]="booleanFilteringOperand">
+<{ComponentSelector} [data]="localdata" [autoGenerate]="false" [allowFiltering]="true">
+    <igx-column field="Artist" [dataType]="'string'" [filters]="caseSensitiveFilteringOperand"></igx-column>
+    <igx-column field="HasGrammyAward" [dataType]="'boolean'" [filters]="booleanFilteringOperand">
         <ng-template igxCell let-cell="cell" let-val>
             @if (val) {
                 <img src="https://www.infragistics.com/angular-demos/assets/images/grid/active.png" title="True" alt="True" />
@@ -693,22 +886,20 @@ constructor() {
             }
         </ng-template>
     </igx-column>
-</igx-hierarchical-grid>
-
+</{ComponentSelector}>
 ```
-</PlatformBlock>
 
+<Sample src="/hierarchical-grid/hierarchical-grid-custom-filtering" showThemePicker height={610} noBorder={false} spacing="md" alt="Angular Hierarchical Grid with a case-sensitive filter on the Artist column and only All, True and False on the Has Grammy Award column" />
+
+</PlatformBlock>
 <PlatformBlock for="WebComponents">
+
 ```html
-<!-- grid-custom-filtering.component.html -->
-
-<igc-hierarchical-grid auto-generate="false" allow-filtering="true">
-    <igc-column id="Artist" field="Artist" filterable='true' data-type="string"></igc-column>
-    <igc-column id="HasGrammyAward" field="HasGrammyAward" filterable='true' data-type="boolean"></igc-column>
-</igc-hierarchical-grid>
+<{ComponentSelector} auto-generate="false" allow-filtering="true">
+    <igc-column id="Artist" field="Artist" data-type="string"></igc-column>
+    <igc-column id="HasGrammyAward" field="HasGrammyAward" data-type="boolean"></igc-column>
+</{ComponentSelector}>
 ```
-
-</PlatformBlock>
 
 ```ts
 constructor() {
@@ -719,32 +910,51 @@ constructor() {
 }
 ```
 
+</PlatformBlock>
 </ComponentBlock>
 
+<PlatformBlock for="WebComponents">
 
-
-<Sample src="/{ComponentSample}/custom-filtering" height={600} alt="{Platform} {ComponentTitle} Custom Filtering Example" />
+<Sample src="/{ComponentSample}/custom-filtering" showThemePicker height={600} noBorder={false} spacing="md" alt="{Platform} {ComponentTitle} with a case-sensitive text filter and a Boolean filter limited to All, True and False" />
 
 </PlatformBlock>
 
 <PlatformBlock for="Angular">
-## Re-templating Filter Cell
 
-You can add a template marked with <ApiLink type="Column" member="filterCellTemplate" label="FilterCellTemplate" /> in order to retemplate the filter cell. In the sample below, an input is added for the string columns and <ApiLink pkg="core" type="DatePicker" /> for the date column. When the user types or selects a value, a filter with contains operator for string columns and equals operator for date columns, is applied using grid's public API.
+### Filter Cell Template
 
-
-<Sample src="/{ComponentSample}/filtering-template" height={500} alt="{Platform} {ComponentTitle} Filtering Template Example" />
-
-
+To replace the filter cell under a column header, add an `ng-template` marked with `igxFilterCellTemplate` to the column, or pass one to its <ApiLink type="Column" member="filterCellTemplate" /> input. In the sample below, the string and number columns get an input and the date column gets a date picker. Typing or picking a value calls `filter()` with a Contains condition for strings and an Equals condition for numbers and dates.
 
 </PlatformBlock>
 
-
+<ComponentBlock for="Grid">
 <PlatformBlock for="Angular">
+
+<Sample src="/grid/grid-filtering-template-sample" showThemePicker height={500} noBorder={false} spacing="md" alt="Angular Grid whose filter cells are replaced with inputs and, for the Order Date column, a date picker" />
+
+</PlatformBlock>
+</ComponentBlock>
 <ComponentBlock for="TreeGrid">
-## Matching Records Only Filtering Strategy
+<PlatformBlock for="Angular">
 
-By default, after a filtering is applied, the <ApiLink type="{ComponentName}" /> component displays the records matching the criterion that have been set and their parents in a grayed-out fashion to provide additional context. However, in some cases, you may want to display only the records matching particular filtering condition without any trace for their parents. This can be achieved by using the `TreeGridMatchingRecordsOnlyFilteringStrategy`:
+<Sample src="/tree-grid/treegrid-filtering-template" showThemePicker height={500} noBorder={false} spacing="md" alt="Angular Tree Grid whose filter cells are replaced with inputs and, for the date column, a date picker" />
+
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="HierarchicalGrid">
+<PlatformBlock for="Angular">
+
+<Sample src="/hierarchical-grid/hierarchical-grid-filtering-template" showThemePicker height={610} noBorder={false} spacing="md" alt="Angular Hierarchical Grid whose filter cells are replaced with inputs and, for the date column, a date picker" />
+
+</PlatformBlock>
+</ComponentBlock>
+
+<ComponentBlock for="TreeGrid">
+<PlatformBlock for="Angular">
+
+### Matching Records Only
+
+By default, the Tree Grid shows the records that match the filter together with their parent records, which it renders grayed out for context. To show only the matching records, set <ApiLink type="{ComponentName}" member="filterStrategy" /> to a <ApiLink type="TreeGridMatchingRecordsOnlyFilteringStrategy" />:
 
 ```html
 <igx-tree-grid [data]="data" [allowFiltering]="true" [filterStrategy]="matchingRecordsOnlyStrategy">
@@ -752,37 +962,49 @@ By default, after a filtering is applied, the <ApiLink type="{ComponentName}" />
 ```
 
 ```typescript
-import { TreeGridMatchingRecordsOnlyFilteringStrategy } from "igniteui-angular";
+import { TreeGridMatchingRecordsOnlyFilteringStrategy } from 'igniteui-angular/core';
+// import { TreeGridMatchingRecordsOnlyFilteringStrategy } from '@infragistics/igniteui-angular/core'; for licensed package
 
 public matchingRecordsOnlyStrategy = new TreeGridMatchingRecordsOnlyFilteringStrategy();
 ```
 
+</PlatformBlock>
 </ComponentBlock>
 
-</PlatformBlock>
-
-<PlatformBlock for="WebComponents, Blazor, React">
 ## Styling
 
-In addition to the predefined themes, the grid could be further customized by setting some of the available CSS properties. To build a complete theme from just a few colors, see the [theming topic](theming.mdx).
-In case you would like to change some of the colors, you need to set a class for the grid first:
+In addition to the predefined themes, the grid could be further customized by setting some of the available CSS properties. To build a complete theme from just a few colors, see the [theming topic](theming.mdx). Give the grid a class:
 
-<PlatformBlock for="WebComponents">
+<PlatformBlock for="Angular">
+
 ```html
 <{ComponentSelector} class="grid"></{ComponentSelector}>
 ```
+
 </PlatformBlock>
 
-<PlatformBlock for="Blazor">
-```razor
-<{ComponentSelector} Class="grid"></{ComponentSelector}>
+<PlatformBlock for="WebComponents">
+
+```html
+<{ComponentSelector} class="grid"></{ComponentSelector}>
 ```
+
 </PlatformBlock>
 
 <PlatformBlock for="React">
+
 ```tsx
 <{ComponentSelector} className="grid"></{ComponentSelector}>
 ```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+```razor
+<{ComponentSelector} Class="grid"></{ComponentSelector}>
+```
+
 </PlatformBlock>
 
 Then set the related CSS properties for that class:
@@ -796,280 +1018,164 @@ Then set the related CSS properties for that class:
 }
 ```
 
-### Demo
+<PlatformBlock for="React,WebComponents,Blazor">
 
-<Sample src="/{ComponentSample}/filtering-style" height={500} alt="{Platform} {ComponentTitle} Filtering Style Example" />
-
+<Sample src="/{ComponentSample}/filtering-style" height={500} noBackground={false} noBorder={false} spacing="md" alt="{Platform} {ComponentTitle} filtering style example with a yellow filter row and filtered column header" />
 
 </PlatformBlock>
 
 <PlatformBlock for="Angular">
-## Styling
 
-To get started with styling the filtering row, we need to import the `index` file, where all the theme functions and component mixins live:
+### Sass Theming
+
+The theme functions and the `tokens()` mixin come from `igniteui-angular/theming`. The <ApiLink kind="sass" module="themes" type="function-grid-theme" label="grid-theme" code={true} /> function sets the colors of the filter row through its `$filtering-row-text-color`, `$filtering-row-background`, `$filtering-header-text-color` and `$filtering-header-background` parameters:
 
 ```scss
 @use "igniteui-angular/theming" as *;
 
-// IMPORTANT: Prior to Ignite UI for Angular version 13 use:
-// @import '~igniteui-angular/lib/core/styles/themes/index';
-```
-
-Following the simplest approach, we create a new theme that extends the `grid-theme` and accepts the `$filtering-row-text-color`, `$filtering-row-background`, `$filtering-header-text-color` and the `$filtering-header-background` parameters.
-
-```scss
 $custom-grid: grid-theme(
-    $filtering-row-text-color: #292826,
-    $filtering-row-background: #FFCD0F,
-    $filtering-header-text-color: #292826,
-    $filtering-header-background: #FFCD0F
+  $filtering-row-text-color: #292826,
+  $filtering-row-background: #ffcd0f,
+  $filtering-header-text-color: #292826,
+  $filtering-header-background: #ffcd0f
 );
 ```
 
-As seen, the `grid-theme` only controls colors for the filtering row and the respective column header that is being filtered. We obviously have a lot more components inside the filtering row, such as an input group, chips, buttons and others. In order to style them, we need to create a separate theme for each one, so let's create a new input group theme and a new button theme:
+Of the filtering UI, the grid theme colors only the filter row and the header of the filtered column. The input group, chips and buttons in the row take their colors from their own themes, such as <ApiLink kind="sass" module="themes" type="function-input-group-theme" label="input-group-theme" code={true} /> and <ApiLink kind="sass" module="themes" type="function-flat-button-theme" label="flat-button-theme" code={true} />, which have more parameters than the ones below:
 
 ```scss
 $dark-input-group: input-group-theme(
-    $box-background: #FFCD0F,
-    $idle-text-color: #292826,
-    $focused-text-color: #292826,
-    $filled-text-color: #292826
+  $box-background: #ffcd0f,
+  $idle-text-color: #292826,
+  $focused-text-color: #292826,
+  $filled-text-color: #292826
 );
 
 $dark-button: flat-button-theme(
-    $background: #FFCD0F,
-    $foreground: #292826,
-    $hover-background: #292826,
-    $hover-foreground: #FFCD0F
+  $background: #ffcd0f,
+  $foreground: #292826,
+  $hover-background: #292826,
+  $hover-foreground: #ffcd0f
 );
 ```
 
-In this example we only changed some of the parameters for the input group and the button, but the `input-group-theme` and the `flat-button-theme` provide way more parameters to control their respective styling.
-
-The last step is to **include** the component mixins, each with its respective theme. We will also set the color property for the input's placeholder.
-
-```scss
-@include grid($custom-grid);
-.igx-grid__filtering-row {
-    @include button($dark-button);
-    @include input-group($dark-input-group);
-
-    .igx-input-group__input::placeholder {
-        color: #FFCD0F;
-    }
-}
-```
-
-<DocsAside type="info">
-We scope the **igx-button** and the **igx-input-group** mixins within `.igx-grid__filtering-row`, so that only the filtering row buttons and its input group would be styled. Otherwise other buttons and input groups in the grid would be affected too.
-</DocsAside>
-
- <DocsAside type="info">
- If the component is using an `Emulated` ViewEncapsulation, it is necessary to `penetrate` this encapsulation using `::ng-deep`:
- </DocsAside>
+Include each theme with the `tokens()` mixin. Scope the input group and button themes to `.igx-grid__filtering-row`, so that the other inputs and buttons of the grid keep their styles. The input group theme derives the placeholder color from `$box-background`; set `$placeholder-color` to choose another one.
 
 ```scss
 :host {
-     ::ng-deep {
-        @include grid($custom-grid);
-        .igx-grid__filtering-row {
-            @include button($dark-button);
-            @include input-group($dark-input-group);
+  @include tokens($custom-grid);
 
-            .igx-input-group__input::placeholder {
-                color: #FFCD0F;
-            }
-        }
-    }
+  .igx-grid__filtering-row {
+    @include tokens($dark-button);
+    @include tokens($dark-input-group);
+  }
 }
 ```
 
-### Defining a color palette
-
-Instead of hardcoding the color values like we just did, we can achieve greater flexibility in terms of colors by using the `igx-palette` and `igx-color` functions.
-
-`igx-palette` generates a color palette based on the primary and secondary colors that are passed:
+With the default `Emulated` view encapsulation, the `.igx-grid__filtering-row` selector doesn't reach the elements inside the grid. Wrap the rules in `::ng-deep`, or move them to a global stylesheet:
 
 ```scss
-$yellow-color: #FFCD0F;
-$black-color: #292826;
+:host {
+  ::ng-deep {
+    @include tokens($custom-grid);
 
-$dark-palette: palette($primary: $black-color, $secondary: $yellow-color);
-```
-
-And then with `igx-color` we can easily retrieve color from the palette.
-
-```scss
-$custom-grid: grid-theme(
-    $filtering-row-text-color: color($dark-palette, "primary", 400),
-    $filtering-row-background: color($dark-palette, "secondary", 400),
-    $filtering-header-text-color: color($dark-palette, "primary", 400),
-    $filtering-header-background: color($dark-palette, "secondary", 400)
-);
-
-$dark-input-group: input-group-theme(
-    $box-background: color($dark-palette, "secondary", 400),
-    $idle-text-color: color($dark-palette, "primary", 400),
-    $focused-text-color: color($dark-palette, "primary", 400),
-    $filled-text-color: color($dark-palette, "primary", 400)
-);
-
-$dark-button: flat-button-theme(
-    $background: color($dark-palette, "secondary", 400),
-    $foreground: color($dark-palette, "primary", 400),
-    $hover-background: color($dark-palette, "primary", 400),
-    $hover-foreground: color($dark-palette, "secondary", 400)
-);
+    .igx-grid__filtering-row {
+      @include tokens($dark-button);
+      @include tokens($dark-input-group);
+    }
+  }
+}
 ```
 
 <DocsAside type="info">
-The `igx-color` and `igx-palette` are powerful functions for generating and retrieving colors. Please refer to [Palettes](../themes/sass/palettes.mdx) topic for detailed guidance on how to use them.
-</DocsAside>
-
-### Using Schemas
-
-Going further with the theming engine, you can build a robust and flexible structure that benefits from [Schemas](../themes/sass/schemas.mdx). A **schema** is a recipe of a theme.
-
-Extend one of the two predefined schemas, that are provided for every component, in this case - `light-grid`, `light-input-group` and `light-button` schemas:
-
-```scss
-// Extending the light grid schema
-$custom-grid-schema: extend($_light-grid,
-    (
-        filtering-row-text-color:(
-           color: ("primary", 400)
-        ),
-        filtering-row-background:(
-           color: ("secondary", 400)
-        ),
-        filtering-header-text-color:(
-           color: ("primary", 400)
-        ),
-        filtering-header-background:(
-           color: ("secondary", 400)
-        )
-    )
-);
-
-// Extending the light input group schema
-$custom-input-group-schema: extend($_light-input-group,
-    (
-        box-background:(
-           color: ("secondary", 400)
-        ),
-        idle-text-color:(
-           color: ("primary", 400)
-        ),
-        focused-text-color:(
-           color: ("primary", 400)
-        ),
-        filled-text-color:(
-           color: ("primary", 400)
-        )
-    )
-);
-
-// Extending the light button schema
-$custom-button-schema: extend($_light-button,
-    (
-        flat-background:(
-           color: ("secondary", 400)
-        ),
-        flat-text-color:(
-           color: ("primary", 400)
-        ),
-        flat-hover-background:(
-           color: ("primary", 400)
-        ),
-        flat-hover-text-color:(
-           color: ("secondary", 400)
-        )
-    )
-);
-```
-
-In order to apply our custom schemas we have to **extend** one of the globals (`light` or `dark`), which is basically pointing out the components with a custom schema, and after that add it to the respective component themes:
-
-```scss
-// Extending the global light-schema
-$custom-light-schema: extend($light-schema,(
-    igx-grid: $custom-grid-schema,
-    igx-input-group: $custom-input-group-schema,
-    igx-button: $custom-button-schema
-));
-
-// Defining grid-theme with the global light schema
-$custom-grid: grid-theme(
-  $schema: $custom-light-schema
-);
-
-// Defining flat-button-theme with the global light schema
-$custom-button: flat-button-theme(
-  $schema: $custom-light-schema
-);
-
-// Defining input-group-theme with the global light schema
-$custom-input-group: input-group-theme(
-  $schema: $custom-light-schema
-);
-```
-
-Don't forget to include the themes in the same way as it was demonstrated above.
-
-### Demo
-
-<Sample src="/{ComponentSample}/filtering-style" height={500} alt="{Platform} {ComponentTitle} Filtering Style Example" />
-
-
-
-<DocsAside type="info">
-The sample will not be affected by the selected global theme from **Change Theme**.
+Instead of hard-coded colors, you can take the colors from a palette with the <ApiLink kind="sass" module="palettes" type="function-palette" label="palette" code={true} /> and <ApiLink kind="sass" module="palettes" type="function-color" label="color" code={true} /> functions. See the [Palettes](../../themes/sass/palettes.mdx) topic.
 </DocsAside>
 
 </PlatformBlock>
+
+<ComponentBlock for="Grid">
+<PlatformBlock for="Angular">
+
+<Sample src="/grid/grid-filtering-style" height={500} noBackground={false} noBorder={false} spacing="md" alt="Angular Grid filtering style example with a yellow filter row, input group and buttons" />
+
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="TreeGrid">
+<PlatformBlock for="Angular">
+
+<Sample src="/tree-grid/treegrid-filtering-style" height={500} noBackground={false} noBorder={false} spacing="md" alt="Angular Tree Grid filtering style example with a yellow filter row, input group and buttons" />
+
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="HierarchicalGrid">
+<PlatformBlock for="Angular">
+
+<Sample src="/hierarchical-grid/hierarchical-grid-filtering-style" height={650} noBackground={false} noBorder={false} spacing="md" alt="Angular Hierarchical Grid filtering style example with a yellow filter row, input group and buttons" />
+
+</PlatformBlock>
+</ComponentBlock>
+
+## Accessibility
+
+### Keyboard Navigation
+
+<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd> on a focused column header opens the filter row for that column, and <kbd>Alt</kbd> + <kbd>L</kbd> opens the [Advanced Filtering](advanced-filtering.mdx) dialog when it is enabled. Inside the row, <kbd>Enter</kbd> commits the current condition and <kbd>Esc</kbd> closes it; applied conditions remain as chips under the header, but those chips are not in the tab order. The complete key list is on the [Keyboard Navigation](keyboard-navigation.mdx) page.
+
+### Screen readers
+
+A condition chip carries only its value as text, or the name of a condition that takes no value, such as Empty; its condition icon is hidden from assistive technology. When conditions are collapsed behind the filter icon, the badge count is text as well.
+
+<ComponentBlock for="Grid, HierarchicalGrid">
+
+Rows that do not match the filter are removed from the rendered grid, so assistive technology only reaches the rows that are shown.
+
+</ComponentBlock>
+<ComponentBlock for="TreeGrid">
+
+Rows that do not match the filter are removed from the rendered grid, except the parent records of matching rows, which the default filtering strategy keeps, grayed out. Assistive technology only reaches the rows that are shown.
+
+</ComponentBlock>
 
 ## Known Limitations
 
-<DocsAside type="info">
-Some browsers such as Firefox fail to parse regional specific decimal separators by considering them grouping separators, thus resulting in them being invalid. When inputting such values for a numeric column filter value, only the valid part of the number will be applied to the filtering expression. For further information, refer to the Firefox [issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1199665).
-</DocsAside>
-
-<PlatformBlock for="Angular">
-<ComponentBlock for="Grid, TreeGrid">
-### Breaking Changes in 6.1.0
-- <ApiLink type="{ComponentName}" /> `filteringExpressions` property is removed. Use <ApiLink type="FilteringExpressionsTree" /> instead.
-- `filter_multiple` method is removed. Use <ApiLink type="Filter" /> method and <ApiLink type="FilteringExpressionsTree" /> property instead.
-- The <ApiLink type="Filter" /> method has new signature. It now accepts the following parameters:
-  - <ApiLink type="Column" member="name" label="Name" /> - the name of the column to be filtered.
-  - `Value` - the value to be used for filtering.
-  - `ConditionOrExpressionTree` (optional) - this parameter accepts object of type <ApiLink type="FilteringOperation" /> or <ApiLink type="FilteringExpressionsTree" />. If only simple filtering is needed, a filtering operation could be passed as an argument. In case of advanced filtering, an expressions tree containing complex filtering logic could be passed as an argument.
-  - <ApiLink type="FilteringExpression" member="ignoreCase" label="IgnoreCase" /> (optional) - whether the filtering is case sensitive or not.
-- `FilteringDone` event now have only one parameter of type <ApiLink type="FilteringExpressionsTree" /> which contains the filtering state of the filtered column.
-- filtering operands: <ApiLink type="FilteringExpression" /> condition property is no longer a direct reference to a filtering condition method, instead it's a reference to an <ApiLink type="FilteringOperation" />.
-- <ApiLink type="ColumnComponent" /> now exposes a <ApiLink type="Column" member="filters" label="Filters" /> property, which takes an <ApiLink type="FilteringOperand" /> class reference.
-- Custom filters can be provided to the {ComponentTitle} columns by populating the <ApiLink type="BooleanFilteringOperand" member="operations" label="Operations" /> property of the <ApiLink type="FilteringOperand" /> with operations of <ApiLink type="FilteringOperation" /> type.
-
-</ComponentBlock>
-</PlatformBlock>
+| Limitation | Description |
+| --- | --- |
+| Regional decimal separators in Firefox | Some browsers, Firefox among them, treat region-specific decimal separators as grouping separators and consider the number invalid. When such a value is typed into a numeric column's filter input, only the valid part of the number is applied to the filtering expression. See the [Firefox issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1199665). |
 
 ## API References
-<ApiLink type="{ComponentName}" />
-<ApiLink type="Column" />
+
+<PlatformBlock for="React,WebComponents,Blazor">
+
+- <ApiLink type="{ComponentName}" />
+- <ApiLink type="Column" />
+- <ApiLink type="FilteringExpressionsTree" />
+- <ApiLink type="FilteringLogic" />
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular">
+
+- <ApiLink type="{ComponentName}" />
+- <ApiLink type="Column" />
+- <ApiLink type="FilteringExpressionsTree" />
+- <ApiLink kind="enum" type="FilteringLogic" />
+- <ApiLink kind="sass" module="themes" type="function-grid-theme" label="grid-theme" />
+
+</PlatformBlock>
+
 ## Additional Resources
 
-<ComponentBlock for="Grid">
-- [Virtualization and Performance](virtualization.mdx)
-- [Paging](paging.mdx)
+- [Excel Style Filtering](excel-style-filtering.mdx)
+- [Advanced Filtering](advanced-filtering.mdx)
 - [Sorting](sorting.mdx)
+- [Paging](paging.mdx)
 - [Summaries](summaries.mdx)
+- [State Persistence](state-persistence.mdx)
+- <ComponentBlock for="Grid">[{ComponentTitle} overview](../data-grid.mdx)</ComponentBlock><ComponentBlock for="TreeGrid, HierarchicalGrid">[{ComponentTitle} overview](overview.mdx)</ComponentBlock>
+- [Virtualization and Performance](virtualization.mdx)
 - [Column Moving](column-moving.mdx)
 - [Column Pinning](column-pinning.mdx)
 - [Column Resizing](column-resizing.mdx)
 - [Selection](selection.mdx)
-</ComponentBlock>
-
-Our community is active and always welcoming to new ideas.
-
 - [{ProductName} **Forums**]({ForumsLink})
 - [{ProductName} **GitHub**]({GithubLink})
-
