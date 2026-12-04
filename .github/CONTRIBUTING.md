@@ -283,8 +283,8 @@ Usage:
 | `lob` | no | `false` | Use `lobDemosBaseUrl` as the base URL (for LOB / grid-dynamic demos). |
 | `dv` | no | `false` | Force `dvDemosBaseUrl` for samples whose path does not start with a recognized DV prefix. |
 | `crm` | no | `false` | Use `crmDemoBaseUrl` (for CRM demo samples). |
-| `iframeOnly` | no | `false` | Render only the iframe — hides the navbar, code tabs, and live-edit footer. |
-| `fullscreenBtn` | no | `false` | When used together with `iframeOnly={true}`, adds an "Open in full screen" button below the iframe. |
+| `chrome` | no | `'widget'` | What surrounds the demo: `widget` (code tabs and live-edit footer), `demo` (no tabs or code) or `bare` (only the iframe). |
+| `fullscreenBtn` | no | `false` | With `chrome="bare"`, adds an "Open in full screen" button below the iframe. |
 
 > Note: `height` defaults to `400px` when omitted. Always set it explicitly so the sample area is properly sized for the content.
 
