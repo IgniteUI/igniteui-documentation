@@ -479,7 +479,7 @@ Ignite UI は、**エージェント スキル**、**Ignite UI CLI MCP サーバ
 
 ## {ProductName} パッケージの概要
 
-{ProductName} は、React 向けの UI コンポーネント、デザイン ツールキット、関連サービスを包括的に提供するスイートです。デスクトップ ブラウザー、モバイル環境、PWA (Progressive Web App) など、あらゆる React アプリケーションでモダンかつ高パフォーマンスな開発を実現できるよう、開発者を強力にサポートします。
+{ProductName} は、React 向けの UI コンポーネント、デザイン ツールキット、関連サービスを包括的に提供するスイートです。デスクトップ ブラウザー、モバイル環境、PWA (Progressive Web App) など、あらゆる React アプリケーションでモダンかつ高パフォーマンスな開発を実現できるよう、開発者を強力にサポートします。{ProductName} は、最新の React のベスト プラクティスと API を活用しています。
 
 </PlatformBlock>
 
@@ -508,7 +508,7 @@ Ignite UI は、**エージェント スキル**、**Ignite UI CLI MCP サーバ
 
 このトピックでは、Visual Studio および Ignite UI for Blazor を使用して Blazor Web App を作成するための手順を説明します。[スタンドアロンの Blazor WebAssembly アプリ](#スタンドアロンの-blazor-webassembly-アプリ)と[既存の Blazor Server アプリ](#既存の-blazor-server-アプリ)での違いは最後に記載しています。
 
-MIT ライセンスのパッケージについては[オープン ソース ライブラリの概要](./general-getting-started-oss.mdx)、Blazor Hybrid アプリについては [.NET MAUI を使用して Blazor Hybrid アプリを構築する](./general-getting-started-blazor-maui.mdx)を参照してください。
+MIT ライセンスのパッケージについては[オープン ソース ライブラリの概要](./general-getting-started-oss.mdx)、Blazor Hybrid アプリについては [.NET MAUI を使用して Blazor Hybrid アプリを構築する](./general-getting-started-blazor-maui.mdx)を参照してください。MIT ライセンスのパッケージは、`dotnet scaffold` ツールを使用して既存のプロジェクトにセットアップすることもできます ([dotnet scaffold を使用したセットアップ](./general-getting-started-oss.mdx#dotnet-scaffold-を使用したセットアップ)を参照)。
 
 ## 新しい Blazor Web App プロジェクトの作成
 
@@ -558,6 +558,68 @@ NuGet を使用した Ignite UI for Blazor のインストールの詳細につ�
 ## Ignite UI for Blazor の登録
 
 1 - **Program.cs** ファイルを開き、**builder.Services.AddIgniteUIBlazor()** 関数を呼び出して Ignite UI for Blazor サービスを登録します。WebAssembly または Auto レンダー モードの Blazor Web App では、サーバー プロジェクトとクライアント プロジェクトの両方の **Program.cs** で登録します。
+
+```csharp
+builder.Services.AddIgniteUIBlazor();
+```
+
+2 - **IgniteUI.Blazor.Controls** 名前空間を **_Imports.razor** に追加します。サーバー プロジェクトとクライアント プロジェクトの両方があるソリューションでは、それぞれのプロジェクトの **_Imports.razor** ファイルに追加します。
+
+```razor
+@using IgniteUI.Blazor.Controls
+```
+
+3 - **Components/App.razor** ファイルの **`<head>`** 要素にスタイル シートを追加します。
+
+```razor
+<head>
+    <link rel="stylesheet" href="_content/IgniteUI.Blazor/themes/light/bootstrap.css" />
+</head>
+```
+
+.NET 9 以降のアプリケーションでは、**Assets** コレクション プロパティを使用することを推奨します。
+
+```razor
+<head>
+    <link rel="stylesheet" href="@Assets["_content/IgniteUI.Blazor/themes/light/bootstrap.css"]" />
+</head>
+```
+
+### コンポーネント モジュール
+
+ほとんどのアプリでは `builder.Services.AddIgniteUIBlazor()` を呼び出すだけで十分です。各コンポーネントは、初めてレンダリングされるときにクライアント リソースを読み込みます。次の場合は、モジュールを明示的に登録します。
+
+- アプリの起動時に、コンポーネントが初めてレンダリングされる前にリソースを準備しておく場合。
+- JavaScript テンプレートなどによってクライアント側でのみ作成され、どの Razor コンポーネントからもモジュールが要求されないコンポーネントを使用する場合。
+- チャートのインタラクティビティ (<ApiLink raw type="DataChartInteractivityModule" />)、`*FullModule` バンドルなど、どのコンポーネントからも要求されない機能を有効にする場合。これらはすべて **{PackageCore}** パッケージに含まれています。
+
+`\AddIgniteUIBlazor` にモジュールを指定すると、Ignite UI ランタイムの起動時に読み込まれます。**_Imports.razor** の `@using` は Razor ファイルにのみ適用されるため、**Program.cs** には別途 `using` を追加します。
+
+```csharp
+using IgniteUI.Blazor.Controls;
+
+builder.Services.AddIgniteUIBlazor(
+    typeof(IgbBadgeModule),
+    typeof(IgbDataChartInteractivityModule)
+);
+```
+
+または、挿入されたランタイムを使用して、後からモジュールを登録します。
+
+```razor
+@inject IIgniteUIBlazor IgniteUIBlazor
+
+@code {
+    protected override void OnInitialized()
+    {
+        IgbBadgeModule.Register(IgniteUIBlazor);
+    }
+}
+```
+
+## Ignite UI for Blazor コンポーネントの追加
+
+インタラクティブ レンダー モードが設定された Razor ページに Ignite UI for Blazor コンポーネントを追加します。Interactivity location が Per page/component の場合、テンプレートの **Home** ページには `@rendermode` ディレクティブがないため、**Home** ページに追加したコンポーネントは動作せず、エラーも表示されません。**Home** ページに `@rendermode` ディレクティブを設定するか、ディレクティブのある別のページを使用します。WebAssembly または Auto レンダー モードでは、ページをクライアント プロジェクトに配置する必要があります。
 </PlatformBlock>
 
 <PlatformBlock for="WinUI">
@@ -596,7 +658,7 @@ Visual Studio 2022 を起動し、開始ページで **[新しいプロジェク
 
 ライセンス ユーザーは、これらのパッケージを Infragistics のプライベート NuGet フィードから取得します。Visual Studio の **[ツール]** → **[NuGet パッケージ マネージャー]** → **[パッケージ マネージャー設定]** で、ソースに `https://packages.infragistics.com/nuget/licensed/v3/index.json` を指定してパッケージ ソースとして追加します。
 
-## Infragistics プラットフォーム サービスの登録と Skia レンダリングの設定 (App.xaml.cs - OnLauched)
+## Infragistics プラットフォーム サービスの登録と Skia レンダリングの設定 (App.xaml.cs - OnLaunched)
 
 ```csharp
 
@@ -609,7 +671,7 @@ Infragistics.SkiaSharpRenderer.Use();
 
 ## 名前空間の追加
 
-コントロールの各パッケージは独自の名前空間に属しており、XAML ファイルでは使用するものを宣言します。{Platform} では `using:` 形式を使用します。
+コントロールの各パッケージは独自の名前空間に属しており、XAML ファイルでは使用するものを宣言します。WinUI と Uno Platform では `using:` 形式を使用します。
 
 ```xml
 
@@ -666,12 +728,15 @@ Uno Platform には、単一の Visual Studio ワークロードではなく独�
 | `\Infragistics.Uno.Charts` | チャートおよびグラフ | `\Infragistics.Controls.Charts` |
 | `\Infragistics.Uno.DataGrid` | データ グリッド | `\Infragistics.Controls.Grids` |
 | `\Infragistics.Uno.Gauges` | ラジアル、リニア、およびブレット ゲージ | `\Infragistics.Controls.Gauges` |
-| `\Infragistics.Uno.Maps` | マップ | `\Infragistics.Controls.Maps` |
+| `\Infragistics.Uno.Maps` | 地理マップ | `\Infragistics.Controls.Maps` |
+| `\Infragistics.Uno.Inputs` | 入力およびエディター | `\Infragistics.Controls.Inputs` |
+| `\Infragistics.Uno.Layouts` | ツールバーおよびレイアウト パネル | `\Infragistics.Controls.Layouts` |
+| `\Infragistics.Uno.Dashboards` | ダッシュボード タイル | `\Infragistics.Controls.Dashboards` |
+| `\Infragistics.Uno.Sparkline` | スパークライン | `\Infragistics.Controls.Charts` |
+| `\Infragistics.Uno.TreeMap` | ツリーマップ | `\Infragistics.Controls.Charts` |
 | `\Infragistics.Uno.DataVisualization` | ビジュアライゼーション コントロールの共通サポート | — |
 
-WebAssembly ヘッドでは、代わりに `Infragistics.Uno.Wasm.*` パッケージ (**Infragistics.Uno.Wasm.Core**、**Infragistics.Uno.Wasm.Charts**、**Infragistics.Uno.Wasm.DataVisualization**) を使用します。
-
-これは WinUI よりも狭いセットです。地理マップ、ダッシュボード タイル、入力、レイアウト、スパークライン、ツリーマップには Uno Platform のパッケージがないため、これらを扱うトピックには Uno Platform のコードがありません。
+パッケージは、WebAssembly を含むすべての Uno Platform ヘッドで共通です。プラットフォーム固有のパッケージはありません。コントロールは WinUI で提供されるものと同じです。
 
 ライセンス ユーザーは、これらのパッケージを Infragistics のプライベート NuGet フィードから取得します。Visual Studio の **[ツール]** → **[NuGet パッケージ マネージャー]** → **[パッケージ マネージャー設定]** で、ソースに `https://packages.infragistics.com/nuget/licensed/v3/index.json` を指定してパッケージ ソースとして追加します。
 
@@ -695,7 +760,11 @@ Uno Platform は WinUI と同じ `using:` 形式と同じ名前空間を使用�
     xmlns:ig="using:Infragistics.Controls"
     xmlns:igCharts="using:Infragistics.Controls.Charts"
     xmlns:igDataGrids="using:Infragistics.Controls.Grids"
-    xmlns:igGauges="using:Infragistics.Controls.Gauges">
+    xmlns:igGauges="using:Infragistics.Controls.Gauges"
+    xmlns:igMaps="using:Infragistics.Controls.Maps"
+    xmlns:igDashboards="using:Infragistics.Controls.Dashboards"
+    xmlns:igInputs="using:Infragistics.Controls.Inputs"
+    xmlns:igLayouts="using:Infragistics.Controls.Layouts">
 </Page>
 ```
 
@@ -719,73 +788,6 @@ Uno Platform は WinUI と同じ `using:` 形式と同じ名前空間を使用�
 
 
 <PlatformBlock for="Blazor">
-
-```csharp
-builder.Services.AddIgniteUIBlazor();
-```
-
-2 - **IgniteUI.Blazor.Controls** 名前空間を **_Imports.razor** ファイルに追加します (クライアント プロジェクトがある場合は両方のプロジェクトに追加します)。
-
-```razor
-@using IgniteUI.Blazor.Controls
-```
-
-3 - **Components/App.razor** ファイルの **`<head>`** 要素にスタイル シートを追加します。
-
-```razor
-<head>
-    <link rel="stylesheet" href="_content/IgniteUI.Blazor/themes/light/bootstrap.css" />
-</head>
-```
-
-.NET 9 以降のアプリケーションでは、**Assets** コレクション プロパティを使用することを推奨します。
-
-```razor
-<head>
-    <link rel="stylesheet" href="@Assets["_content/IgniteUI.Blazor/themes/light/bootstrap.css"]" />
-</head>
-```
-
-4 - **Components/App.razor** ファイルで、Blazor スクリプトの前にスクリプト参照を追加します。**Assets** を介さずに直接参照します。
-
-```razor
-<script src="_content/IgniteUI.Blazor/app.bundle.js"></script>
-<script src="@Assets["_framework/blazor.web.js"]"></script>
-```
-
-### コンポーネント モジュール
-
-ほとんどのアプリでは `builder.Services.AddIgniteUIBlazor()` を呼び出すだけで十分です。各コンポーネントは、初めてレンダリングされるときにクライアント リソースを読み込みます。次の場合は、モジュールを明示的に登録します。
-
-- アプリの起動時に、コンポーネントが初めてレンダリングされる前にリソースを準備しておく場合。
-- JavaScript テンプレートなどによってクライアント側でのみ作成され、どの Razor コンポーネントからもモジュールが要求されないコンポーネントを使用する場合。
-- チャートのインタラクティビティ (<ApiLink raw type="DataChartInteractivityModule" />)、`*FullModule` バンドルなど、どのコンポーネントからも要求されない機能を有効にする場合。これらはすべて **{PackageCore}** パッケージに含まれています。
-
-`\AddIgniteUIBlazor` にモジュールを指定すると、Ignite UI ランタイムの起動時に読み込まれます。
-
-```csharp
-builder.Services.AddIgniteUIBlazor(
-    typeof(IgbBadgeModule),
-    typeof(IgbDataChartInteractivityModule)
-);
-```
-
-または、挿入されたランタイムを使用して、後からモジュールを登録します。
-
-```razor
-@inject IIgniteUIBlazor IgniteUIBlazor
-
-@code {
-    protected override void OnInitialized()
-    {
-        IgbBadgeModule.Register(IgniteUIBlazor);
-    }
-}
-```
-
-## Ignite UI for Blazor コンポーネントの追加
-
-インタラクティブ レンダー モードが設定された Razor ページに Ignite UI for Blazor コンポーネントを追加します。WebAssembly または Auto レンダー モードでは、ページをクライアント プロジェクトに配置する必要があります。
 
 ```razor
 <IgbCard style="width:350px">
@@ -816,13 +818,13 @@ Blazor アプリケーションをビルドして実行します。
 **Blazor WebAssembly Standalone App** テンプレート (`dotnet new blazorwasm`) で作成したアプリでは、すべてのコンポーネントがインタラクティブなため、レンダー モードは必要ありません。上記の手順に従い、次の点を変更します。
 
 - **wwwroot/index.html** ファイルの **`<head>`** 要素にスタイル シートを追加します。
-- 手順 4 のスクリプト参照は省略します。
+- このファイルは Razor ではなく通常の HTML のため、**Assets** を使わずに、手順 3 の直接参照の形式で記述します。
 
 ## 既存の Blazor Server アプリ
 
 .NET 8 より前に **Blazor Server App** テンプレートで作成したアプリは引き続きサポートされていますが、Microsoft は Blazor Web App を推奨しています。[Blazor Server アプリを Blazor Web App に変換する](https://learn.microsoft.com/aspnet/core/migration/70-to-80#convert-a-blazor-server-app-into-a-blazor-web-app)を参照してください。変換するまでは、レンダー モードは必要ありません。上記の手順に従い、次の点を変更します。
 
 - **Pages/_Host.cshtml** ファイル (.NET 6 では **Pages/_Layout.cshtml**) の **`<head>`** 要素にスタイル シートを追加します。
-- 手順 4 のスクリプト参照は省略します。
+- このファイルは Razor コンポーネントではなく Razor Pages のファイルのため、**Assets** を使わずに、手順 3 の直接参照の形式で記述します。
 
 </PlatformBlock>
