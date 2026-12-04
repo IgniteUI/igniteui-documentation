@@ -1,154 +1,167 @@
 ---
-title: "{Platform} Hierarchical Grid | Fastest {Platform} Hierarchical Table | Infragistics"
-description: The {ProductName} Hierarchical Grid is used to display and manipulate hierarchical with ease. Quickly bind your data with very little coding. Try it for FREE
-keywords: "{Platform} hierarchical grid, igniteui for {Platform}, infragistics"
+title: "{Platform} Hierarchical Grid Component"
+description: "The {ProductName} Hierarchical Grid displays master-detail data in nested child grids, with sorting, filtering, editing, paging and export at every level."
+keywords: "{Platform} Hierarchical Grid, {ProductName}, row island, child grid, master-detail, load on demand"
 license: commercial
-mentionedTypes: ["HierarchicalGridBaseDirective"]
+last_updated: "2026-12-04"
+relatedComponents: ["TreeGrid", "Grid"]
+mentionedTypes: ["HierarchicalGrid", "RowIsland", "Grid", "Column", "CellType", "Paginator", "GridCreatedEventArgs", "HierarchicalGridModule"]
 namespace: Infragistics.Controls
 llms:
-  description: "The {ProductName} Hierarchical Data Grid is used to display and manipulate hierarchical tabular data."
+  description: "The {ProductName} Hierarchical Grid is a component that displays master-detail data, in which each row can expand into child grids with their own columns and features."
+platformType: web-only
 ---
-
 import DocsAside from 'igniteui-astro-components/components/mdx/DocsAside.astro';
 import PlatformBlock from 'igniteui-astro-components/components/mdx/PlatformBlock.astro';
 import Sample from 'igniteui-astro-components/components/mdx/Sample.astro';
 import ApiLink from 'igniteui-astro-components/components/mdx/ApiLink.astro';
-import { Image } from 'astro:assets';
-import unfoldLessIconScreenshot from '@xplat-images/unfold_less_icon_screenshot.jpg';
+import Anatomy from 'igniteui-astro-components/components/mdx/Anatomy.astro';
+import hierarchicalGridAnatomy from '@xplat-images/anatomy-content-light/hierarchical-grid-lt-a.png';
 
+# Hierarchical Grid
 
-# Hierarchical Data Grid Overview and Configuration
+The {ProductName} Hierarchical Grid (<PlatformBlock for="React,Blazor"><ApiLink type="HierarchicalGrid" /></PlatformBlock><PlatformBlock for="WebComponents"><ApiLink type="HierarchicalGrid" label="IgcHierarchicalGridComponent" /></PlatformBlock><PlatformBlock for="Angular"><ApiLink type="HierarchicalGrid" label="IgxHierarchicalGridComponent" /></PlatformBlock>) displays master–detail data: each row can expand into one or more child grids, and every level can have its own columns and features. It is for one-to-many relationships with different schemas at each level, such as customers → orders → order lines, or singers → albums → tracks, bound through row islands or loaded on demand. Choose it over the [Tree Grid](../tree-grid/overview.mdx) when child records have a different shape from the parent, and over the Grid with [Master-Detail](../grid/master-detail.mdx) when the detail is itself a full grid.
 
-The {ProductName} Hierarchical Data Grid is used to display and manipulate hierarchical tabular data. Quickly bind your data with very little code or use a variety of events to customize different behaviors. This component provides a rich set of features like data selection, excel style filtering, sorting, paging, templating, column moving, column pinning, export to Excel and CSV, and more. The Hierarchical Grid builds upon the Flat Grid Component and extends its functionality by allowing the users to expand or collapse the rows of the parent grid, revealing corresponding child grids, when more detailed information is needed.
+## Live Demo
 
-## {Platform} Hierarchical Data Grid Example
+<PlatformBlock for="Angular">
 
-In this {Platform} grid example you can see how users can visualize hierarchical sets of data and use cell templating to add other visual components.
+<Sample src="/hierarchical-grid/hierarchical-grid-overview" showThemePicker height={720} noBorder={false} spacing="md" alt="{Platform} Hierarchical Grid example with a jazz catalogue in three levels, artists, albums and songs, with a toolbar search, Excel-style filtering and paging" />
 
-<Sample src="/{HierarchicalGridSample}/overview" height={700} alt="{Platform} Hierarchical Grid example" />
+</PlatformBlock>
 
+<PlatformBlock for="React,WebComponents,Blazor">
 
-## Getting Started with {ProductName} Hierarchical Grid
+<Sample src="/{HierarchicalGridSample}/overview-jazz" showThemePicker height={720} noBorder={false} spacing="md" alt="{Platform} Hierarchical Grid example with a jazz catalogue in three levels, artists, albums and songs, with a toolbar search, Excel-style filtering and paging" />
+
+</PlatformBlock>
+
+## Anatomy
+
+<Anatomy
+  class="hierarchical-grid-anatomy"
+  src={hierarchicalGridAnatomy.src}
+  alt="Hierarchical Grid anatomy showing the toolbar, the header row, the Collapse All button, a row expand indicator, a parent row, a cell, a child grid with its header row and rows, the level indicator and the paginator"
+/>
+
+<style>{`
+  .hierarchical-grid-anatomy {
+    --igd-anatomy-padding: 64px 32px;
+  }
+`}</style>
+
+<span class="ig-typography__body-2" style="display: block; margin-bottom: 24px;"><strong>1. Grid Toolbar:</strong> optional bar above the root grid for a title and grid-level actions<br />
+<strong>2. Header Row:</strong> fixed header of the root grid with one header cell per column<br />
+<strong>3. Collapse All Button:</strong> header control that collapses every expanded row of that grid<br />
+<strong>4. Row Expand Indicator:</strong> toggles a parent row to show or hide its child grid<br />
+<strong>5. Parent Row:</strong> a root-level record that can expand to reveal its child grid<br />
+<strong>6. Grid Cell:</strong> one value at the intersection of a row and a column<br />
+<strong>7. Child Grid (Row Island):</strong> a nested grid rendered under an expanded parent row, defined by <ApiLink type="RowIsland" /><br />
+<strong>8. Child Header Row:</strong> header of the child grid with its own columns<br />
+<strong>9. Child Row:</strong> a record of the child data; it can expand further when another row island is nested<br />
+<strong>10. Level Indicator:</strong> the colored bar that marks the child grid with the active cell and the parent rows above it<br />
+<strong>11. Paginator:</strong> bottom bar for page navigation; each grid level pages independently</span>
+
+## Getting Started
 
 ### Dependencies
 
-<PlatformBlock for="Blazor">
+<PlatformBlock for="Angular">
 
-To get started with the {Platform} hierarchical grid, first you need to install the {PackageCommon} package.
+Install {ProductName} in an existing Angular application, as the [{ProductName} Getting Started](../../general/getting-started.mdx) topic describes:
 
-</PlatformBlock>
+```cmd
+ng add igniteui-angular
+```
 
-<PlatformBlock for="WebComponents">
+Import the component: add the [`IGX_HIERARCHICAL_GRID_DIRECTIVES`](https://github.com/IgniteUI/igniteui-angular/blob/master/projects/igniteui-angular/grids/hierarchical-grid/src/hierarchical-grid.module.ts) token to the `imports` of your component. It holds the <ApiLink type="HierarchicalGrid" />, the <ApiLink type="RowIsland" />, the column, toolbar and paginator components and the template directives; to import only the grid, use `IgxHierarchicalGridComponent` and `IgxRowIslandComponent`:
 
-To get started with the {Platform} hierarchical grid, first you need to install the `{PackageGrids}` package.
+```typescript
+// home.component.ts
+
+import { Component } from '@angular/core';
+import { IGX_HIERARCHICAL_GRID_DIRECTIVES } from 'igniteui-angular/grids/hierarchical-grid';
+// import { IGX_HIERARCHICAL_GRID_DIRECTIVES } from '@infragistics/igniteui-angular/grids/hierarchical-grid'; for licensed package
+
+@Component({
+    selector: 'app-home',
+    template: `
+    <igx-hierarchical-grid [data]="singers" [autoGenerate]="true">
+        <igx-row-island [key]="'Albums'" [autoGenerate]="true">
+            <igx-row-island [key]="'Songs'" [autoGenerate]="true"></igx-row-island>
+        </igx-row-island>
+        <igx-row-island [key]="'Tours'" [autoGenerate]="true"></igx-row-island>
+    </igx-hierarchical-grid>
+    `,
+    imports: [IGX_HIERARCHICAL_GRID_DIRECTIVES]
+    /* or imports: [IgxHierarchicalGridComponent, IgxRowIslandComponent] */
+})
+export class HomeComponent {
+    public singers: Artist[];
+}
+```
 
 </PlatformBlock>
 
 <PlatformBlock for="React">
 
-To get started with the {Platform} hierarchical grid, first you need to install the `{PackageCommon}` and `{PackageGrids}` packages.
-
-</PlatformBlock>
-
-
-
-<PlatformBlock for="Blazor">
-
-
-
-Please refer to these topics on adding the IgniteUI.Blazor package:
-
-- [Getting Started](../../general-getting-started.mdx)
-- [Adding Nuget Package](../../general-nuget-feed.mdx)
-
-You also need to include the following CSS link in the index.html file of your application to provide the necessary styles to the hierarchical grid:
-
-```razor
-<link href="_content/IgniteUI.Blazor/themes/grid/light/bootstrap.css" rel="stylesheet" />
-```
-
-Afterwards, you may start implementing the control by adding the following namespaces:
-
-```razor
-@using IgniteUI.Blazor.Controls
-```
-
-
-</PlatformBlock>
-
-
-
-<PlatformBlock for="Angular, WebComponents">
-
+Install the `{PackageGrids}` package:
 
 ```cmd
 npm install --save {PackageGrids}
 ```
 
-</PlatformBlock>
-
-
-
-<PlatformBlock for="React">
-
+The components that you place in cell templates, such as the Avatar and the Chip, come from `{PackageCommon}`; install it when you use them:
 
 ```cmd
 npm install --save {PackageCommon}
-npm install --save {PackageGrids}
+```
+
+Import the component:
+
+```tsx
+import { IgrHierarchicalGrid, IgrRowIsland, IgrColumn } from 'igniteui-react-grids';
+```
+
+Import a theme stylesheet (the light or the dark variant of any of the [themes](../../themes/overview.mdx)):
+
+```tsx
+import 'igniteui-react-grids/grids/themes/light/bootstrap.css';
 ```
 
 </PlatformBlock>
 
-
-
-<PlatformBlock for="Angular, React, WebComponents">
-
-
-
 <PlatformBlock for="WebComponents">
-You also need to include the following import to use the grid:
+
+Install the `{PackageGrids}` package:
+
+```cmd
+npm install --save {PackageGrids}
+```
+
+Import the component; the import registers the `igc-hierarchical-grid` element and the elements that you place in it, such as `igc-row-island`, `igc-column` and `igc-paginator`:
 
 ```typescript
 import 'igniteui-webcomponents-grids/grids/combined.js';
 ```
 
-</PlatformBlock>
+Import a theme stylesheet (the light or the dark variant of any of the [themes](../../themes/overview.mdx)):
 
-The corresponding styles should also be referenced. You can choose light or dark option for one of the [themes](../../themes/overview.mdx) and based on your project configuration to import it:
-
-<PlatformBlock for="WebComponents">
 ```typescript
 import 'igniteui-webcomponents-grids/grids/themes/light/bootstrap.css';
 ```
-</PlatformBlock>
 
-<PlatformBlock for="React">
-```tsx
-import 'igniteui-react-grids/grids/themes/light/bootstrap.css'
-```
-</PlatformBlock>
+Or link it:
 
-<PlatformBlock for="WebComponents">
-Or to link it:
-
-```typescript
+```html
 <link rel='stylesheet' href='node_modules/igniteui-webcomponents-grids/grids/themes/light/bootstrap.css'>
 ```
 
 </PlatformBlock>
-For more details on how to customize the appearance of the hierarchical grid, you may have a look at the [styling](./overview.mdx#Styling) section.
-
-
-</PlatformBlock>
-
-
-
-<PlatformBlock for="Angular, Blazor">
-
-
-### Component Modules
 
 <PlatformBlock for="Blazor">
+
+Install the {PackageCommon} package, as the [Getting Started](../../general-getting-started.mdx) and [Adding NuGet Package](../../general-nuget-feed.mdx) topics describe.
 
 Register the {ProductName} services:
 
@@ -160,74 +173,187 @@ builder.Services.AddIgniteUIBlazor();
 
 Registering <ApiLink pkg="core" type="HierarchicalGridModule" />, the client resource module of the <ApiLink type="HierarchicalGrid" />, is **optional**: the component loads its resources when it first renders. Listing it in `builder.Services.AddIgniteUIBlazor(typeof(IgbHierarchicalGridModule))` can be used to preload resources or to support elements created only on the client (see [Component Modules](../../general-getting-started.mdx#component-modules)).
 
+Link the grid theme in the host page of the app (**wwwroot/index.html** in a standalone Blazor WebAssembly or Blazor Hybrid app, **Pages/_Host.cshtml** in a Blazor Server app, **Components/App.razor** in a Blazor Web App):
+
+```razor
+<link href="_content/IgniteUI.Blazor/themes/grid/light/bootstrap.css" rel="stylesheet" />
+```
+
+Then add the namespace to **_Imports.razor**:
+
+```razor
+@using IgniteUI.Blazor.Controls
+```
+
 </PlatformBlock>
+
+To customize the look, see [Theming](../_shared/theming.mdx).
+
+## Usage
+
+### Basic Configuration
+
+Bind the Hierarchical Grid to hierarchical data and declare a row island for each child level. The row island defines the child grid for that level; <PlatformBlock for="Angular"><ApiLink type="RowIsland" member="key" /></PlatformBlock><PlatformBlock for="React,WebComponents,Blazor"><ApiLink type="RowIsland" member="childDataKey" /></PlatformBlock> names the property that holds the child records:
 
 <PlatformBlock for="Angular">
 
-```typescript
-// app.module.ts
-
-import { IgxhierarchicalGridModule } from 'igniteui-angular';
-// import { IgxhierarchicalGridModule } from '@infragistics/igniteui-angular'; for licensed package
-
-@NgModule({
-    imports: [
-        // ...
-        IgxhierarchicalGridModule,
-        // ...
-    ]
-})
-export class AppModule {}
+```html
+<igx-hierarchical-grid [data]="singers" [autoGenerate]="true">
+    <igx-row-island [key]="'Albums'" [autoGenerate]="true">
+        <igx-row-island [key]="'Songs'" [autoGenerate]="true"></igx-row-island>
+    </igx-row-island>
+    <igx-row-island [key]="'Tours'" [autoGenerate]="true"></igx-row-island>
+</igx-hierarchical-grid>
 ```
 
 </PlatformBlock>
 
+<PlatformBlock for="React">
+
+```tsx
+<IgrHierarchicalGrid autoGenerate={true} data={singers}>
+    <IgrRowIsland childDataKey="Albums" autoGenerate={true}>
+        <IgrRowIsland childDataKey="Songs" autoGenerate={true}></IgrRowIsland>
+    </IgrRowIsland>
+    <IgrRowIsland childDataKey="Tours" autoGenerate={true}></IgrRowIsland>
+</IgrHierarchicalGrid>
+```
 
 </PlatformBlock>
 
+<PlatformBlock for="WebComponents">
 
-## Using the {Platform} Hierarchical Data Grid
+```html
+<igc-hierarchical-grid id="hierarchicalGrid" auto-generate="true">
+    <igc-row-island child-data-key="Albums" auto-generate="true">
+        <igc-row-island child-data-key="Songs" auto-generate="true"></igc-row-island>
+    </igc-row-island>
+    <igc-row-island child-data-key="Tours" auto-generate="true"></igc-row-island>
+</igc-hierarchical-grid>
+```
+
+```typescript
+import { IgcHierarchicalGridComponent } from 'igniteui-webcomponents-grids/grids';
+
+const hierarchicalGrid = document.getElementById('hierarchicalGrid') as IgcHierarchicalGridComponent;
+hierarchicalGrid.data = singers;
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+```razor
+<IgbHierarchicalGrid Data="singersData" AutoGenerate="true">
+    <IgbRowIsland ChildDataKey="Albums" AutoGenerate="true">
+        <IgbRowIsland ChildDataKey="Songs" AutoGenerate="true"></IgbRowIsland>
+    </IgbRowIsland>
+    <IgbRowIsland ChildDataKey="Tours" AutoGenerate="true"></IgbRowIsland>
+</IgbHierarchicalGrid>
+
+@code {
+    private SingersData singersData = new SingersData();
+}
+```
+
+</PlatformBlock>
+
+Only the root grid receives data. Each child grid reads its records from the parent record through <PlatformBlock for="Angular"><ApiLink type="RowIsland" member="key" /></PlatformBlock><PlatformBlock for="React,WebComponents,Blazor"><ApiLink type="RowIsland" member="childDataKey" /></PlatformBlock>, and several row islands on the same level create sibling child grids.
+
+### Column Configuration
+
+Leave <ApiLink type="HierarchicalGrid" member="autoGenerate" /> off, which is the default, and declare columns in the root grid and in each row island. Columns and features declared in a row island apply to every child grid it creates:
+
+<PlatformBlock for="Angular">
+
+```html
+<igx-hierarchical-grid [data]="localData" [autoGenerate]="false" [allowFiltering]="true">
+    <igx-column field="ID" [pinned]="true"></igx-column>
+    <igx-column field="ProductName" [hasSummary]="true"></igx-column>
+    <igx-row-island [key]="'childData'" [autoGenerate]="false" [rowSelection]="'multiple'">
+        <igx-column field="ID" [dataType]="'number'"></igx-column>
+        <igx-column field="ProductName"></igx-column>
+        <igx-paginator *igxPaginator [perPage]="5"></igx-paginator>
+    </igx-row-island>
+</igx-hierarchical-grid>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+```tsx
+<IgrHierarchicalGrid autoGenerate={false} allowFiltering={true} data={localData}>
+    <IgrColumn field="ID" pinned={true}></IgrColumn>
+    <IgrColumn field="ProductName" hasSummary={true}></IgrColumn>
+    <IgrRowIsland childDataKey="childData" autoGenerate={false} rowSelection="multiple"
+        paginatorTemplate={() => <IgrPaginator perPage={5}></IgrPaginator>}>
+        <IgrColumn field="ID" dataType="number"></IgrColumn>
+        <IgrColumn field="ProductName"></IgrColumn>
+    </IgrRowIsland>
+</IgrHierarchicalGrid>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="WebComponents">
+
+```html
+<igc-hierarchical-grid id="hierarchicalGrid" auto-generate="false" allow-filtering="true">
+    <igc-column field="ID" pinned="true"></igc-column>
+    <igc-column field="ProductName" has-summary="true"></igc-column>
+    <igc-row-island id="childData" child-data-key="childData" auto-generate="false" row-selection="multiple">
+        <igc-column field="ID" data-type="number"></igc-column>
+        <igc-column field="ProductName"></igc-column>
+    </igc-row-island>
+</igc-hierarchical-grid>
+```
+
+```typescript
+import { html } from 'lit-html';
+import { IgcRowIslandComponent } from 'igniteui-webcomponents-grids/grids';
+
+const childData = document.getElementById('childData') as IgcRowIslandComponent;
+childData.paginatorTemplate = () => html`<igc-paginator per-page="5"></igc-paginator>`;
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+```razor
+<IgbHierarchicalGrid Data="localData" AutoGenerate="false" AllowFiltering="true">
+    <IgbColumn Field="ID" Pinned="true"></IgbColumn>
+    <IgbColumn Field="ProductName" HasSummary="true"></IgbColumn>
+    <IgbRowIsland ChildDataKey="childData" AutoGenerate="false" RowSelection="GridSelectionMode.Multiple">
+        <IgbColumn Field="ID" DataType="GridColumnDataType.Number"></IgbColumn>
+        <IgbColumn Field="ProductName"></IgbColumn>
+        <IgbPaginator PerPage="5"></IgbPaginator>
+    </IgbRowIsland>
+</IgbHierarchicalGrid>
+```
+
+</PlatformBlock>
+
+Header, cell and editor templates work the same way as in the Grid. See [Column Types](../_shared/column-types.mdx).
 
 ### Data Binding
 
-The **{HierarchicalGridSelector}** derives from {GridSelector} and shares most of its functionality. The main difference is that it allows multiple levels of hierarchy to be defined. They are configured through a separate tag within the definition of **{HierarchicalGridSelector}**, called **{RowIslandSelector}**. The **{RowIslandSelector}** component defines the configuration for each child grid for the particular level. Multiple row islands per level are also supported.
-The Hierarchical Grid supports two ways of binding to data:
+The Hierarchical Grid supports two ways of binding. With hierarchical data, the whole hierarchy is loaded as an array of objects whose properties reference arrays of child objects:
 
-### Using hierarchical data
+<PlatformBlock for="Angular,React,WebComponents">
 
-If the application loads the whole hierarchical data as an array of objects referencing children arrays of objects, then the Hierarchical Grid can be configured to read it and bind to it automatically. Here is an example of a properly structured hierarchical data source:
-
-<PlatformBlock for="Angular, WebComponents">
-```ts
-export const singers = [{
-    "Artist": "Naomí Yepes",
-    "Photo": "assets/images/hgrid/naomi.png",
-    "Debut": "2011",
-    "Grammy Nominations": 6,
-    "Grammy Awards": 0,
-    "Tours": [{
-        "Tour": "Faithful Tour",
-        "Started on": "Sep-12",
-        "Location": "Worldwide",
-        "Headliner": "NO",
-        "Toured by": "Naomí Yepes"
-    }],
-    "Albums": [{
-        "Album": "Dream Driven",
-        "Launch Date": new Date("August 25, 2014"),
-        "Billboard Review": "81",
-        "US Billboard 200": "1",
-        "Artist": "Naomí Yepes",
-        "Songs": [{
-            "No.": "1",
-            "Title": "Intro",
-            "Released": "*",
-            "Genre": "*",
-            "Album": "Dream Driven"
-        }]
-    }]
-}];
+```typescript
+const singers = [
+    {
+        Artist: "Naomí Yepes", Debut: 2011,
+        Albums: [ { Album: "Pushing up daisies", Songs: [ /* ... */ ] } ],
+        Tours:  [ /* ... */ ]
+    },
+    // ...
+];
 ```
+
 </PlatformBlock>
 
 <PlatformBlock for="Blazor">
@@ -239,72 +365,25 @@ public class SingersData : List<SingersDataItem>
     {
         this.Add(new SingersDataItem()
         {
-            Artist = "Naomí Yepes",
-            Photo = "assets/images/hgrid/naomi.png",
-            Debut = "2011",
-            GrammyNomination = 6,
-            GrammyAwards = 0,
-            Tours = new List<ToursItem>() {
-            new ToursItem() {
-                Tour = "Faithful Tour",
-                StartedOn = new DateTime(),
-                Location = "Worldwide",
-                Headliner = "NO",
-                TouredBy = "Naomí Yepes"
-            }
-           },
-            Albums = new List<AlbumItem>() {
-            new AlbumItem() {
-                Album = "Dream Driven",
-                LaunchDate = new DateTime(),
-                BillboardReview= "81",
-                Artist = "Naomí Yepes",
-                Songs = new List<SongItem>() {
-                    new SongItem() {
-                        Number = "1",
-                        Title="Intro",
-                        Released = "*",
-                        Genre = "Rock",
-                        Album ="Dream Driven"
-                    }
-                }
-            }
-           }
+            Artist = "Naomí Yepes", Debut = 2011,
+            Albums = new List<AlbumItem>() { new AlbumItem() { Album = "Pushing up daisies", Songs = new List<SongItem>() { /* ... */ } } },
+            Tours = new List<ToursItem>() { /* ... */ }
         });
+        // ...
     }
 }
 ```
 
 </PlatformBlock>
 
-Each **{RowIslandSelector}** should specify the key of the property that holds the children data.
+With load on demand, the root grid loads first and each child grid gets its own data when its parent row is expanded, through the row island's <PlatformBlock for="React">`onGridCreated`</PlatformBlock><PlatformBlock for="Angular,WebComponents,Blazor"><ApiLink type="RowIsland" member="gridCreated" /></PlatformBlock> event. See [Load on Demand](./load-on-demand.mdx).
 
 <PlatformBlock for="Angular">
 
 ```html
-<igx-hierarchical-grid #hierarchicalGrid [data]="singers" [autoGenerate]="true">
-    <igx-row-island [key]="'Albums'" [autoGenerate]="true">
-        <igx-row-island [key]="'Songs'" [autoGenerate]="true">
-        </igx-row-island>
-    </igx-row-island>
-    <igx-row-island [key]="'Tours'" [autoGenerate]="true">
-    </igx-row-island>
-</igx-hierarchical-grid>
-```
-
-</PlatformBlock>
-
-<PlatformBlock for="WebComponents">
-
-```html
-<igc-hierarchical-grid auto-generate="true">
-    <igc-row-island child-data-key="Albums" auto-generate="true">
-        <igc-row-island child-data-key="Songs" auto-generate="true">
-        </igc-row-island>
-    </igc-row-island>
-    <igc-row-island child-data-key="Tours" auto-generate="true">
-    </igc-row-island>
-</igc-hierarchical-grid>
+<igx-row-island [key]="'Orders'" [primaryKey]="'OrderID'" [autoGenerate]="true"
+    (gridCreated)="loadChildData($event)">
+</igx-row-island>
 ```
 
 </PlatformBlock>
@@ -312,14 +391,23 @@ Each **{RowIslandSelector}** should specify the key of the property that holds t
 <PlatformBlock for="React">
 
 ```tsx
-<IgrHierarchicalGrid autoGenerate={true} data={singers}>
-    <IgrRowIsland childDataKey="Albums" autoGenerate={true}>
-        <IgrRowIsland childDataKey="Songs" autoGenerate={true}>
-        </IgrRowIsland>
-    </IgrRowIsland>
-    <IgrRowIsland childDataKey="Tours" autoGenerate={true}>
-    </IgrRowIsland>
-</IgrHierarchicalGrid>
+<IgrRowIsland childDataKey="Orders" primaryKey="orderId" autoGenerate={true}
+    onGridCreated={(e: IgrGridCreatedEventArgs) => loadChildData(e)}>
+</IgrRowIsland>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="WebComponents">
+
+```html
+<igc-row-island id="ordersRowIsland" child-data-key="Orders" primary-key="orderId" auto-generate="true">
+</igc-row-island>
+```
+
+```typescript
+const ordersRowIsland = document.getElementById('ordersRowIsland') as IgcRowIslandComponent;
+ordersRowIsland.addEventListener('gridCreated', (e: CustomEvent<IgcGridCreatedEventArgs>) => loadChildData(e));
 ```
 
 </PlatformBlock>
@@ -327,34 +415,70 @@ Each **{RowIslandSelector}** should specify the key of the property that holds t
 <PlatformBlock for="Blazor">
 
 ```razor
-<IgbHierarchicalGrid Data="SingersData" AutoGenerate="true">
-    <IgbRowIsland ChildDataKey="Tours" AutoGenerate="true"></IgbRowIsland>
-    <IgbRowIsland ChildDataKey="Albums"AutoGenerate="true">
-        <IgbRowIsland ChildDataKey="Songs" AutoGenerate="true"></IgbRowIsland>
-    </IgbRowIsland>
+<IgbRowIsland ChildDataKey="Orders" PrimaryKey="orderId" AutoGenerate="true" GridCreatedScript="OnGridCreated">
+</IgbRowIsland>
+```
+
+</PlatformBlock>
+
+### Expand and Collapse
+
+If you know in advance whether a record has children, set <ApiLink type="HierarchicalGrid" member="hasChildrenKey" /> to a boolean field so expand indicators appear only where needed. <ApiLink type="HierarchicalGrid" member="showExpandAll" /> lets the button in the header also expand all rows when none is expanded; it is off by default for performance:
+
+<PlatformBlock for="Angular">
+
+```html
+<igx-hierarchical-grid [data]="singers" primaryKey="ID" hasChildrenKey="hasChildren" [showExpandAll]="true" [autoGenerate]="true">
+    <igx-row-island [key]="'Albums'" [autoGenerate]="true"></igx-row-island>
+</igx-hierarchical-grid>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+```tsx
+<IgrHierarchicalGrid data={singers} primaryKey="ID" hasChildrenKey="hasChildren" showExpandAll={true} autoGenerate={true}>
+    <IgrRowIsland childDataKey="Albums" autoGenerate={true}></IgrRowIsland>
+</IgrHierarchicalGrid>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="WebComponents">
+
+```html
+<igc-hierarchical-grid id="hierarchicalGrid" primary-key="ID" has-children-key="hasChildren" show-expand-all="true" auto-generate="true">
+    <igc-row-island child-data-key="Albums" auto-generate="true"></igc-row-island>
+</igc-hierarchical-grid>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+```razor
+<IgbHierarchicalGrid Data="singersData" PrimaryKey="ID" HasChildrenKey="hasChildren" ShowExpandAll="true" AutoGenerate="true">
+    <IgbRowIsland ChildDataKey="Albums" AutoGenerate="true"></IgbRowIsland>
 </IgbHierarchicalGrid>
 ```
 
 </PlatformBlock>
 
-<DocsAside type="info">
-Note that instead of `data` the user configures only the `childDataKey` that the {HierarchicalGridSelector} needs to read to set the data automatically.
-</DocsAside>
+The Collapse All button in the top-left corner collapses the expanded rows of that grid; child grids that contain further levels have their own button.
 
-### Using Load-On-Demand
+### Loading Child Data on Demand
 
-Most applications are designed to load as little data as possible initially, which results in faster load times. In such cases {HierarchicalGridSelector} may be configured to allow user-created services to feed it with data on demand.
-
+The following example loads the customers into the root grid and the orders and order details of a record when its row is expanded. The root grid and each child grid show a loading indicator while <ApiLink type="HierarchicalGrid" member="isLoading" /> is `true`.
 
 <PlatformBlock for="Angular">
-
 
 ```html
 <!-- hierarchicalGridSample.component.html -->
 
-<igx-hierarchical-grid #hGrid [primaryKey]="'customerId'" [autoGenerate]="true" [height]="'600px'" [width]="'100%'">
-    <igx-row-island [key]="'Orders'" [primaryKey]="'orderId'" [autoGenerate]="true"  (gridCreated)="gridCreated($event, 'Customers')">
-        <igx-row-island [key]="'Details'" [primaryKey]="'productId'" [autoGenerate]="true" (gridCreated)="gridCreated($event, 'Orders')">
+<igx-hierarchical-grid #hGrid [primaryKey]="'CustomerID'" [autoGenerate]="true" [height]="'600px'" [width]="'100%'">
+    <igx-row-island [key]="'Orders'" [primaryKey]="'OrderID'" [autoGenerate]="true" (gridCreated)="gridCreated($event, 'CustomerID')">
+        <igx-row-island [key]="'Order_Details'" [primaryKey]="'ProductID'" [autoGenerate]="true" (gridCreated)="gridCreated($event, 'OrderID')">
         </igx-row-island>
     </igx-row-island>
 </igx-hierarchical-grid>
@@ -403,23 +527,27 @@ export class HierarchicalGridLoDSampleComponent implements AfterViewInit {
 
 @Injectable()
 export class RemoteLoDService {
-    public url = `https://data-northwind.indigo.design/`;
+    public url = `https://services.odata.org/V4/Northwind/Northwind.svc/`;
 
     constructor(private http: HttpClient) { }
 
-    public getData(dataState: any): Observable<any[]> {
+    public getData(dataState?: any): Observable<any[]> {
         return this.http.get(this.buildUrl(dataState)).pipe(
-            map((response) => response)
+            map((response) => response["value"])
         );
     }
 
     public buildUrl(dataState) {
         let qS = "";
         if (dataState) {
-            if (dataState.rootLevel) {
-                qS += `${dataState.key}`;
-            } else {
-                qS += `${dataState.parentKey}/${dataState.parentID}/${dataState.key}`;
+            qS += `${dataState.key}?`;
+
+            if (!dataState.rootLevel) {
+                if (typeof dataState.parentID === "string") {
+                    qS += `$filter=${dataState.parentKey} eq '${dataState.parentID}'`;
+                } else {
+                    qS += `$filter=${dataState.parentKey} eq ${dataState.parentID}`;
+                }
             }
         }
         return `${this.url}${qS}`;
@@ -429,10 +557,7 @@ export class RemoteLoDService {
 
 </PlatformBlock>
 
-
-
 <PlatformBlock for="WebComponents">
-
 
 ```html
 <igc-hierarchical-grid id="hGrid" primary-key="customerId" auto-generate="true" height="600px" width="100%">
@@ -486,7 +611,6 @@ export class HierarchicalGridLoadOnDemand {
 ```
 
 </PlatformBlock>
-
 
 <PlatformBlock for="React">
 
@@ -553,11 +677,11 @@ export default function Sample() {
 
 </PlatformBlock>
 
-
-<PlatformBlock for="WebComponents, React">
-
+<PlatformBlock for="WebComponents,React">
 
 ```ts
+// remoteService.ts
+
 const URL = `https://data-northwind.indigo.design/`;
 
 export async function getData(dataState: any): Promise<any> {
@@ -580,7 +704,6 @@ function buildUrl(dataState: any) {
 ```
 
 </PlatformBlock>
-
 
 <PlatformBlock for="Blazor">
 
@@ -644,369 +767,93 @@ function buildUrl(dataState) {
 
 </PlatformBlock>
 
-## Hide/Show row expand indicators
-
-If you have a way to provide information whether a row has children prior to its expanding, you could use the <ApiLink type="HierarchicalGridBaseDirective" member="hasChildrenKey" label="HasChildrenKey" /> input property. This way you could provide a boolean property from the data objects which indicates whether an expansion indicator should be displayed.
-
 <PlatformBlock for="Angular">
 
-```html
-<igx-hierarchical-grid #grid [data]="data" primaryKey="ID" hasChildrenKey="hasChildren">
-</igx-hierarchical-grid>
+### CRUD Operations
+
+Call the CRUD methods through the grid instance that holds the record, the root grid or a child grid. Each grid of the hierarchy keeps its own transaction log; when <ApiLink type="HierarchicalGrid" member="batchEditing" /> is on in the root grid, every child grid has it on too. See [Batch Editing](../_shared/batch-editing.mdx) and the how-to [Build CRUD operations with igxGrid](../../general/how-to/how-to-perform-crud.mdx).
+
+### Performance (Experimental)
+
+The <ApiLink type="HierarchicalGrid" /> works with the event coalescing of Angular, which improves the responsiveness of interactions by roughly **20%**. Enable it for the application by setting the `eventCoalescing` and `runCoalescing` options of `provideZoneChangeDetection` to `true`:
+
+```typescript
+// main.ts
+
+bootstrapApplication(AppComponent, {
+    providers: [provideZoneChangeDetection({ eventCoalescing: true, runCoalescing: true })]
+}).catch(err => console.error(err));
 ```
 
-</PlatformBlock>
+Event coalescing is an option of the zone.js-based change detection, while Angular 21 and later use zoneless change detection by default. In an NgModule-based application, pass the same provider in the `applicationProviders` option of `bootstrapModule()`.
 
-<PlatformBlock for="WebComponents">
-
-```html
-<igc-hierarchical-grid data="data" primary-key="ID" has-children-key="hasChildren">
-</igc-hierarchical-grid>
-```
+<DocsAside type="info">
+Event coalescing is experimental for the `IgxHierarchicalGridComponent` and can cause unexpected behavior in the grid; if it does, report it on [GitHub]({GithubLink}/discussions). It applies to the whole application, so it can also affect parts that don't use the grid.
+</DocsAside>
 
 </PlatformBlock>
-
-<PlatformBlock for="React">
-
-```tsx
-<IgrHierarchicalGrid data={data} primaryKey="ID" hasChildrenKey="hasChildren">
-</IgrHierarchicalGrid>
-```
-
-</PlatformBlock>
-
-<PlatformBlock for="Blazor">
-
-```razor
-<IgbHierarchicalGrid Data="data" PrimaryKey="ID" HasChildrenKey="hasChildren">
-</IgbHierarchicalGrid>
-```
-
-</PlatformBlock>
-
-Note that setting the <ApiLink type="HierarchicalGridBaseDirective" member="hasChildrenKey" label="HasChildrenKey" /> property is not required. In case you don't provide it, expansion indicators will be displayed for each row.
-
-Additionally if you wish to show/hide the header expand/collapse all indicator you can use the <ApiLink type="HierarchicalGridBaseDirective" member="showExpandAll" label="ShowExpandAll" /> property.
-This UI is disabled by default for performance reasons and it is not recommended to enable it in grids with large data or grids with load on demand.
 
 ## Features
 
-The grid features could be enabled and configured through the {RowIslandSelector} markup - they get applied for every grid that is created for it. Changing options at runtime through the row island instance changes them for each of the grids it has spawned.
+Features are enabled per column or per grid. Features declared on a row island apply to every child grid it creates, and changing them on the row island at run time changes them in those grids; some work across the whole hierarchy.
+
+| Feature | What it does | Scope |
+| --- | --- | --- |
+| [Sorting](../_shared/sorting.mdx) | Single and multi-column sorting, custom strategies, indicator templates. | Per grid level |
+| [Filtering](../_shared/filtering.mdx) | Quick filter row, [Advanced Filtering](../_shared/advanced-filtering.mdx) dialog, [Excel-style filtering](../_shared/excel-style-filtering.mdx) menu. | Per grid level |
+| Group By | — | Not supported |
+| [Summaries](../_shared/summaries.mdx) | Per-column footer summaries in the root and in child grids. | Per grid level |
+| <PlatformBlock for="Angular">[Search](../_shared/search.mdx)</PlatformBlock><PlatformBlock for="React,WebComponents,Blazor">Search</PlatformBlock> | Grid-level text search with highlighting. | Per grid level |
+| <PlatformBlock for="Angular">[Paging](../_shared/paging.mdx)</PlatformBlock><PlatformBlock for="React,WebComponents,Blazor">Paging</PlatformBlock> | A paginator in the root grid and, optionally, in each row island; [remote paging](../_shared/remote-data-operations.mdx#remote-paging). | Per grid level |
+| [Editing](../_shared/editing.mdx) | [Cell editing](../_shared/cell-editing.mdx), [row editing](../_shared/row-editing.mdx), [row adding](../_shared/row-adding.mdx), templates, [validation](../_shared/validation.mdx) and CRUD API. | Per grid level |
+| [Selection](../_shared/selection.mdx) | [Row](../_shared/row-selection.mdx), [cell](../_shared/cell-selection.mdx) and [column](../_shared/column-selection.mdx) selection; cells cannot be selected in two child grids at once. | Whole hierarchy |
+| Columns | [Hiding](../_shared/column-hiding.mdx), [moving](../_shared/column-moving.mdx), [pinning](../_shared/column-pinning.mdx), [resizing](../_shared/column-resizing.mdx), [column types](../_shared/column-types.mdx), [multi-column](../_shared/multi-column-headers.mdx) and [collapsible headers](../_shared/collapsible-column-groups.mdx). | Per grid level |
+| Rows | [Row pinning](../_shared/row-pinning.mdx), [row dragging](../_shared/row-drag.mdx), [row actions](../_shared/row-actions.mdx) (action strip), [cell merging](../_shared/cell-merging.mdx). | Per grid level |
+| [Export](../_shared/export-excel.mdx) | Export to Excel, CSV and PDF; the Excel and PDF files include the records of the child grids. | Whole hierarchy |
+| <PlatformBlock for="Angular">[Keyboard Navigation](../_shared/keyboard-navigation.mdx)</PlatformBlock><PlatformBlock for="React,WebComponents,Blazor">Keyboard Navigation</PlatformBlock> | <kbd>↑</kbd> / <kbd>↓</kbd> continue into and out of child grids; cell stays scrolled into view. | Whole hierarchy |
+| [State Persistence](../_shared/state-persistence.mdx) | Save and restore grid state, including the state of child grids. | Whole hierarchy |
+| [Toolbar](../_shared/toolbar.mdx) | Title, column hiding/pinning, advanced filtering and export; root and child grids. | Per grid level |
+| [Load on Demand](./load-on-demand.mdx) | Child grids request their data when a parent row is expanded. | Per grid level |
+| [Virtualization](../_shared/virtualization.mdx) | Row and column virtualization in every grid of the hierarchy. | Per grid level |
+| [Theming](../_shared/theming.mdx) | Full theme from three colors, or fine-tuned CSS properties. | Whole hierarchy |
+
+## Styling
+
+Besides the predefined themes, you can restyle the Hierarchical Grid by setting its CSS properties. Give the grid a class:
 
 <PlatformBlock for="Angular">
 
 ```html
-<igx-hierarchical-grid [data]="localData" [autoGenerate]="false"
-    [allowFiltering]='true' [height]="'600px'" [width]="'800px'" #hGrid>
-    <igx-column field="ID" [pinned]="true" [filterable]='true'></igx-column>
-    <igx-column-group header="Information">
-        <igx-column field="ChildLevels"></igx-column>
-        <igx-column field="ProductName" hasSummary='true'></igx-column>
-    </igx-column-group>
-    <igx-row-island [key]="'childData'" [autoGenerate]="false" [rowSelection]="'multiple'" #layout1>
-        <igx-column field="ID" [hasSummary]='true' [dataType]="'number'"></igx-column>
-        <igx-column-group header="Information2">
-            <igx-column field="ChildLevels"></igx-column>
-            <igx-column field="ProductName"></igx-column>
-        </igx-column-group>
-        <igx-paginator *igxPaginator [perPage]="5"></igx-paginator>
-    </igx-row-island>
-    <igx-paginator>
-    </igx-paginator>
-</igx-hierarchical-grid>
-```
-
-</PlatformBlock>
-
-<PlatformBlock for="WebComponents">
-
-```html
-<igc-hierarchical-grid data="localData" auto-generate="false"
-    allow-filtering='true' height="600px" width="800px">
-    <igc-column field="ID" pinned="true" filterable="true"></igc-column>
-    <igc-column-group header="Information">
-        <igc-column field="ChildLevels"></igc-column>
-        <igc-column field="ProductName" has-summary="true"></igc-column>
-    </igc-column-group>
-    <igc-row-island child-data-key="childData" auto-generate="false" row-selection="multiple">
-        <igc-column field="ID" has-summary="true" data-type="number"></igc-column>
-        <igc-column-group header="Information2">
-            <igc-column field="ChildLevels"></igc-column>
-            <igc-column field="ProductName"></igc-column>
-        </igc-column-group>
-        <igc-paginator per-page="5"></igc-paginator>
-    </igc-row-island>
-    <igc-paginator>
-    </igc-paginator>
-</igc-hierarchical-grid>
+<igx-hierarchical-grid class="grid"></igx-hierarchical-grid>
 ```
 
 </PlatformBlock>
 
 <PlatformBlock for="React">
 
-```tsx
-<IgrHierarchicalGrid data={localData} autoGenerate={false}
-    allowFiltering={true} height="600px" width="800px">
-    <IgrColumn field="ID" pinned={true} filterable={true}></IgrColumn>
-    <IgrColumnGroup header="Information">
-        <IgrColumn field="ChildLevels"></IgrColumn>
-        <IgrColumn field="ProductName" hasSummary={true}></IgrColumn>
-    </IgrColumnGroup>
-    <IgrRowIsland childDataKey="childData" autoGenerate={false} rowSelection="multiple">
-        <IgrColumn field="ID" hasSummary={true} dataType="number"></IgrColumn>
-        <IgrColumnGroup header="Information2">
-            <IgrColumn field="ChildLevels"></IgrColumn>
-            <IgrColumn field="ProductName"></IgrColumn>
-        </IgrColumnGroup>
-        <IgrPaginator perPage={5}></IgrPaginator>
-    </IgrRowIsland>
-    <IgrPaginator></IgrPaginator>
-</IgrHierarchicalGrid>
-```
-
-</PlatformBlock>
-
-<PlatformBlock for="Blazor">
-
-```razor
-<IgbHierarchicalGrid Data="localData" AutoGenerate="false"
-    AllowFiltering="true" Height="600px" Width="800px">
-    <IgbColumn Field="ID" Pinned="true" Filterable="true"></IgbColumn>
-    <IgbColumnGroup Header="Information">
-        <IgbColumn Field="ChildLevels"></IgbColumn>
-        <IgbColumn Field="ProductName" HasSummary="true"></IgbColumn>
-    </IgbColumnGroup>
-    <IgbRowIsland ChildDataKey="childData" AutoGenerate="false" RowSelection="GridSelectionMode.Multiple">
-        <IgbColumn Field="ID" HasSummary="true" DataType="number"></IgbColumn>
-        <IgbColumnGroup Header="Information2">
-            <IgbColumn Field="ChildLevels"></IgbColumn>
-            <IgbColumn Field="ProductName"></IgbColumn>
-        </IgbColumnGroup>
-        <IgbPaginator PerPage="5"></IgbPaginator>
-    </IgbRowIsland>
-    <IgbPaginator></IgbPaginator>
-</IgbHierarchicalGrid>
-```
-
-</PlatformBlock>
-
-The following grid features work on a per grid level, which means that each grid instance manages them independently of the rest of the grids:
-
-- Sorting
-- Filtering
-- Paging
-- Multi Column Headers
-- Hiding
-- Pinning
-- Moving
-- Summaries
-- Search
-
-The Selection and Navigation features work globally for the whole {HierarchicalGridTitle}
-
-- Selection
-    Selection does not allow selected cells to be present for two different child grids at once.
-- Navigation
-    When navigating <kbd>↑</kbd> + <kbd>↓</kbd>, if next/prev element is a child grid, navigation will continue in the related child grid, marking the related cell as selected and focused. If the child cell is outside the current visible view port it is scrolled into view so that selected cell is always visible.
-
-## Collapse All Button
-
-The Hierarchical Grid allows the users to conveniently collapse all its currently expanded rows by pressing the "Collapse All" button at its top left corner. Additionally, every child grid which contains other grids and is a Hierarchical Grid itself, also has such a button - this way the user is able to collapse only a given grid in the hierarchy:
-
-<Image src={unfoldLessIconScreenshot} alt="unfold_less_icon_screenshot" class="responsive-img" />
-
-{/* TODO: uncomment when sizing topic is ready */}
-{/* ## Sizing
-
-See the [Hierarchical Grid Sizing](../_shared/sizing.mdx) topic. */}
-
-
-<PlatformBlock for="Angular">
-
-
-## CRUD operations
-
-<DocsAside type="info">
-An important difference from the flat Data Grid is that each instance for a given row island has the same transaction service instance and accumulates the same transaction log. In order to enable the CRUD functionality users should inject the `IgxHierarchicalTransactionServiceFactory`.
-</DocsAside>
-
-Calling CRUD API methods should still be done through each separate grid instance.
-
-Check out the How-to [Build CRUD operations with igxGrid](../general/how-to/how-to-perform-crud.mdx) topic.
-
-</PlatformBlock>
-
-
-
-<PlatformBlock for="Angular">
-
-
-## Styling
-The igxHierarchicalGrid allows styling through the [Ignite UI for Angular Theme Library](../themes/sass/component-themes.mdx). The grid's <ApiLink type="function-grid-theme" label="theme" kind="sass" module="index.html" /> exposes a wide variety of properties, which allow the customization of all the features of the grid.
-
-In the below steps, we are going through the steps of customizing the igxHierarchicalGrid styling.
-
-### Importing global theme
-To begin the customization of the hierarchical grid, you need to import the `index` file, where all styling functions and mixins are located.
-
-```scss
-@import '~igniteui-angular/lib/core/styles/themes/index'
-```
-
-### Defining custom theme
-Next, create a new theme, that extends the <ApiLink type="function-grid-theme" label="grid-theme" kind="sass" module="index.html" /> and accepts the parameters, required to customize the hierarchical grid as desired.
-
- <DocsAside type="info">
- There is no specific `sass` hierarchical grid function.
- </DocsAside>
-
-
-```scss
-$custom-theme: grid-theme(
-  $cell-active-border-color: #ffcd0f,
-  $cell-selected-background: #6f6f6f,
-  $row-hover-background: #f8e495,
-  $row-selected-background: #8d8d8d,
-  $header-background: #494949,
-  $header-text-color: #fff,
-  $expand-icon-color: #ffcd0f,
-  $expand-icon-hover-color: #e0b710,
-  $resize-line-color: #ffcd0f,
-  $row-highlight: #ffcd0f
-);
-```
-
-### Defining a custom color palette
-In the approach, that was described above, the color values were hardcoded. Alternatively, you can achieve greater flexibility, using the <ApiLink type="function-igx-palette" label="igx-palette" kind="sass" module="index.html" /> and <ApiLink type="function-igx-color" label="igx-color" kind="sass" module="index.html" /> functions.
-`igx-palette` generates a color palette, based on provided primary and secondary colors.
-
- ```scss
-$black-color: #494949;
-$yellow-color: #FFCD0F;
-
-$custom-palette: palette(
-  $primary: $black-color,
-  $secondary: $yellow-color
-);
-```
-
-After a custom palette has been generated, the `igx-color` function can be used to obtain different varieties of the primary and the secondary colors.
-
-```scss
-$custom-theme: grid-theme(
-    $cell-active-border-color: (igx-color($custom-palette, "secondary", 500)),
-    $cell-selected-background: (igx-color($custom-palette, "primary", 300)),
-    $row-hover-background: (igx-color($custom-palette, "secondary", 100)),
-    $row-selected-background: (igx-color($custom-palette, "primary", 100)),
-    $header-background: (igx-color($custom-palette, "primary", 500)),
-    $header-text-color: (igx-contrast-color($custom-palette, "primary", 500)),
-    $expand-icon-color: (igx-color($custom-palette, "secondary", 500)),
-    $expand-icon-hover-color: (igx-color($custom-palette, "secondary", 600)),
-    $resize-line-color: (igx-color($custom-palette, "secondary", 500)),
-    $row-highlight: (igx-color($custom-palette, "secondary", 500))
-);
-```
-
-### Defining custom schemas
-You can go even further and build flexible structure that has all the benefits of a [**schema**](../themes/sass/schemas.mdx). The **schema** is the recipe of a theme.
-Extend one of the two predefined schemas, that are provided for every component. In our case, we will use `$_light_grid`.
-
-```scss
-$custom-grid-schema: extend($_light-grid,(
-    cell-active-border-color: (igx-color:('secondary', 500)),
-    cell-selected-background: (igx-color:('primary', 300)),
-    row-hover-background: (igx-color:('secondary', 100)),
-    row-selected-background: (igx-color:('primary', 100)),
-    header-background: (igx-color:('primary', 500)),
-    header-text-color: (igx-contrast-color:('primary', 500)),
-    expand-icon-color: (igx-color:('secondary', 500)),
-    expand-icon-hover-color: (igx-color:('secondary', 600)),
-    resize-line-color: (igx-color:('secondary', 500)),
-    row-highlight: (igx-color:('secondary', 500))
-));
-```
-
-In order for the custom schema to be applied, either `light`, or `dark` globals has to be extended. The whole process is actually supplying a component with a custom schema and adding it to the respective component theme afterwards.
-
-```scss
-$my-custom-schema: extend($light-schema, (
-    igx-grid: $custom-grid-schema
-));
-
-$custom-theme: grid-theme(
-    $palette: $custom-palette,
-    $schema: $my-custom-schema
-);
-```
-
-### Applying the custom theme
-The easiest way to apply your theme is with a `sass` `@include` statement in the global styles file:
-
-```scss
-@include grid($custom-theme);
-```
-
-### Scoped component theme
-
-In order for the custom theme do affect only specific component, you can move all of the styles you just defined from the global styles file to the custom component's style file (including the import of the `index` file).
-
-This way, due to Angular's [ViewEncapsulation](https://angular.io/api/core/Component#encapsulation), your styles will be applied only to your custom component.
-
- <DocsAside type="info">
- If the component is using an [`Emulated`](../themes/sass/component-themes.mdx#view-encapsulation) ViewEncapsulation, it is necessary to penetrate this encapsulation using `::ng-deep` in order to style the grid.
- </DocsAside>
-
- <DocsAside type="info">
- Wrap the statement inside of a `:host` selector to prevent your styles from affecting elements outside of our component:
- </DocsAside>
-
-```scss
-:host {
-    ::ng-deep {
-        @include grid($custom-theme);
-    }
-}
-```
-
-### Demo
-
-<Sample src="/hierarchical-grid/hierarchical-grid-styling" height={505} alt="{Platform} Hierarchical Grid Styling Example" />
-
-<DocsAside type="info">
-The sample will not be affected by the selected global theme from **Change Theme**.
-</DocsAside>
-
-</PlatformBlock>
-
-
-
-
-<PlatformBlock for="WebComponents, Blazor, React">
-
-
-## Styling
-In addition to the predefined themes, the grid could be further customized by setting some of the available CSS properties. To build a complete theme from just a few colors, see the [theming topic](../_shared/theming.mdx). In case you would like to change the header background and text color, you need to set a class for the grid first:
-
-<PlatformBlock for="WebComponents">
-```html
-<igc-hierarchical-grid class="grid"></igc-hierarchical-grid>
-```
-</PlatformBlock>
-
-<PlatformBlock for="React">
 ```tsx
 <IgrHierarchicalGrid className="grid"></IgrHierarchicalGrid>
 ```
+
+</PlatformBlock>
+
+<PlatformBlock for="WebComponents">
+
+```html
+<igc-hierarchical-grid class="grid"></igc-hierarchical-grid>
+```
+
 </PlatformBlock>
 
 <PlatformBlock for="Blazor">
+
 ```razor
- <IgbHierarchicalGrid Class="grid"></IgbHierarchicalGrid>
+<IgbHierarchicalGrid Class="grid"></IgbHierarchicalGrid>
 ```
+
 </PlatformBlock>
 
-Then set the `--header-background` and `--header-text-color` CSS properties for that class:
+Then set the properties on that class:
 
 ```css
 .grid {
@@ -1015,25 +862,165 @@ Then set the `--header-background` and `--header-text-color` CSS properties for 
 }
 ```
 
-### Demo
-<Sample src="/{HierarchicalGridSample}/hierarchical-grid-styling" height={700} alt="{Platform} Hierarchical Grid styling example" />
+To build a complete theme from a few colors, see [Theming](../_shared/theming.mdx).
 
+<PlatformBlock for="React,WebComponents,Blazor">
 
+The following sample sets more of these properties, by their global names with the `--ig-grid-` prefix, such as `--ig-grid-header-background` and `--ig-grid-expand-icon-color`:
+
+<Sample src="/{HierarchicalGridSample}/hierarchical-grid-styling" height={700} noBackground={false} noBorder={false} spacing="md" alt="{Platform} Hierarchical Grid with a dark header and yellow expand icons, row hover and active cell border" />
 
 </PlatformBlock>
 
+<PlatformBlock for="Angular">
+
+### Sass Theming
+
+The recommended way to style the Hierarchical Grid is the <ApiLink kind="sass" module="themes" type="function-grid-theme" label="grid-theme" code={true} /> function of the [{ProductName} theme library](../../themes/sass/component-themes.mdx), with three colors: `background`, `foreground` and `accent-color`. There is no separate Sass theme function for the Hierarchical Grid. All parts of the grid and its nested components, such as buttons, icons, inputs, drop-downs, checkboxes, scrollbars and chips, derive their colors from these three values:
+
+```scss
+@use "igniteui-angular/theming" as *;
+
+$custom-grid: grid-theme(
+  $background: #292826,
+  $foreground: #eeece1,
+  $accent-color: #ffcd0f
+);
+
+:host {
+  @include tokens($custom-grid);
+}
+```
+
+In the style file of a component, the `:host` selector and Angular's [ViewEncapsulation](https://angular.io/api/core/Component#encapsulation) apply the theme to the grids of that component only. To apply it to every grid, include it in the global styles file under the `igx-hierarchical-grid` selector.
+
+Instead of hard-coded colors, you can use the <ApiLink kind="sass" module="palettes" type="function-palette" label="palette" code={true} /> and <ApiLink kind="sass" module="palettes" type="function-color" label="color" code={true} /> functions; see the [Palettes](../../themes/sass/palettes.mdx) topic. The <ApiLink kind="sass" module="themes" type="function-grid-theme" label="grid-theme" code={true} /> function has more parameters for more specific changes.
+
+<Sample src="/hierarchical-grid/hierarchical-grid-styling" height={630} noBackground={false} noBorder={false} spacing="md" alt="Angular Hierarchical Grid styled with a dark grid theme and yellow accents" />
+
+### Theming Dependencies
+
+The Hierarchical Grid uses the following components to render its features, so their themes apply inside the grid:
+
+- <ApiLink kind="sass" module="themes" type="function-icon-theme" label="Icon Theme" />
+- <ApiLink kind="sass" module="themes" type="function-input-group-theme" label="Input Group Theme" />
+- <ApiLink kind="sass" module="themes" type="function-chip-theme" label="Chip Theme" />
+- <ApiLink kind="sass" module="themes" type="function-ripple-theme" label="Ripple Theme" />
+- <ApiLink kind="sass" module="themes" type="function-button-theme" label="Button Theme" />
+- <ApiLink kind="sass" module="themes" type="function-overlay-theme" label="Overlay Theme" />
+- <ApiLink kind="sass" module="themes" type="function-drop-down-theme" label="Drop Down Theme" />
+- <ApiLink kind="sass" module="themes" type="function-calendar-theme" label="Calendar Theme" />
+- <ApiLink kind="sass" module="themes" type="function-action-strip-theme" label="Action Strip Theme" />
+- <ApiLink kind="sass" module="themes" type="function-snackbar-theme" label="Snackbar Theme" />
+- <ApiLink kind="sass" module="themes" type="function-badge-theme" label="Badge Theme" />
+
+</PlatformBlock>
+
+## Troubleshooting
+
+These questions cover common problems when you set up the {Platform} Hierarchical Grid.
+
+Why are my child grids empty?
+
+A row island does not take its own data. It reads its rows from the property of the parent record that you name in <PlatformBlock for="Angular"><ApiLink type="RowIsland" member="key" /></PlatformBlock><PlatformBlock for="React,WebComponents,Blazor"><ApiLink type="RowIsland" member="childDataKey" /></PlatformBlock>, so that name must match the property that holds the child collection, as in [Basic Configuration](#basic-configuration).
+
+Why does every row show an expand indicator, even when it has no children?
+
+Without <ApiLink type="HierarchicalGrid" member="hasChildrenKey" />, the {Platform} Hierarchical Grid shows an expansion indicator for every row. Set <ApiLink type="HierarchicalGrid" member="hasChildrenKey" /> to a boolean field of your data, and the indicator appears only for the rows where that field is true:
+
+<PlatformBlock for="Angular">
+
+```html
+<igx-hierarchical-grid [data]="singers" primaryKey="ID" hasChildrenKey="hasChildren" [autoGenerate]="true">
+    <igx-row-island [key]="'Albums'" [autoGenerate]="true"></igx-row-island>
+</igx-hierarchical-grid>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+```tsx
+<IgrHierarchicalGrid data={singers} primaryKey="ID" hasChildrenKey="hasChildren" autoGenerate={true}>
+    <IgrRowIsland childDataKey="Albums" autoGenerate={true}></IgrRowIsland>
+</IgrHierarchicalGrid>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="WebComponents">
+
+```html
+<igc-hierarchical-grid id="hierarchicalGrid" primary-key="ID" has-children-key="hasChildren" auto-generate="true">
+    <igc-row-island child-data-key="Albums" auto-generate="true"></igc-row-island>
+</igc-hierarchical-grid>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+```razor
+<IgbHierarchicalGrid Data="singersData" PrimaryKey="ID" HasChildrenKey="hasChildren" AutoGenerate="true">
+    <IgbRowIsland ChildDataKey="Albums" AutoGenerate="true"></IgbRowIsland>
+</IgbHierarchicalGrid>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular">
+
+How do I import the Hierarchical Grid in an NgModule-based application?
+
+The `IGX_HIERARCHICAL_GRID_DIRECTIVES` token in [Getting Started](#getting-started) is for standalone components, which the Hierarchical Grid supports as of version `16.0.0`. An application that still declares its components in NgModules can import the `IgxHierarchicalGridModule` from the same entry point instead, which the package keeps for backward compatibility:
+
+```typescript
+// app.module.ts
+
+import { NgModule } from '@angular/core';
+import { IgxHierarchicalGridModule } from 'igniteui-angular/grids/hierarchical-grid';
+// import { IgxHierarchicalGridModule } from '@infragistics/igniteui-angular/grids/hierarchical-grid'; for licensed package
+
+@NgModule({
+    imports: [IgxHierarchicalGridModule]
+})
+export class AppModule {}
+```
+
+</PlatformBlock>
 
 ## Known Limitations
 
-|Limitation|Description|
-|--- |--- |
-|Group By|Group By feature is not supported by the hierarchical grid.|
+| Limitation | Description |
+| --- | --- |
+| Group By | The Group By feature is not supported by the Hierarchical Grid. |
+| Cell selection across grids | Selected cells cannot be present in two different child grids at the same time. |
+| Expand All in large grids | Expanding all rows from the header is off by default and not recommended with large data or load on demand. |
 
+<PlatformBlock for="Angular">
+
+<DocsAside type="info">
+The grid uses the `igxForOf` directive internally, so the [`igxForOf` known limitations](../../for-of.mdx#known-limitations) apply to it too.
+</DocsAside>
+
+</PlatformBlock>
 
 ## API References
 
-<ApiLink type="HierarchicalGrid" /><br />
-<ApiLink type="RowIsland" /><br />
-<ApiLink type="Grid" /><br />
-<ApiLink type="Column" /><br />
-<ApiLink type="CellType" /><br />
+- <ApiLink type="HierarchicalGrid" />
+- <ApiLink type="RowIsland" />
+- <ApiLink type="Grid" />
+- <ApiLink type="Column" />
+- <ApiLink type="CellType" />
+<PlatformBlock for="Angular">- <ApiLink type="HierarchicalGridRow" />
+- <ApiLink type="GridCell" />
+- <ApiLink kind="sass" module="themes" type="function-grid-theme" label="grid-theme" />
+</PlatformBlock>
+
+## Additional Resources
+
+- [{ProductName} **Forums**]({ForumsLink})
+- [{ProductName} **GitHub**]({GithubLink})
+- [Grid Sizing](../_shared/sizing.mdx)
+<PlatformBlock for="Angular">- [Ignite UI for Angular Skills](../../ai/skills.mdx), Agent Skills for grids, data operations and theming
+</PlatformBlock>
