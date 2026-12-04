@@ -569,7 +569,7 @@ The implicit value is enough to format or style what the cell shows. To read oth
 <PlatformBlock for="Angular">
 
 ```html
-<igx-grid #grid [data]="data">
+<igx-grid #grid [data]="data" primaryKey="Name">
     <igx-column dataType="string" field="Name">
         <ng-template igxCell let-cell="cell">
             <!-- Implement row deleting inside the cell template itself -->
@@ -590,7 +590,7 @@ The implicit value is enough to format or style what the cell shows. To read oth
 <PlatformBlock for="WebComponents">
 
 ```html
-<igc-grid id="grid" auto-generate="false">
+<igc-grid id="grid" auto-generate="false" primary-key="Name">
     <igc-column id="name" field="Name" data-type="string"></igc-column>
     <igc-column id="subscription" field="Subscription" data-type="boolean"></igc-column>
 </igc-grid>
@@ -681,7 +681,7 @@ function formatTitleCase(value: string) {
 <PlatformBlock for="Blazor">
 
 ```razor
-<IgbGrid Id="grid" AutoGenerate=false>
+<IgbGrid Id="grid" AutoGenerate=false Data="data" PrimaryKey="Name">
     <IgbColumn Field="Name" BodyTemplateScript="NameCellTemplate" />
     <IgbColumn Field="Subscription" BodyTemplateScript="SubscriptionCellTemplate" />
 </IgbGrid>
@@ -894,8 +894,8 @@ public smallViewTemplate = (ctx: IgcCellTemplateContext) => {
 <PlatformBlock for="React">
 
 ```tsx
-<IgrGrid ref={grid}>
-    {/* Column declarations */}
+<IgrGrid data={data}>
+    <IgrColumn field="User" bodyTemplate={isSmallView ? smallViewTemplate : normalViewTemplate}></IgrColumn>
 </IgrGrid>
 ```
 
@@ -917,10 +917,9 @@ function smallViewTemplate(ctx: IgrCellTemplateContext) {
     );
 }
 
-const column = grid.current.getColumnByName("User");
-// Return the appropriate template based on some condition.
+// Choose the template based on some condition, kept in state.
 // For example saved user settings, viewport size, etc.
-column.bodyTemplate = smallViewTemplate;
+const [isSmallView, setIsSmallView] = useState(false);
 ```
 
 </PlatformBlock>
@@ -928,7 +927,7 @@ column.bodyTemplate = smallViewTemplate;
 <PlatformBlock for="Blazor">
 
 ```razor
-<IgbGrid ColumnInit=OnColumnInit />
+<IgbGrid Data="localData" AutoGenerate="true" ColumnInit=OnColumnInit />
 
 @code {
     public void OnColumnInit(IgbColumnComponentEventArgs args)
@@ -965,7 +964,7 @@ You can also set column properties in the <PlatformBlock for="WebComponents">`co
 <PlatformBlock for="Angular">
 
 ```html
-<igx-grid [data]="localData" (columnInit)="initColumns($event)"></igx-grid>
+<igx-grid [data]="localData" [autoGenerate]="true" (columnInit)="initColumns($event)"></igx-grid>
 ```
 
 ```typescript
@@ -980,6 +979,10 @@ public initColumns(column: IgxColumnComponent) {
 </PlatformBlock>
 
 <PlatformBlock for="WebComponents">
+
+```html
+<igc-grid id="grid1" auto-generate="true"></igc-grid>
+```
 
 ```typescript
 constructor() {
@@ -1009,7 +1012,7 @@ function initColumns(event: CustomEvent<IgrColumn>) {
     }
 }
 
-<IgrGrid onColumnInit={initColumns} />
+<IgrGrid data={localData} autoGenerate={true} onColumnInit={initColumns} />
 ```
 
 </PlatformBlock>
@@ -1017,7 +1020,7 @@ function initColumns(event: CustomEvent<IgrColumn>) {
 <PlatformBlock for="Blazor">
 
 ```razor
-<IgbGrid ColumnInit=OnColumnInit />
+<IgbGrid Data="localData" AutoGenerate="true" ColumnInit=OnColumnInit />
 
 @code {
     public void OnColumnInit(IgbColumnComponentEventArgs args)
@@ -1140,7 +1143,7 @@ To bind the grid to a remote service, fetch the data and assign the response to 
 <PlatformBlock for="WebComponents">
 
 ```html
-<igc-grid id="grid1"></igc-grid>
+<igc-grid id="grid1" auto-generate="true"></igc-grid>
 ```
 
 ```typescript
@@ -1528,11 +1531,11 @@ The cell template that renders the nested data:
                     </igx-expansion-panel-header>
                     <igx-expansion-panel-body>
                         <div class="description">
-                            <igx-input-group (keydown)="stop($event)">
+                            <igx-input-group>
                                 <label igxLabel for="title">Title</label>
                                 <input type="text" name="title" igxInput [(ngModel)]="person.Title" style="text-overflow: ellipsis;" />
                             </igx-input-group>
-                            <igx-input-group (keydown)="stop($event)" style="width: 15%;">
+                            <igx-input-group style="width: 15%;">
                                 <label igxLabel for="age">Age</label>
                                 <input type="number" name="age" igxInput [(ngModel)]="person.Age" />
                             </igx-input-group>
@@ -1757,6 +1760,7 @@ The cell template:
 
 ```typescript
 constructor() {
+    var grid = this.grid = document.getElementById('grid') as IgcGridComponent;
     var address = this.address = document.getElementById('address') as IgcColumnComponent;
     address.bodyTemplate = this.addressCellTemplate;
 }
