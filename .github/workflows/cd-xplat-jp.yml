@@ -1,8 +1,5 @@
 name: Build And Deploy XPlat Documentation JP
 
-permissions:
-  contents: read
-
 on:
   push:
     branches:
@@ -17,15 +14,23 @@ on:
       - '**/en/**'
       - '**/kr/**'
   workflow_dispatch:
-    inputs:
-      branch:
-        description: 'Branch to checkout'
-        type: string
-        default: 'vnext'
+
+permissions:
+  contents: read
+
+# One run per branch at a time, so a branch's pushes dispatch in order. A newer run waits for
+# the running one and replaces any older one still waiting; it includes that one's changes.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   deploy:
+    # Only vnext (staging) and master (production) deploy; a run on any other ref does nothing.
+    if: github.ref == 'refs/heads/vnext' || github.ref == 'refs/heads/master'
     strategy:
+      # One platform's failure must not stop the others from deploying.
+      fail-fast: false
       matrix:
         platform: ['react', 'wc', 'blazor', 'winui', 'uno']
 
@@ -33,6 +38,6 @@ jobs:
     with:
       locale: jp
       platform: ${{ matrix.platform }}
-      target_ref: ${{ github.event.inputs.branch && (startsWith(github.event.inputs.branch, 'refs/') && github.event.inputs.branch || format('refs/heads/{0}', github.event.inputs.branch)) || github.ref }}
     secrets:
-      CLASSIC_PAT_GITHUB: ${{ secrets.CLASSIC_PAT_GITHUB }}
+      IGNITEUI_GITHUB_APP_CLIENT_ID: ${{ secrets.IGNITEUI_GITHUB_APP_CLIENT_ID }}
+      IGNITEUI_GITHUB_APP_PRIVATE_KEY: ${{ secrets.IGNITEUI_GITHUB_APP_PRIVATE_KEY }}
