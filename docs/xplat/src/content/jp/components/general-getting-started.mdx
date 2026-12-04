@@ -563,7 +563,7 @@ NuGet を使用した Ignite UI for Blazor のインストールの詳細につ�
 builder.Services.AddIgniteUIBlazor();
 ```
 
-2 - **IgniteUI.Blazor.Controls** 名前空間を **_Imports.razor** ファイルに追加します (クライアント プロジェクトがある場合は両方のプロジェクトに追加します)。
+2 - **IgniteUI.Blazor.Controls** 名前空間を **_Imports.razor** に追加します。サーバー プロジェクトとクライアント プロジェクトの両方があるソリューションでは、それぞれのプロジェクトの **_Imports.razor** ファイルに追加します。
 
 ```razor
 @using IgniteUI.Blazor.Controls
@@ -585,13 +585,6 @@ builder.Services.AddIgniteUIBlazor();
 </head>
 ```
 
-4 - **Components/App.razor** ファイルで、Blazor スクリプトの前にスクリプト参照を追加します。**Assets** を介さずに直接参照します。
-
-```razor
-<script src="_content/IgniteUI.Blazor/app.bundle.js"></script>
-<script src="@Assets["_framework/blazor.web.js"]"></script>
-```
-
 ### コンポーネント モジュール
 
 ほとんどのアプリでは `builder.Services.AddIgniteUIBlazor()` を呼び出すだけで十分です。各コンポーネントは、初めてレンダリングされるときにクライアント リソースを読み込みます。次の場合は、モジュールを明示的に登録します。
@@ -600,9 +593,11 @@ builder.Services.AddIgniteUIBlazor();
 - JavaScript テンプレートなどによってクライアント側でのみ作成され、どの Razor コンポーネントからもモジュールが要求されないコンポーネントを使用する場合。
 - チャートのインタラクティビティ (<ApiLink raw type="DataChartInteractivityModule" />)、`*FullModule` バンドルなど、どのコンポーネントからも要求されない機能を有効にする場合。これらはすべて **{PackageCore}** パッケージに含まれています。
 
-`\AddIgniteUIBlazor` にモジュールを指定すると、Ignite UI ランタイムの起動時に読み込まれます。
+`\AddIgniteUIBlazor` にモジュールを指定すると、Ignite UI ランタイムの起動時に読み込まれます。**_Imports.razor** の `@using` は Razor ファイルにのみ適用されるため、**Program.cs** には別途 `using` を追加します。
 
 ```csharp
+using IgniteUI.Blazor.Controls;
+
 builder.Services.AddIgniteUIBlazor(
     typeof(IgbBadgeModule),
     typeof(IgbDataChartInteractivityModule)
@@ -624,7 +619,7 @@ builder.Services.AddIgniteUIBlazor(
 
 ## Ignite UI for Blazor コンポーネントの追加
 
-インタラクティブ レンダー モードが設定された Razor ページに Ignite UI for Blazor コンポーネントを追加します。WebAssembly または Auto レンダー モードでは、ページをクライアント プロジェクトに配置する必要があります。
+インタラクティブ レンダー モードが設定された Razor ページに Ignite UI for Blazor コンポーネントを追加します。Interactivity location が Per page/component の場合、テンプレートの **Home** ページには `@rendermode` ディレクティブがないため、**Home** ページに追加したコンポーネントは動作せず、エラーも表示されません。**Home** ページに `@rendermode` ディレクティブを設定するか、ディレクティブのある別のページを使用します。WebAssembly または Auto レンダー モードでは、ページをクライアント プロジェクトに配置する必要があります。
 </PlatformBlock>
 
 <PlatformBlock for="WinUI">
@@ -823,13 +818,13 @@ Blazor アプリケーションをビルドして実行します。
 **Blazor WebAssembly Standalone App** テンプレート (`dotnet new blazorwasm`) で作成したアプリでは、すべてのコンポーネントがインタラクティブなため、レンダー モードは必要ありません。上記の手順に従い、次の点を変更します。
 
 - **wwwroot/index.html** ファイルの **`<head>`** 要素にスタイル シートを追加します。
-- 手順 4 のスクリプト参照は省略します。
+- このファイルは Razor ではなく通常の HTML のため、**Assets** を使わずに、手順 3 の直接参照の形式で記述します。
 
 ## 既存の Blazor Server アプリ
 
 .NET 8 より前に **Blazor Server App** テンプレートで作成したアプリは引き続きサポートされていますが、Microsoft は Blazor Web App を推奨しています。[Blazor Server アプリを Blazor Web App に変換する](https://learn.microsoft.com/aspnet/core/migration/70-to-80#convert-a-blazor-server-app-into-a-blazor-web-app)を参照してください。変換するまでは、レンダー モードは必要ありません。上記の手順に従い、次の点を変更します。
 
 - **Pages/_Host.cshtml** ファイル (.NET 6 では **Pages/_Layout.cshtml**) の **`<head>`** 要素にスタイル シートを追加します。
-- 手順 4 のスクリプト参照は省略します。
+- このファイルは Razor コンポーネントではなく Razor Pages のファイルのため、**Assets** を使わずに、手順 3 の直接参照の形式で記述します。
 
 </PlatformBlock>

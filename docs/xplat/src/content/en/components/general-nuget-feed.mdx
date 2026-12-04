@@ -19,7 +19,7 @@ Infragistics provides a private NuGet feed for licensed users to consume and add
 This topic contains the following sections:
 
 - Adding the Infragistics NuGet Feed with Visual Studio
-- Adding the Infragistics NuGet Feed with the NuGet CLI
+- Adding the Infragistics NuGet Feed with the .NET CLI
 
 ## Adding with Visual Studio
 
@@ -39,20 +39,26 @@ Click the **Save** button to close the **Add item** dialog. Visual Studio saves 
 When adding a NuGet package from this source for the first time, you will be prompted for your Infragistics credentials.
 </DocsAside>
 
-## Adding with the NuGet CLI
+## Adding with the .NET CLI
 
-1 - Download the [latest Nuget executable](https://dist.nuget.org/win-x86-commandline/latest/nuget.exe). Instruct your browser to save the file to a folder of your choice. The file is not an installer; you won't see anything if you run it directly from the browser.
-2 - Open a command prompt in the folder path of the `nuget.exe` file you just downloaded.
-3 - Execute the following command
+The .NET CLI (the `dotnet` command) comes with the .NET SDK and works on Windows, macOS, and Linux. With this method, you use an access token instead of your Infragistics account password.
+
+1 - Generate an access token on [this page](https://account.infragistics.com/package-feeds). (Note that you cannot see the token again after you close the page.)
+
+2 - Open a terminal and run the following command. The access token has two parts separated by a colon (`:`). In the command, replace `<part before the colon>` and `<part after the colon>` with the matching parts of your access token.
 
 ```cmd
-//nuget protocol v3
-nuget sources add -name "Infragistics" -source "https://packages.infragistics.com/nuget/licensed/v3/index.json" -username "your login email" -password "your password"
-
-//nuget protocol v2
-nuget sources add -name "Infragistics" -source "https://packages.infragistics.com/nuget/licensed" -username "your login email" -password "your password"
+dotnet nuget add source "https://packages.infragistics.com/nuget/licensed/v3/index.json" -n Infragistics -u "<part before the colon>" -p "<part after the colon>"
 ```
 
+For example, if your access token is `xxxx:yyyy`, specify `-u "xxxx" -p "yyyy"`.
+
 <DocsAside type="info">
-The password will be stored encrypted in the NuGet config file and can only be decrypted in the same user context as it was encrypted. The default location of the config file can be found here `%AppData%\NuGet\NuGet.config`
+On Windows, the password is stored encrypted in the NuGet config file and can only be decrypted by the same user who stored it. The default location of the config file is `%AppData%\NuGet\NuGet.config`.
+
+On macOS and Linux, the .NET CLI cannot encrypt the password, and the command fails with the error "Password encryption is not supported on .NET Core for this platform". In that case, add the `--store-password-in-clear-text` option to the command. However, when you use this option, the access token is stored in the NuGet config file as plain text without encryption. Keep that file safe.
+</DocsAside>
+
+<DocsAside type="info">
+If a package source named Infragistics already exists, for example because you added it with Visual Studio, the command fails. Remove the existing source with `dotnet nuget remove source Infragistics` and run the command again.
 </DocsAside>
