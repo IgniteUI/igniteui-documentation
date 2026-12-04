@@ -744,10 +744,10 @@ A cell editing template replaces the editor that a cell shows in edit mode. Its 
 ```html
 <igx-column dataType="number" editable="true" field="Price">
     <ng-template igxCellEditor let-cell="cell">
-        <label for="price">
+        <label>
             Enter the new price tag
+            <input name="price" type="number" [(ngModel)]="cell.editValue" />
         </label>
-        <input name="price" type="number" [(ngModel)]="cell.editValue" />
     </ng-template>
 </igx-column>
 ```
@@ -770,9 +770,9 @@ public priceCellTemplate = (ctx: IgcCellTemplateContext) => {
     return html`
         <label>
             Enter the new price tag
+            <input name="price" type="number" value="${ctx.cell.value}"
+                @input="${(e: Event) => ctx.cell.editValue = (e.target as HTMLInputElement).valueAsNumber}" />
         </label>
-        <input name="price" type="number" value="${ctx.cell.value}"
-            @input="${(e: Event) => ctx.cell.editValue = (e.target as HTMLInputElement).valueAsNumber}" />
     `;
 }
 ```
@@ -784,13 +784,11 @@ public priceCellTemplate = (ctx: IgcCellTemplateContext) => {
 ```tsx
 function priceCellTemplate(ctx: IgrCellTemplateContext) {
     return (
-        <>
-            <label>
-                Enter the new price tag
-            </label>
+        <label>
+            Enter the new price tag
             <input name="price" type="number" defaultValue={ctx.cell.value}
                 onChange={(e) => ctx.cell.editValue = e.target.valueAsNumber}/>
-        </>
+        </label>
     );
 }
 
@@ -812,9 +810,9 @@ registerScript("PriceCellTemplate", (ctx) => {
     return html`
         <label>
             Enter the new price tag
+            <input name="price" type="number" value="${ctx.cell.value}"
+                @input=${(e) => ctx.cell.editValue = e.target.valueAsNumber} />
         </label>
-        <input name="price" type="number" value="${ctx.cell.value}"
-            @input=${(e) => ctx.cell.editValue = e.target.valueAsNumber} />
     `;
 });
 ```
@@ -2026,6 +2024,8 @@ registerScript("AddressEditCellTemplate", (ctx) => {
 ```
 
 </PlatformBlock>
+
+These editors write each change straight to the record, outside the [editing event cycle](./_shared/editing.mdx#event-arguments-and-sequence): the change raises no editing events, isn't recorded as a [transaction](./_shared/batch-editing.mdx) and isn't [validated](./_shared/validation.mdx), and pressing Escape doesn't undo it. To edit a field through that cycle, give it its own column and set its `editValue`, as the [cell editing template](#cell-editing-template) does.
 
 The result:
 
