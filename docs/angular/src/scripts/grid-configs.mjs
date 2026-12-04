@@ -34,7 +34,7 @@ export const GRID_CONFIGS = {
         componentKey: 'HierarchicalGrid',
         ComponentApiType: 'HierarchicalGrid',
         ComponentMainTopic: 'hierarchical-grid',
-        ComponentOverviewPath: 'hierarchicalgrid/hierarchical-grid',
+        ComponentOverviewPath: 'grids/hierarchical-grid/overview',
         ComponentXplatPath: 'grids/hierarchical-grid',
         ComponentObjectRef: 'hierarchicalGrid',
         ComponentDemoBasePath: 'hierarchical-grid',

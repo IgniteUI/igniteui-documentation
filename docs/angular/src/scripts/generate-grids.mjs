@@ -157,11 +157,16 @@ export function generateGridTopics(templatesDir, outBase) {
     let unchangedCount = 0;
 
     for (const config of Object.values(GRID_CONFIGS)) {
+        // A language that still has the grid's own overview page (JP until its sync) links that page.
+        const ownOverview = `${config.igPath}/${config.ComponentMainTopic}`;
+        const context = fs.existsSync(path.join(outBase, `${ownOverview}.mdx`))
+            ? { ...config, ComponentOverviewPath: ownOverview }
+            : config;
         const outDir = path.join(outBase, config.igPath);
         fs.mkdirSync(outDir, { recursive: true });
         for (const template of templates) {
             const raw = fs.readFileSync(path.join(templatesDir, template.file), 'utf-8');
-            const processed = buildGeneratedDoc(raw, config, config.componentKey);
+            const processed = buildGeneratedDoc(raw, context, config.componentKey);
 
             const outFile = path.join(outDir, `${template.base}.mdx`);
 
