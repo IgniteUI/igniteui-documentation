@@ -227,7 +227,7 @@ function isFile(path) {
  * True when `path` is a file the site actually serves.
  *
  * A file the site never renders cannot satisfy a link: the xplat copies of
- * grids/ and changelog/ sit on disk but are excluded from the Angular overlay,
+ * changelog/ sit on disk but are excluded from the Angular overlay,
  * so accepting one would hide a genuinely broken link on a page that *is*
  * served (see lib/angular-content-roots.mjs).
  */
@@ -463,8 +463,8 @@ function resolveLink(fileDir, href, langRoots = []) {
     if (!path) return { resolved: 'hash-only', missingExt: false };
 
     // Candidates re-anchored on a peer root can land on a file the site never
-    // serves (the overlay's excluded grids/ and changelog/); isServedFile()
-    // rejects those, or a broken /grids/... reference would pass.
+    // serves (the overlay's excluded changelog/); isServedFile()
+    // rejects those, or a broken /changelog/... reference would pass.
     const candidates = acrossRoots(resolve(fileDir, path), langRoots);
 
     for (const candidate of candidates) {
@@ -496,7 +496,7 @@ let scanDescription;
 
 const srcDirs = getSrcDirs();
 // Only scan files the Angular site actually renders: skip the overlay's
-// excluded grids/ and changelog/, and skip authored topics that xplat shadows —
+// excluded changelog/, and skip authored topics that xplat shadows —
 // the latter are on disk but never served, so their links belong to no page.
 filesToScan = srcDirs
     .flatMap(d => walkMdx(resolve(d)))

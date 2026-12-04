@@ -375,7 +375,7 @@ The cross-platform (xplat) documentation MDX source files live in this repositor
 
 For **Angular**, the xplat output is compiled to `docs/xplat/generated/Angular/{en,jp}/components/` by `xplat:generate`, which runs before every `angular:dev`/`angular:build`. The Angular site then reads that directory **in place**, as a second content root overlaid on `docs/angular/src/content/{lang}/components/`. Nothing is copied between the two trees, so the tracked Angular content never accumulates build output.
 
-Both roots share one slug namespace — `<root>/charts/types/area-chart.mdx` is the page `/charts/types/area-chart` whichever root it came from — and **xplat always wins**: if a slug exists in both, the generated topic is served and the Angular file is ignored entirely. `grids/` and `changelog/` are excluded from the overlay and stay Angular-owned, as does `toc.json`, which drives the sidebar for both roots.
+Both roots share one slug namespace — `<root>/charts/types/area-chart.mdx` is the page `/charts/types/area-chart` whichever root it came from — and **xplat always wins**: if a slug exists in both, the generated topic is served and the Angular file is ignored entirely. `changelog/` is excluded from the overlay and stays Angular-owned, as does `toc.json`, which drives the sidebar for both roots. A `grids/` topic reaches Angular from xplat only when the xplat `toc.json` lists it for Angular; until then Angular keeps its own grid topics.
 
 Two consequences worth knowing:
 
