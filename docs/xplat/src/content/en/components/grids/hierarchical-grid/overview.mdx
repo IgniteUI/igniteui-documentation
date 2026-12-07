@@ -3,7 +3,7 @@ title: "{Platform} Hierarchical Grid Component"
 description: "The {ProductName} Hierarchical Grid displays master-detail data in nested child grids, with sorting, filtering, editing, paging and export at every level."
 keywords: "{Platform} Hierarchical Grid, {ProductName}, row island, child grid, master-detail, load on demand"
 license: commercial
-last_updated: "2026-12-04"
+last_updated: "2026-12-07"
 relatedComponents: ["TreeGrid", "Grid"]
 mentionedTypes: ["HierarchicalGrid", "RowIsland", "Grid", "Column", "CellType", "Paginator", "GridCreatedEventArgs", "HierarchicalGridModule"]
 namespace: Infragistics.Controls
@@ -16,7 +16,12 @@ import PlatformBlock from 'igniteui-astro-components/components/mdx/PlatformBloc
 import Sample from 'igniteui-astro-components/components/mdx/Sample.astro';
 import ApiLink from 'igniteui-astro-components/components/mdx/ApiLink.astro';
 import Anatomy from 'igniteui-astro-components/components/mdx/Anatomy.astro';
+import DoDont from 'igniteui-astro-components/components/mdx/DoDont.astro';
+import Faq from 'igniteui-astro-components/components/mdx/Faq.astro';
+import FaqItem from 'igniteui-astro-components/components/mdx/FaqItem.astro';
 import hierarchicalGridAnatomy from '@xplat-images/anatomy-content-light/hierarchical-grid-lt-a.png';
+import hierarchicalGridDoAlignment from '@xplat-images/hierarchical-grid/hierarchical-grid-do-1.png';
+import hierarchicalGridDoNotAlignment from '@xplat-images/hierarchical-grid/hierarchical-grid-do-not-1.png';
 
 # Hierarchical Grid
 
@@ -37,6 +42,8 @@ The {ProductName} Hierarchical Grid (<PlatformBlock for="React,Blazor"><ApiLink 
 </PlatformBlock>
 
 ## Anatomy
+
+The {Platform} Hierarchical Grid consists of a root grid with a header row and rows, and of the child grids that its rows show when they expand, each with its own header row and rows. An optional toolbar sits above the root grid, and an optional paginator below it.
 
 <Anatomy
   class="hierarchical-grid-anatomy"
@@ -61,6 +68,78 @@ The {ProductName} Hierarchical Grid (<PlatformBlock for="React,Blazor"><ApiLink 
 <strong>9. Child Row:</strong> a record of the child data; it can expand further when another row island is nested<br />
 <strong>10. Level Indicator:</strong> the colored bar that marks the child grid with the active cell and the parent rows above it<br />
 <strong>11. Paginator:</strong> bottom bar for page navigation; each grid level pages independently</span>
+
+<PlatformBlock for="React,WebComponents,Blazor">
+
+The `igc-hierarchical-grid` element has no shadow root. It renders its header row, which holds the Collapse All button, and its body as `igx-` elements. Below each expanded row it renders one child grid for each row island, as an `igx-hierarchical-grid` element with the same structure. The `igc-row-island` and `igc-column` elements that you declare stay in the grid element:
+
+```text
+igc-hierarchical-grid.igx-grid[role="grid"]   // aria-rowcount, aria-colcount
+├─ igc-grid-toolbar.igx-grid-toolbar          // optional
+├─ igx-grid-header-row.igx-grid-thead[role="rowgroup"]
+│  └─ div.igx-grid-thead__wrapper
+│     └─ div.igx-grid__tr[role="row"]
+│        ├─ div.igx-grid__hierarchical-expander[role="columnheader"]
+│        └─ igx-display-container             // the headers in view
+│           └─ igx-grid-header-group          // one for each column in view
+│              └─ igx-grid-header[role="columnheader"]
+├─ div.igx-grid__tbody
+│  └─ div.igx-grid__tbody-content[role="rowgroup"]
+│     └─ igx-display-container                // the rows in view
+│        ├─ div                               // one for each row in view
+│        │  └─ igx-hierarchical-grid-row.igx-grid__tr[role="row"]
+│        │     ├─ div.igx-grid__hierarchical-expander  // expand indicator
+│        │     └─ igx-display-container       // the cells in view
+│        │        └─ igx-hierarchical-grid-cell.igx-grid__td[role="gridcell"]
+│        └─ div                               // below each expanded row
+│           └─ div.igx-grid__tr-container
+│              └─ igx-child-grid-row          // one for each row island
+│                 └─ div.igx-grid__hierarchical-indent
+│                    └─ igx-hierarchical-grid.igx-grid[role="grid"]
+├─ div.igx-grid__tfoot
+│  └─ div[role="rowgroup"]
+│     └─ igx-grid-summary-row[role="row"]     // when a column has summaries
+└─ div.igx-grid__footer
+   └─ igc-paginator.igx-paginator             // optional
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular">
+
+The `igx-hierarchical-grid` element renders its header row, which holds the Collapse All button, and its body. Below each expanded row it renders one child grid for each row island, as another `igx-hierarchical-grid` element with the same structure:
+
+```text
+igx-hierarchical-grid.igx-grid[role="grid"]   // aria-rowcount, aria-colcount
+├─ igx-grid-toolbar.igx-grid-toolbar          // optional
+├─ igx-grid-header-row.igx-grid-thead[role="rowgroup"]
+│  └─ div.igx-grid-thead__wrapper
+│     └─ div.igx-grid__tr[role="row"]
+│        ├─ div.igx-grid__hierarchical-expander[role="columnheader"]
+│        └─ igx-display-container             // the headers in view
+│           └─ igx-grid-header-group          // one for each column in view
+│              └─ igx-grid-header[role="columnheader"]
+├─ div.igx-grid__tbody
+│  └─ div.igx-grid__tbody-content[role="rowgroup"]
+│     └─ igx-display-container                // the rows in view
+│        ├─ div                               // one for each row in view
+│        │  └─ igx-hierarchical-grid-row.igx-grid__tr[role="row"]
+│        │     ├─ div.igx-grid__hierarchical-expander  // expand indicator
+│        │     └─ igx-display-container       // the cells in view
+│        │        └─ igx-hierarchical-grid-cell.igx-grid__td[role="gridcell"]
+│        └─ div                               // below each expanded row
+│           └─ div.igx-grid__tr-container
+│              └─ igx-child-grid-row          // one for each row island
+│                 └─ div.igx-grid__hierarchical-indent
+│                    └─ igx-hierarchical-grid.igx-grid[role="grid"]
+├─ div.igx-grid__tfoot
+│  └─ div[role="rowgroup"]
+│     └─ igx-grid-summary-row[role="row"]     // when a column has summaries
+└─ div.igx-grid__footer
+   └─ igx-paginator.igx-paginator             // optional
+```
+
+</PlatformBlock>
 
 ## Getting Started
 
@@ -793,6 +872,28 @@ Event coalescing is experimental for the `IgxHierarchicalGridComponent` and can 
 
 </PlatformBlock>
 
+### Do/Don't
+
+Align the content of the header cells and the body cells by data type in every grid of the hierarchy: text to the left and numbers to the right, which is the default for number, currency and percent columns.
+
+<DoDont
+  doSrc={hierarchicalGridDoAlignment}
+  doAlt="Hierarchical Grid with a left-aligned Name column and a right-aligned Age column"
+  dontSrc={hierarchicalGridDoNotAlignment}
+  dontAlt="Hierarchical Grid with an Age column whose numbers are aligned to the left"
+>
+<Fragment slot="do">
+
+Align text to the left and numbers to the right in the header cells and the body cells.
+
+</Fragment>
+<Fragment slot="dont">
+
+Avoid aligning numbers to the left: values of different lengths become hard to compare.
+
+</Fragment>
+</DoDont>
+
 ## Features
 
 Features are enabled per column or per grid. Features declared on a row island apply to every child grid it creates; some work across the whole hierarchy.
@@ -818,6 +919,126 @@ Features are enabled per column or per grid. Features declared on a row island a
 | [Theming](../_shared/theming.mdx) | Full theme from three colors, or fine-tuned CSS properties. | Whole hierarchy |
 
 Changing a feature on the row island at run time changes it in every child grid that the row island created.
+
+## Properties
+
+The {Platform} Hierarchical Grid, its row islands and its columns expose the following core properties. A row island also takes most of the properties of the grid, such as `primaryKey` and `allowFiltering`, and applies them to the child grids that it creates. See the [API References](#api-references) for the complete list.
+
+<PlatformBlock for="React,WebComponents">
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| <ApiLink type="HierarchicalGrid" member="data" label="data" /> | `any[]` | — | The array of root records. Each record holds its child records in the properties that the row islands name. |
+| <ApiLink type="HierarchicalGrid" member="autoGenerate" label="autoGenerate" /> | `boolean` | `false` | Whether the root grid creates a column for each field of the first record. When it is `true`, the grid ignores the declared columns. |
+| <ApiLink type="HierarchicalGrid" member="primaryKey" label="primaryKey" /> | `string` | — | The field whose value identifies each record. Row editing and the methods that update and delete rows need it. |
+| <ApiLink type="HierarchicalGrid" member="hasChildrenKey" label="hasChildrenKey" /> | `string` | — | The boolean field of the record that says whether the row has child records, so that only those rows show an expand indicator. |
+| <ApiLink type="HierarchicalGrid" member="showExpandAll" label="showExpandAll" /> | `boolean` | `false` | Whether the button in the header also expands all rows when none is expanded. Without it, the button only collapses rows. |
+| <ApiLink type="HierarchicalGrid" member="expandChildren" label="expandChildren" /> | `boolean` | `false` | Whether all rows of the root grid are expanded. |
+| <ApiLink type="HierarchicalGrid" member="width" label="width" /> | `string` | `'100%'` | The width of the Hierarchical Grid. |
+| <ApiLink type="HierarchicalGrid" member="height" label="height" /> | `string` | `'100%'` | The height of the Hierarchical Grid. |
+| <ApiLink type="HierarchicalGrid" member="rowHeight" label="rowHeight" /> | `number` | — | The height of the data rows in pixels. When it isn't set, the row height comes from the theme and the size (`--ig-size`) of the grid. |
+| <ApiLink type="HierarchicalGrid" member="allowFiltering" label="allowFiltering" /> | `boolean` | `false` | Whether the grid shows its filtering UI, in the mode that `filterMode` sets. |
+| <ApiLink type="HierarchicalGrid" member="filterMode" label="filterMode" /> | `FilterMode` | `'quickFilter'` | The filtering UI: a filter row (`quickFilter`) or an Excel-style menu for each column (`excelStyleFilter`). |
+| <ApiLink type="HierarchicalGrid" member="allowAdvancedFiltering" label="allowAdvancedFiltering" /> | `boolean` | `false` | Whether the advanced filtering dialog is available. |
+| <ApiLink type="HierarchicalGrid" member="rowSelection" label="rowSelection" /> | `GridSelectionMode` | `'none'` | The row selection mode: `none`, `single` or `multiple`. |
+| <ApiLink type="HierarchicalGrid" member="rowEditable" label="rowEditable" /> | `boolean` | `false` | Whether rows are edited as a whole and committed with the Done button. Requires `primaryKey`. |
+| <ApiLink type="RowIsland" member="childDataKey" label="RowIsland.childDataKey" /> | `string` | — | The property of the parent record that holds the records of the child grids of this row island. |
+| <ApiLink type="RowIsland" member="autoGenerate" label="RowIsland.autoGenerate" /> | `boolean` | `false` | Whether the child grids create a column for each field of their first record. |
+| <ApiLink type="RowIsland" member="hasChildrenKey" label="RowIsland.hasChildrenKey" /> | `string` | — | The boolean field that says whether a row of the child grids has child records of its own. |
+| <ApiLink type="RowIsland" member="expandChildren" label="RowIsland.expandChildren" /> | `boolean` | `false` | Whether all rows of the child grids of this row island are expanded. |
+| <ApiLink type="Column" member="field" label="Column.field" /> | `string` | — | The field of the record that the column displays. A dotted path binds to a nested property. |
+| <ApiLink type="Column" member="header" label="Column.header" /> | `string` | `''` | The header text. When it is empty, the header shows the field. |
+| <ApiLink type="Column" member="dataType" label="Column.dataType" /> | `GridColumnDataType` | `'string'` | The data type: `string`, `number`, `boolean`, `date`, `dateTime`, `time`, `currency`, `percent` or `image`. It sets the display format, the editor and the filtering conditions of the column. |
+| <ApiLink type="Column" member="width" label="Column.width" /> | `string` | — | The width in pixels or percent. When it isn't set, the column shares the width that the other columns leave free. |
+| <ApiLink type="Column" member="sortable" label="Column.sortable" /> | `boolean` | `false` | Whether users can sort by the column. |
+| <ApiLink type="Column" member="filterable" label="Column.filterable" /> | `boolean` | `true` | Whether the column can be filtered when filtering is on. |
+| <ApiLink type="Column" member="editable" label="Column.editable" /> | `boolean` | — | Whether the cells of the column can be edited. When it isn't set, it follows `rowEditable`. |
+| <ApiLink type="Column" member="pinned" label="Column.pinned" /> | `boolean` | `false` | Whether the column is pinned, so that it stays in view during horizontal scrolling. |
+| <ApiLink type="Column" member="hidden" label="Column.hidden" /> | `boolean` | `false` | Whether the column is hidden. |
+| <ApiLink type="Column" member="bodyTemplate" label="Column.bodyTemplate" /> | <PlatformBlock for="WebComponents">`IgcRenderFunction<IgcCellTemplateContext>`</PlatformBlock><PlatformBlock for="React">`(ctx: IgrCellTemplateContext) => ReactNode`</PlatformBlock> | — | The template of the cells of the column. |
+| <ApiLink type="Column" member="headerTemplate" label="Column.headerTemplate" /> | <PlatformBlock for="WebComponents">`IgcRenderFunction<IgcColumnTemplateContext>`</PlatformBlock><PlatformBlock for="React">`(ctx: IgrColumnTemplateContext) => ReactNode`</PlatformBlock> | — | The template of the column header. |
+
+</PlatformBlock>
+
+<PlatformBlock for="WebComponents">
+
+In HTML, set the properties through their kebab-case attributes, such as `auto-generate`, `primary-key`, `has-children-key` and `child-data-key`. Set the `data` property and the template properties in code.
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| <ApiLink type="HierarchicalGrid" member="Data" label="Data" /> | `object` | — | The collection of root records. Each record holds its child records in the properties that the row islands name. |
+| <ApiLink type="HierarchicalGrid" member="AutoGenerate" label="AutoGenerate" /> | `bool` | `false` | Whether the root grid creates a column for each field of the first record. When it is `true`, the grid ignores the declared columns. |
+| <ApiLink type="HierarchicalGrid" member="PrimaryKey" label="PrimaryKey" /> | `string` | — | The field whose value identifies each record. Row editing and the methods that update and delete rows need it. |
+| <ApiLink type="HierarchicalGrid" member="HasChildrenKey" label="HasChildrenKey" /> | `string` | — | The boolean field of the record that says whether the row has child records, so that only those rows show an expand indicator. |
+| <ApiLink type="HierarchicalGrid" member="ShowExpandAll" label="ShowExpandAll" /> | `bool` | `false` | Whether the button in the header also expands all rows when none is expanded. Without it, the button only collapses rows. |
+| <ApiLink type="HierarchicalGrid" member="ExpandChildren" label="ExpandChildren" /> | `bool` | `false` | Whether all rows of the root grid are expanded. |
+| <ApiLink type="HierarchicalGrid" member="Width" label="Width" /> | `string` | `100%` | The width of the Hierarchical Grid. |
+| <ApiLink type="HierarchicalGrid" member="Height" label="Height" /> | `string` | `100%` | The height of the Hierarchical Grid. |
+| <ApiLink type="HierarchicalGrid" member="RowHeight" label="RowHeight" /> | `double` | — | The height of the data rows in pixels. When it isn't set, the row height comes from the theme and the size (`--ig-size`) of the grid. |
+| <ApiLink type="HierarchicalGrid" member="AllowFiltering" label="AllowFiltering" /> | `bool` | `false` | Whether the grid shows its filtering UI, in the mode that `FilterMode` sets. |
+| <ApiLink type="HierarchicalGrid" member="FilterMode" label="FilterMode" /> | `FilterMode` | `QuickFilter` | The filtering UI: a filter row (`QuickFilter`) or an Excel-style menu for each column (`ExcelStyleFilter`). |
+| <ApiLink type="HierarchicalGrid" member="AllowAdvancedFiltering" label="AllowAdvancedFiltering" /> | `bool` | `false` | Whether the advanced filtering dialog is available. |
+| <ApiLink type="HierarchicalGrid" member="RowSelection" label="RowSelection" /> | `GridSelectionMode` | `None` | The row selection mode: `None`, `Single` or `Multiple`. |
+| <ApiLink type="HierarchicalGrid" member="RowEditable" label="RowEditable" /> | `bool` | `false` | Whether rows are edited as a whole and committed with the Done button. Requires `PrimaryKey`. |
+| <ApiLink type="RowIsland" member="ChildDataKey" label="IgbRowIsland.ChildDataKey" /> | `string` | — | The property of the parent record that holds the records of the child grids of this row island. |
+| <ApiLink type="RowIsland" member="AutoGenerate" label="IgbRowIsland.AutoGenerate" /> | `bool` | `false` | Whether the child grids create a column for each field of their first record. |
+| <ApiLink type="RowIsland" member="HasChildrenKey" label="IgbRowIsland.HasChildrenKey" /> | `string` | — | The boolean field that says whether a row of the child grids has child records of its own. |
+| <ApiLink type="RowIsland" member="ExpandChildren" label="IgbRowIsland.ExpandChildren" /> | `bool` | `false` | Whether all rows of the child grids of this row island are expanded. |
+| <ApiLink type="Column" member="Field" label="IgbColumn.Field" /> | `string` | — | The field of the record that the column displays. A dotted path binds to a nested property. |
+| <ApiLink type="Column" member="Header" label="IgbColumn.Header" /> | `string` | — | The header text. When it is empty, the header shows the field. |
+| <ApiLink type="Column" member="DataType" label="IgbColumn.DataType" /> | `GridColumnDataType` | `String` | The data type: `String`, `Number`, `Boolean`, `Date`, `DateTime`, `Time`, `Currency`, `Percent` or `Image`. It sets the display format, the editor and the filtering conditions of the column. |
+| <ApiLink type="Column" member="Width" label="IgbColumn.Width" /> | `string` | — | The width in pixels or percent. When it isn't set, the column shares the width that the other columns leave free. |
+| <ApiLink type="Column" member="Sortable" label="IgbColumn.Sortable" /> | `bool` | `false` | Whether users can sort by the column. |
+| <ApiLink type="Column" member="Filterable" label="IgbColumn.Filterable" /> | `bool` | `true` | Whether the column can be filtered when filtering is on. |
+| <ApiLink type="Column" member="Editable" label="IgbColumn.Editable" /> | `bool` | — | Whether the cells of the column can be edited. When it isn't set, it follows `RowEditable`. |
+| <ApiLink type="Column" member="Pinned" label="IgbColumn.Pinned" /> | `bool` | `false` | Whether the column is pinned, so that it stays in view during horizontal scrolling. |
+| <ApiLink type="Column" member="Hidden" label="IgbColumn.Hidden" /> | `bool` | `false` | Whether the column is hidden. |
+| <ApiLink type="Column" member="BodyTemplate" label="IgbColumn.BodyTemplate" /> | `RenderFragment<IgbCellTemplateContext>` | — | A Razor template for the cells of the column. |
+| <ApiLink type="Column" member="BodyTemplateScript" label="IgbColumn.BodyTemplateScript" /> | `string` | — | The name of a JavaScript cell template that you register with `registerScript`. |
+| <ApiLink type="Column" member="HeaderTemplate" label="IgbColumn.HeaderTemplate" /> | `RenderFragment<IgbColumnTemplateContext>` | — | A Razor template for the column header. |
+| <ApiLink type="Column" member="HeaderTemplateScript" label="IgbColumn.HeaderTemplateScript" /> | `string` | — | The name of a JavaScript header template that you register with `registerScript`. |
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular">
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| <ApiLink type="HierarchicalGrid" member="data" label="data" /> | `any[] \| null` | — | The array of root records. Each record holds its child records in the properties that the row islands name. |
+| <ApiLink type="HierarchicalGrid" member="autoGenerate" label="autoGenerate" /> | `boolean` | `false` | Whether the root grid creates a column for each field of the first record. When it is `true`, the grid ignores the declared columns. |
+| <ApiLink type="HierarchicalGrid" member="primaryKey" label="primaryKey" /> | `string` | — | The field whose value identifies each record. Row editing and the methods that update and delete rows need it. |
+| <ApiLink type="HierarchicalGrid" member="hasChildrenKey" label="hasChildrenKey" /> | `string` | — | The boolean field of the record that says whether the row has child records, so that only those rows show an expand indicator. |
+| <ApiLink type="HierarchicalGrid" member="showExpandAll" label="showExpandAll" /> | `boolean` | `false` | Whether the button in the header also expands all rows when none is expanded. Without it, the button only collapses rows. |
+| <ApiLink type="HierarchicalGrid" member="expandChildren" label="expandChildren" /> | `boolean` | `false` | Whether all rows of the root grid are expanded. |
+| <ApiLink type="HierarchicalGrid" member="width" label="width" /> | `string \| null` | `'100%'` | The width of the Hierarchical Grid. When it is `null`, the grid is as wide as the sum of its column widths. |
+| <ApiLink type="HierarchicalGrid" member="height" label="height" /> | `string \| null` | `'100%'` | The height of the Hierarchical Grid. |
+| <ApiLink type="HierarchicalGrid" member="rowHeight" label="rowHeight" /> | `number` | — | The height of the data rows in pixels. When it isn't set, the row height comes from the theme and the size (`--ig-size`) of the grid. |
+| <ApiLink type="HierarchicalGrid" member="allowFiltering" label="allowFiltering" /> | `boolean` | `false` | Whether the grid shows its filtering UI, in the mode that `filterMode` sets. |
+| <ApiLink type="HierarchicalGrid" member="filterMode" label="filterMode" /> | `FilterMode` | `'quickFilter'` | The filtering UI: a filter row (`quickFilter`) or an Excel-style menu for each column (`excelStyleFilter`). |
+| <ApiLink type="HierarchicalGrid" member="allowAdvancedFiltering" label="allowAdvancedFiltering" /> | `boolean` | `false` | Whether the advanced filtering dialog is available. |
+| <ApiLink type="HierarchicalGrid" member="rowSelection" label="rowSelection" /> | `GridSelectionMode` | `'none'` | The row selection mode: `none`, `single` or `multiple`. |
+| <ApiLink type="HierarchicalGrid" member="rowEditable" label="rowEditable" /> | `boolean` | `false` | Whether rows are edited as a whole and committed with the Done button. Requires `primaryKey`. |
+| <ApiLink type="RowIsland" member="key" label="RowIsland.key" /> | `string` | — | The property of the parent record that holds the records of the child grids of this row island. |
+| <ApiLink type="RowIsland" member="autoGenerate" label="RowIsland.autoGenerate" /> | `boolean` | `false` | Whether the child grids create a column for each field of their first record. |
+| <ApiLink type="RowIsland" member="hasChildrenKey" label="RowIsland.hasChildrenKey" /> | `string` | — | The boolean field that says whether a row of the child grids has child records of its own. |
+| <ApiLink type="RowIsland" member="expandChildren" label="RowIsland.expandChildren" /> | `boolean` | `false` | Whether all rows of the child grids of this row island are expanded. |
+| <ApiLink type="Column" member="field" label="Column.field" /> | `string` | — | The field of the record that the column displays. A dotted path binds to a nested property. |
+| <ApiLink type="Column" member="header" label="Column.header" /> | `string` | `''` | The header text. When it is empty, the header shows the field. |
+| <ApiLink type="Column" member="dataType" label="Column.dataType" /> | `GridColumnDataType` | `'string'` | The data type: `string`, `number`, `boolean`, `date`, `dateTime`, `time`, `currency`, `percent` or `image`. It sets the display format, the editor and the filtering conditions of the column. |
+| <ApiLink type="Column" member="width" label="Column.width" /> | `string` | — | The width in pixels or percent. When it isn't set, the column shares the width that the other columns leave free. |
+| <ApiLink type="Column" member="sortable" label="Column.sortable" /> | `boolean` | `false` | Whether users can sort by the column. |
+| <ApiLink type="Column" member="filterable" label="Column.filterable" /> | `boolean` | `true` | Whether the column can be filtered when filtering is on. |
+| <ApiLink type="Column" member="editable" label="Column.editable" /> | `boolean` | — | Whether the cells of the column can be edited. When it isn't set, it follows `rowEditable`. |
+| <ApiLink type="Column" member="pinned" label="Column.pinned" /> | `boolean` | `false` | Whether the column is pinned, so that it stays in view during horizontal scrolling. |
+| <ApiLink type="Column" member="hidden" label="Column.hidden" /> | `boolean` | `false` | Whether the column is hidden. |
+| <ApiLink type="Column" member="bodyTemplate" label="Column.bodyTemplate" /> | `TemplateRef<IgxCellTemplateContext>` | — | The template of the cells of the column. Declare it with an `ng-template` that has the `igxCell` directive. |
+| <ApiLink type="Column" member="headerTemplate" label="Column.headerTemplate" /> | `TemplateRef<IgxColumnTemplateContext>` | — | The template of the column header. Declare it with an `ng-template` that has the `igxHeader` directive. |
+
+</PlatformBlock>
 
 ## Styling
 
@@ -866,6 +1087,26 @@ Then set the properties on that class:
 
 To build a complete theme from a few colors, see [Theming](../_shared/theming.mdx).
 
+These variables change the most visible parts of the Hierarchical Grid. Every grid of the hierarchy declares them on its own element, so a value set on the class of the root grid changes the root grid only. To change the child grids as well, set the global name of the variable, with the `--ig-grid-` prefix, such as `--ig-grid-header-background`:
+
+| Variable | What it changes |
+| --- | --- |
+| `--header-background` | The background of the header row. |
+| `--header-text-color` | The text color of the column headers. |
+| `--header-border-color` | The color of the header borders. |
+| `--content-background` | The background of the body. |
+| `--content-text-color` | The text color of the cells. |
+| `--row-odd-background` | The background of the odd rows. |
+| `--row-even-background` | The background of the even rows. |
+| `--row-hover-background` | The background of the row under the pointer. |
+| `--row-selected-background` | The background of a selected row. |
+| `--cell-selected-background` | The background of a selected cell. |
+| `--row-border-color` | The color of the border below each row. |
+| `--grid-border-color` | The color of the border around the grid. |
+| `--expand-icon-color` | The color of the row expand indicators and of the Collapse All button. |
+| `--expand-icon-hover-color` | The color of an expand indicator under the pointer. |
+| `--row-highlight` | The color of the level indicator, the bar that marks the child grid with the active cell and the parent rows above it. |
+
 <PlatformBlock for="React,WebComponents,Blazor">
 
 The following sample sets more of these properties, by their global names with the `--ig-grid-` prefix, such as `--ig-grid-header-background` and `--ig-grid-expand-icon-color`:
@@ -900,23 +1141,85 @@ Instead of hard-coded colors, you can use the <ApiLink kind="sass" module="palet
 
 <Sample src="/hierarchical-grid/hierarchical-grid-styling" height={630} noBackground={false} noBorder={false} spacing="md" alt="Angular Hierarchical Grid styled with a dark grid theme and yellow accents" />
 
-### Theming Dependencies
+</PlatformBlock>
 
-The Hierarchical Grid uses the following components to render its features, so their themes apply inside the grid:
+## Accessibility
 
-- <ApiLink kind="sass" module="themes" type="function-icon-theme" label="Icon Theme" />
-- <ApiLink kind="sass" module="themes" type="function-input-group-theme" label="Input Group Theme" />
-- <ApiLink kind="sass" module="themes" type="function-chip-theme" label="Chip Theme" />
-- <ApiLink kind="sass" module="themes" type="function-ripple-theme" label="Ripple Theme" />
-- <ApiLink kind="sass" module="themes" type="function-button-theme" label="Button Theme" />
-- <ApiLink kind="sass" module="themes" type="function-overlay-theme" label="Overlay Theme" />
-- <ApiLink kind="sass" module="themes" type="function-drop-down-theme" label="Drop Down Theme" />
-- <ApiLink kind="sass" module="themes" type="function-calendar-theme" label="Calendar Theme" />
-- <ApiLink kind="sass" module="themes" type="function-action-strip-theme" label="Action Strip Theme" />
-- <ApiLink kind="sass" module="themes" type="function-snackbar-theme" label="Snackbar Theme" />
-- <ApiLink kind="sass" module="themes" type="function-badge-theme" label="Badge Theme" />
+The {Platform} Hierarchical Grid can be operated with the keyboard and exposes the structure and state of each of its grids to assistive technology through ARIA roles and attributes.
+
+### Keyboard Interaction
+
+Keyboard navigation covers the root grid and every child grid. The header row and the body of each grid are separate tab stops, and inside each of them the arrow keys move the active cell. The following keys work while a header row or a body has the focus:
+
+| Key | Action |
+| --- | --- |
+| <kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd> | Outside edit mode, the Hierarchical Grid doesn't handle these keys, so they move the focus to the next or the previous tab stop, through the header rows and bodies of the expanded child grids. While a cell or a row is in edit mode, they move to the next or the previous editable cell. |
+| <kbd>Arrow Up</kbd> / <kbd>Arrow Down</kbd> | Move the active cell one row up or down. Next to an expanded row, the active cell moves into its child grid, and past the first or the last row of a child grid it moves to the previous or the next child grid of the same row, or back to the parent grid. |
+| <kbd>Arrow Left</kbd> / <kbd>Arrow Right</kbd> | Move the active cell, or the active column header, one column to the left or to the right. |
+| <kbd>Home</kbd> / <kbd>End</kbd> | Move to the first or the last cell of the row. |
+| <kbd>Ctrl</kbd> + <kbd>Home</kbd> / <kbd>Ctrl</kbd> + <kbd>End</kbd> | Move to the first cell of the first data row, or to the last cell of the last data row, of the same grid. |
+| <kbd>Ctrl</kbd> + <kbd>Arrow Up</kbd> / <kbd>Ctrl</kbd> + <kbd>Arrow Down</kbd> | In the body, move to the first or the last data row of the same grid in the column. On the header of a sortable column, sort the column in ascending or descending order, or clear the sorting when the column is already sorted in that order. |
+| <kbd>Page Up</kbd> / <kbd>Page Down</kbd> | Scroll the body one page up or down. |
+| <kbd>Enter</kbd> / <kbd>F2</kbd> | Enter edit mode in an editable cell. |
+| <kbd>Esc</kbd> | Exit edit mode and discard the change. |
+| <kbd>Space</kbd> | Select or deselect the row when row selection is on. |
+| <kbd>Alt</kbd> + <kbd>Arrow Left</kbd> / <kbd>Alt</kbd> + <kbd>Arrow Up</kbd> | Collapse the row, which hides its child grids. |
+| <kbd>Alt</kbd> + <kbd>Arrow Right</kbd> / <kbd>Alt</kbd> + <kbd>Arrow Down</kbd> | Expand the row, which shows its child grids. |
+
+<PlatformBlock for="Angular">
+
+For the complete list of keys and for custom keyboard handling, see the [Keyboard Navigation](../_shared/keyboard-navigation.mdx) topic.
 
 </PlatformBlock>
+
+### Screen Readers / ARIA
+
+The {Platform} Hierarchical Grid renders the following roles and attributes:
+
+| Element | Role | Attributes |
+| --- | --- | --- |
+| <PlatformBlock for="Angular">`igx-hierarchical-grid`</PlatformBlock><PlatformBlock for="React,WebComponents,Blazor">`igc-hierarchical-grid`</PlatformBlock> | `grid` | `aria-rowcount` and `aria-colcount` |
+| `igx-grid-header-row` | `rowgroup` | `aria-activedescendant` that points to the active column header |
+| `div.igx-grid__tr` in the header row | `row` | `aria-rowindex="1"` |
+| `div.igx-grid__hierarchical-expander` in the header row | `columnheader` | The icon of the Collapse All button has the `button` role and `aria-hidden="true"`. |
+| `igx-grid-header` | `columnheader` | `aria-sort` (`ascending` or `descending`) when the column is sorted, `aria-selected`, `aria-colindex` and `aria-rowindex` |
+| `div.igx-grid__tbody-content` | `rowgroup` | `aria-activedescendant` that points to the active cell |
+| `igx-hierarchical-grid-row` | `row` | `aria-selected` and `aria-disabled` |
+| `igx-hierarchical-grid-cell` | `gridcell` | `aria-rowindex`, `aria-colindex`, `aria-selected`, `aria-readonly` when the cell can't be edited, and `aria-invalid` and `aria-describedby` when the value fails validation |
+| `igx-child-grid-row` | none | `aria-level` with the level of the child grid that it holds |
+| `igx-hierarchical-grid` in an `igx-child-grid-row` | `grid` | `aria-rowcount` and `aria-colcount` of the child grid |
+| `igx-grid-summary-row` | `row` | The summary cells have the `cell` role. |
+| `igx-page-nav` in the paginator | `navigation` | The page buttons have accessible names, such as "Next page". |
+
+The {Platform} Hierarchical Grid also behaves as follows for assistive technology:
+
+- Each child grid is a separate `grid` inside the body of its parent grid, with its own row and column count.
+- The focus stays on the header row or on the body of a grid while the active cell moves, and `aria-activedescendant` points to the active column header or cell.
+- Only the rows and the columns in view are in the DOM. `aria-rowindex` and `aria-colindex` give each rendered cell its position in the data of its grid.
+
+### Accessibility Compliance
+
+The [Accessibility Compliance](../../interactivity/accessibility-compliance.mdx) topic lists the standards that {ProductName} targets, WCAG 2.1 Level AA among them, and records what the Hierarchical Grid documentation covers. It is a support summary, not a formal conformance statement.
+
+| Criterion | How the component complies |
+| --- | --- |
+| [1.3.1 Info and Relationships](https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships) | The `grid`, `rowgroup`, `row`, `columnheader` and `gridcell` roles expose the structure of each grid of the hierarchy, and `aria-rowindex` and `aria-colindex` give the position of each cell in the data of its grid. |
+| [2.1.1 Keyboard](https://www.w3.org/WAI/WCAG21/Understanding/keyboard) | The arrow keys, Home, End, Page Up and Page Down move through the cells and continue into and out of the child grids, Alt with the arrow keys expands and collapses rows, Enter and F2 start editing, Space selects rows, and Ctrl + Arrow Up and Ctrl + Arrow Down sort from a column header. |
+| [2.1.2 No Keyboard Trap](https://www.w3.org/WAI/WCAG21/Understanding/no-keyboard-trap) | Outside edit mode, the Hierarchical Grid doesn't handle the Tab key, so Tab and Shift + Tab move the focus out of the header rows and the bodies. |
+| [2.4.3 Focus Order](https://www.w3.org/WAI/WCAG21/Understanding/focus-order) | The header row and the body of each grid are separate tab stops, in their visual order, and the tab stops of an expanded child grid follow the body of its parent grid. |
+| [2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG21/Understanding/focus-visible) | The active cell and the active column header show a border in the `--cell-active-border-color` color. |
+| [4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG21/Understanding/name-role-value) | Cells expose the `gridcell` role and their selected and read-only states through `aria-selected` and `aria-readonly`, and column headers expose the sort direction through `aria-sort`. |
+
+Known exceptions:
+
+- The rows don't expose whether they are expanded, as [4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG21/Understanding/name-role-value) asks: they have no `aria-expanded`, and their expand indicators have no role or accessible name. Keyboard users expand and collapse rows with <kbd>Alt</kbd> and the arrow keys.
+
+Your responsibilities:
+
+- Give the Hierarchical Grid an accessible name, for example with `aria-label` or `aria-labelledby` on the grid element. The grid doesn't set one.
+- Give icons and icon-only buttons that you place in cell and header templates an accessible name.
+- Test the focusable elements that you place in cell templates with the keyboard. The grid handles the arrow keys, Enter, F2, Esc and Space on the body, so these elements may need to handle the keys that they use.
+- When you override the theme colors, keep a contrast ratio of at least 4.5:1 for the text of the headers and the cells, as [1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum) requires, and keep the border of the active cell visible. See [Styling](#styling).
 
 ## Troubleshooting
 
@@ -1018,9 +1321,74 @@ The grid uses the `igxForOf` directive internally, so the [`igxForOf` known limi
 <ApiLink type="GridCell" /><br />
 <ApiLink kind="sass" module="themes" type="function-grid-theme" label="grid-theme" /></PlatformBlock>
 
+## Dependencies
+
+The {Platform} Hierarchical Grid uses the following components to render its features, so their themes apply inside the grid<PlatformBlock for="Angular">:</PlatformBlock><PlatformBlock for="React,WebComponents,Blazor">. The grid theme includes the styles of these components and reads their CSS properties:</PlatformBlock>
+
+<PlatformBlock for="Angular">
+
+- <ApiLink kind="sass" module="themes" type="function-icon-theme" label="Icon Theme" />
+- <ApiLink kind="sass" module="themes" type="function-input-group-theme" label="Input Group Theme" />
+- <ApiLink kind="sass" module="themes" type="function-chip-theme" label="Chip Theme" />
+- <ApiLink kind="sass" module="themes" type="function-ripple-theme" label="Ripple Theme" />
+- <ApiLink kind="sass" module="themes" type="function-button-theme" label="Button Theme" />
+- <ApiLink kind="sass" module="themes" type="function-overlay-theme" label="Overlay Theme" />
+- <ApiLink kind="sass" module="themes" type="function-drop-down-theme" label="Drop Down Theme" />
+- <ApiLink kind="sass" module="themes" type="function-calendar-theme" label="Calendar Theme" />
+- <ApiLink kind="sass" module="themes" type="function-action-strip-theme" label="Action Strip Theme" />
+- <ApiLink kind="sass" module="themes" type="function-snackbar-theme" label="Snackbar Theme" />
+- <ApiLink kind="sass" module="themes" type="function-badge-theme" label="Badge Theme" />
+
+</PlatformBlock>
+
+<PlatformBlock for="React,WebComponents,Blazor">
+
+- Icon: `--ig-icon-*`
+- Input Group: `--ig-input-group-*`
+- Chip: `--ig-chip-*`
+- Ripple: `--ig-ripple-*`
+- Button: `--ig-button-*`
+- Overlay: `--ig-overlay-*`
+- Drop Down: `--ig-drop-down-*`
+- Calendar: `--ig-calendar-*`
+- Action Strip: `--ig-action-strip-*`
+- Snackbar: `--ig-snackbar-*`
+- Badge: `--ig-badge-*`
+
+</PlatformBlock>
+
 ## Additional Resources
 
 [{ProductName} Forums]({ForumsLink})<br />
 [{ProductName} GitHub]({GithubLink})<br />
 [Grid Sizing](../_shared/sizing.mdx)<PlatformBlock for="Angular"><br />
 [Ignite UI for Angular Skills](../../ai/skills.mdx), Agent Skills for grids, data operations and theming</PlatformBlock>
+
+## Related Components
+
+The {Platform} Hierarchical Grid shows child records as full grids with their own columns. Use these components when the data has a different structure:
+
+- [Tree Grid](../tree-grid/overview.mdx) — hierarchical data in which parent and child records have the same fields and share one set of columns.
+- [Data Grid](../data-grid.mdx) — flat records. Its [Master-Detail](../grid/master-detail.mdx) feature shows a template of your own under an expanded row, rather than a child grid.
+
+## FAQ
+
+These questions cover the license of the {Platform} Hierarchical Grid, the columns of its child grids, expanding all rows, references to child grids and exporting.
+
+<Faq>
+  <FaqItem question="Is the {Platform} Hierarchical Grid free?" indicatorPosition="end">
+    No. The {Platform} Hierarchical Grid is a Premium component<PlatformBlock for="Angular">: `igniteui-angular` is dual-licensed, and the grids are under the Infragistics commercial license, which customer-facing deployments require</PlatformBlock><PlatformBlock for="React,WebComponents,Blazor"> under the Infragistics Ultimate license, and customer-facing deployments require a commercial license</PlatformBlock>. The free, open-source grid is [Grid Lite](../../grid-lite/overview.mdx), released under the MIT license. <PlatformBlock for="Angular">[Open-Source vs Premium](../../general/open-source-vs-premium.mdx)</PlatformBlock><PlatformBlock for="React,WebComponents,Blazor">[Open-Source vs Premium](../../general-open-source-vs-premium.mdx)</PlatformBlock> lists the open-source and the Premium components.
+  </FaqItem>
+  <FaqItem question="Can each level of the {Platform} Hierarchical Grid have its own columns?" indicatorPosition="end">
+    Yes. Each row island defines the columns of the child grids that it creates, declared inside the row island or generated with <ApiLink type="RowIsland" member="autoGenerate" />, independently of the parent grid. Row islands on the same level, such as the albums and the tours of an artist, can have different columns as well. See [Column Configuration](#column-configuration).
+  </FaqItem>
+  <FaqItem question="How do I expand all rows of the {Platform} Hierarchical Grid when it loads?" indicatorPosition="end">
+    Set <ApiLink type="HierarchicalGrid" member="expandChildren" /> of the {Platform} Hierarchical Grid to `true` to expand every row of the root grid. To open the next levels as well, set <ApiLink type="RowIsland" member="expandChildren" /> on their row islands, which expands the rows of the child grids that each row island creates. Every expanded row renders its child grids, so avoid this with large data or with load on demand.
+  </FaqItem>
+  <FaqItem question="How do I get a reference to a child grid of the {Platform} Hierarchical Grid?" indicatorPosition="end">
+    Handle the <PlatformBlock for="React">`onGridCreated`</PlatformBlock><PlatformBlock for="Angular,WebComponents,Blazor"><ApiLink type="RowIsland" member="gridCreated" /></PlatformBlock> event of the row island. The {Platform} Hierarchical Grid creates a child grid when its parent row expands, and the arguments of the event hold the new child grid and the ID and the data of its parent row. [Loading Child Data on Demand](#loading-child-data-on-demand) uses the event to load the data of each child grid.
+  </FaqItem>
+  <FaqItem question="Does exporting the {Platform} Hierarchical Grid include the child grids?" indicatorPosition="end">
+    Yes. When you export the {Platform} Hierarchical Grid to Excel, CSV or PDF, for example with the exporter of the grid toolbar, the file includes the records of the child grids, whether or not their parent rows are expanded. See [Export to Excel](../_shared/export-excel.mdx).
+  </FaqItem>
+</Faq>
