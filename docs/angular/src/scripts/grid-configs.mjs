@@ -20,7 +20,7 @@ export const GRID_CONFIGS = {
         componentKey: 'TreeGrid',
         ComponentApiType: 'TreeGrid',
         ComponentMainTopic: 'tree-grid',
-        ComponentOverviewPath: 'treegrid/tree-grid',
+        ComponentOverviewPath: 'grids/tree-grid/overview',
         ComponentXplatPath: 'grids/tree-grid',
         ComponentObjectRef: 'treeGrid',
         ComponentDemoBasePath: 'tree-grid',
