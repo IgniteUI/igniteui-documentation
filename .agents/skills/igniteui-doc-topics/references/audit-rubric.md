@@ -58,7 +58,10 @@ content for them.
   **Troubleshooting**, and **Known Limitations** are content-driven: never report one as missing
   for its own sake. Report it only when the topic carries content that belongs there but has no
   home — a version or package constraint buried in prose or a code-fence comment; version-migration,
-  deprecation, or legacy-setup notes (see F6); a limitation stated elsewhere on the page.
+  deprecation, or legacy-setup notes (see F6); a limitation stated elsewhere on the page. A topic
+  that follows a Figma design is no exception: the design not drawing a required section doesn't
+  exempt it from A1, nor a required part of one from A7, A8 or A9 (house-style → *Component topic —
+  canonical section order*).
 - A2 (Warning) Sections are present but out of the canonical order.
 - A3 (Warning) A conditional section sits in the wrong slot.
 - A4 (Error) A feature-specific top-level `##` exists that should be a sub-heading under **Usage**,

@@ -344,6 +344,14 @@ at the H2 level next to **Usage** keeps that level and the design's position, fo
 below. Whenever the design overrides a rule in this file, tell the author which rule and which part
 of the design, so that the deviation reads as a decision in review, not as an oversight.
 
+**A design never removes a required part.** The design decides how the parts it draws look and
+where they go, not which parts the topic has. A required section that the design doesn't draw goes
+in its canonical slot. A section the design draws without one of its required parts (the Anatomy
+lead, legend or DOM tree, the closing `### Do/Don't` of **Usage**, the Styling Variables table, an
+Accessibility sub-section) gets that part where this file puts it, or right after the design's
+content when that would split it. Tell the author which required parts the design doesn't draw,
+together with the rules it overrides.
+
 | # | Section (`##`) | Required? | Diátaxis mode | Contents |
 |---|---|---|---|---|
 | 1 | *Title + one-line definition* (`#` + lead ¶) | required | orient / reference | H1 is the bare component name, **`‹Component›`** (`# Tabs`, `# Radio Group`) — **no** framework prefix, **no** "Component" or "Overview" suffix (the framework and "Component" live in the SEO `title`). Follow with one plain sentence: what it is, what problem it solves. Mirror `llms.description`. Every topic, including category/index topics, must contain `last_updated` in frontmatter; the date is rendered by the site layout and must not be added as visible topic text. |

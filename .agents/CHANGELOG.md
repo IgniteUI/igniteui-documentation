@@ -8,6 +8,8 @@ Lets a Figma design of a topic override the fixed outline for **Usage**. The Dat
 
 Also lets the redesigned grid topics move to the xplat tree like any other topic, and adds a redirect step to every move. The grid redesigns (#1112, #1152 and the Row Editing PR) move the Data Grid overview, the three filtering topics and Row Editing; the Tabs and Rating moves had no redirect, and their old Angular URLs land on Getting Started. Decision: docs team, 2026-12-02; no issue number.
 
+Also states that a design never removes a required part. The Hierarchical Grid redesign (IgniteUI/igniteui-documentation#1170) followed its design to the letter and left out the Anatomy DOM trees, Do/Don't, Properties, Accessibility, Dependencies, Related Components and FAQ, because the design doesn't draw them; nothing in the set said that a design's silence doesn't remove a part. Decision: docs team, 2026-12-07; no issue number.
+
 ### Changed
 
 | Change | File(s) |
@@ -16,6 +18,8 @@ Also lets the redesigned grid topics move to the xplat tree like any other topic
 | Audit check A4 does not report a top-level section that the topic's Figma design draws there and names the overridden rule instead; create step 5 points to the exception. | `.agents/skills/igniteui-doc-topics/references/audit-rubric.md`, `.agents/skills/igniteui-doc-topics/references/create-workflow.md` |
 | Two doc sets: the grid templates are no longer an exception that stays in the Angular tree. A grid template's move covers every grid page it generates, the generator takes a `grids/` page to Angular by its own xplat TOC entry, and the templates link a moved topic through `{ComponentXplatPath}` and a moved overview through `{ComponentOverviewPath}`. | `.agents/skills/igniteui-doc-topics/references/house-style.md` |
 | A move redirects the old Angular URL in `docs/angular/public/web.config`, only once the old page is gone, so the Japanese site serves it until its sync; create step 2 lists the five steps. | `.agents/skills/igniteui-doc-topics/references/house-style.md`, `.agents/skills/igniteui-doc-topics/references/create-workflow.md` |
+| Canonical section order: a design never removes a required part. A required section the design doesn't draw goes in its canonical slot; a required part of a section it draws goes where the file puts it, or right after the design's content when that would split it. The author is told which required parts the design doesn't draw. | `.agents/skills/igniteui-doc-topics/references/house-style.md` |
+| Create step 5 lists the required parts a design leaves out before writing; audit check A1 states that a Figma design exempts no required section from A1 and no required part from A7, A8 or A9. | `.agents/skills/igniteui-doc-topics/references/create-workflow.md`, `.agents/skills/igniteui-doc-topics/references/audit-rubric.md` |
 | Set bumped to v9. | `.agents/**` |
 
 ## v8 · 2026-11-20

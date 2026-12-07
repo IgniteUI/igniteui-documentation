@@ -52,7 +52,8 @@ Version: v9 · 2026-11-26 · igniteui doc-skill set. Restructured out of SKILL.m
 5. **Lay out the canonical sections** in order for that topic type, required ones always present.
    Feature-specific content goes as sub-headings under **Usage**, never as new top-level sections,
    unless the topic's Figma design draws the section at that level (house-style → *Component topic —
-   canonical section order*; tell the author).
+   canonical section order*; tell the author). A design that leaves out a required section, or a
+   required part of one, doesn't remove it: list those parts before writing and add each one.
 6. **Fill each section in its mode**, in six passes:
    - **6a — Leads and modes.** Lead every section with one plain, specific sentence that names the
      component (and platform token where the set uses them) — except **Live Demo**, which holds
