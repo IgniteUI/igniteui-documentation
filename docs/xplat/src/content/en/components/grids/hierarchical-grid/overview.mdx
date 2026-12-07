@@ -20,8 +20,10 @@ import DoDont from 'igniteui-astro-components/components/mdx/DoDont.astro';
 import Faq from 'igniteui-astro-components/components/mdx/Faq.astro';
 import FaqItem from 'igniteui-astro-components/components/mdx/FaqItem.astro';
 import hierarchicalGridAnatomy from '@xplat-images/anatomy-content-light/hierarchical-grid-lt-a.png';
-import hierarchicalGridDoAlignment from '@xplat-images/hierarchical-grid/hierarchical-grid-do-1.png';
-import hierarchicalGridDoNotAlignment from '@xplat-images/hierarchical-grid/hierarchical-grid-do-not-1.png';
+import hierarchicalGridDoChildrenKey from '@xplat-images/hierarchical-grid/hierarchical-grid-do-1.png';
+import hierarchicalGridDoNotChildrenKey from '@xplat-images/hierarchical-grid/hierarchical-grid-do-not-1.png';
+import hierarchicalGridDoChildColumns from '@xplat-images/hierarchical-grid/hierarchical-grid-do-2.png';
+import hierarchicalGridDoNotChildColumns from '@xplat-images/hierarchical-grid/hierarchical-grid-do-not-2.png';
 
 # Hierarchical Grid
 
@@ -574,22 +576,40 @@ Event coalescing is experimental for the `IgxHierarchicalGridComponent` and can 
 
 ### Do/Don't
 
-Align the content of the header cells and the body cells by data type in every grid of the hierarchy: text to the left and numbers to the right, which is the default for number, currency and percent columns.
+Set <ApiLink type="HierarchicalGrid" member="hasChildrenKey" /> when some records have no child records, so that only the rows that have them show an expand indicator (see [Expand and Collapse](#expand-and-collapse)). In a child grid, show the fields of the child records: the parent row above it already shows the parent's fields.
 
 <DoDont
-  doSrc={hierarchicalGridDoAlignment}
-  doAlt="Hierarchical Grid with a left-aligned Name column and a right-aligned Age column"
-  dontSrc={hierarchicalGridDoNotAlignment}
-  dontAlt="Hierarchical Grid with an Age column whose numbers are aligned to the left"
+  doSrc={hierarchicalGridDoChildrenKey}
+  doAlt="Hierarchical Grid with three artists, in which only the two artists that have albums show an expand indicator"
+  dontSrc={hierarchicalGridDoNotChildrenKey}
+  dontAlt="Hierarchical Grid in which an expanded artist without albums shows an empty child grid with the message Grid has no data"
 >
 <Fragment slot="do">
 
-Align text to the left and numbers to the right in the header cells and the body cells.
+Show the expand indicator only on the rows that have child records.
 
 </Fragment>
 <Fragment slot="dont">
 
-Avoid aligning numbers to the left: values of different lengths become hard to compare.
+Avoid an expand indicator on every row: expanding a row without child records opens an empty child grid.
+
+</Fragment>
+</DoDont>
+
+<DoDont
+  doSrc={hierarchicalGridDoChildColumns}
+  doAlt="Hierarchical Grid with an expanded artist whose child grid shows the Album and Year columns in full"
+  dontSrc={hierarchicalGridDoNotChildColumns}
+  dontAlt="Hierarchical Grid whose child grid repeats the artist's name in an Artist column on every album row and truncates the album titles"
+>
+<Fragment slot="do">
+
+Show the fields of the child records in the child grid.
+
+</Fragment>
+<Fragment slot="dont">
+
+Avoid repeating the fields of the parent row in the child grid: they take width from the child's own columns.
 
 </Fragment>
 </DoDont>
