@@ -355,7 +355,7 @@ import '@webcomponents/custom-elements/src/native-shim.js';
 
 ### Step 3 - Install Ignite UI for Web Components and lit-html
 
-1 - Install the Ignite UI for Web Component using **npm**. In this example, we will install the Map web component:
+1 - Install Ignite UI for Web Components using **npm**. In this example, we will install the Map web component:
 
 ```cmd
 npm install --save {PackageCore}
@@ -422,7 +422,7 @@ This command will run the build script we created earlier. The build script will
 Live Server is an extension to Visual Studio Code that allows you to launch a local development server with live reload feature for static & dynamic pages. This extension can be installed via the Visual Studio Code Extensions tab, or by downloading it from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer).
 </DocsAside>
 
-4 - Navigate to the **index.html** using a web browser on your local server. The final result should show interactive map of the world:
+4 - Navigate to the **index.html** using a web browser on your local server. The final result should show an interactive map of the world:
 
 {/*<Image src={geoMap} alt="geo-map" />*/}
 
@@ -551,7 +551,7 @@ The {ProductName} [Geographic Map](./geo-map.mdx) component brings the ability t
 
 This topic provides step-by-step instructions for creating a Blazor Web App with Ignite UI for Blazor using Visual Studio. The differences for [standalone Blazor WebAssembly apps](#standalone-blazor-webassembly-apps) and [existing Blazor Server apps](#existing-blazor-server-apps) are listed at the end.
 
-For the MIT-licensed packages, see [Getting Started with Open-Source Libraries](./general-getting-started-oss.mdx), and for a Blazor Hybrid app, see [Build a Blazor Hybrid App with .NET MAUI](./general-getting-started-blazor-maui.mdx).
+For the MIT-licensed packages, see [Getting Started with Open-Source Libraries](./general-getting-started-oss.mdx), and for a Blazor Hybrid app, see [Build a Blazor Hybrid App with .NET MAUI](./general-getting-started-blazor-maui.mdx). The MIT-licensed packages can also be set up in an existing project with the `dotnet scaffold` tool (see [Set Up with dotnet scaffold](./general-getting-started-oss.mdx#set-up-with-dotnet-scaffold)).
 
 ## Create a New Blazor Web App Project
 
@@ -606,7 +606,7 @@ For more information on installing Ignite UI for Blazor using NuGet, read the [I
 builder.Services.AddIgniteUIBlazor();
 ```
 
-2 - Add the **IgniteUI.Blazor.Controls** namespace in the **_Imports.razor** file (in both projects when there is a client project):
+2 - Add the **IgniteUI.Blazor.Controls** namespace to **_Imports.razor**. For solutions with both a server and a client project, add it to each project's **_Imports.razor** file:
 
 ```razor
 @using IgniteUI.Blazor.Controls
@@ -628,13 +628,6 @@ For .NET 9 or later applications, it is recommended to use the **Assets** collec
 </head>
 ```
 
-4 - Add the script reference before the Blazor script in the **Components/App.razor** file. Reference it directly, not through **Assets**:
-
-```razor
-<script src="_content/IgniteUI.Blazor/app.bundle.js"></script>
-<script src="@Assets["_framework/blazor.web.js"]"></script>
-```
-
 ### Component Modules
 
 Calling `builder.Services.AddIgniteUIBlazor()` is all most apps need: each component loads its client resources the first time it renders. Register modules explicitly to:
@@ -643,9 +636,11 @@ Calling `builder.Services.AddIgniteUIBlazor()` is all most apps need: each compo
 - use a component that is created only on the client, for example by a JavaScript template, where no Razor component requests its module;
 - enable features that no component requests on its own, such as chart interactivity (<ApiLink raw type="DataChartInteractivityModule" />) or the `*FullModule` bundles, all in the **{PackageCore}** package.
 
-List the modules in `\AddIgniteUIBlazor`, which loads them when the Ignite UI runtime starts:
+List the modules in `\AddIgniteUIBlazor`, which loads them when the Ignite UI runtime starts. The `@using` in **_Imports.razor** applies only to Razor files, so **Program.cs** needs its own `using`:
 
 ```csharp
+using IgniteUI.Blazor.Controls;
+
 builder.Services.AddIgniteUIBlazor(
     typeof(IgbBadgeModule),
     typeof(IgbDataChartInteractivityModule)
@@ -667,7 +662,7 @@ Or register a module later, with the injected runtime:
 
 ## Add Ignite UI for Blazor Component
 
-Add an Ignite UI for Blazor component to a razor page that has an interactive render mode. With the WebAssembly or Auto render mode, the page must be in the client project:
+Add an Ignite UI for Blazor component to a razor page that has an interactive render mode. With the Per page/component interactivity location, the template's **Home** page has no `@rendermode` directive, so components added there do not work, and no error is shown. Add the directive to the **Home** page, or use another page that has one. With the WebAssembly or Auto render mode, the page must be in the client project:
 </PlatformBlock>
 
 <PlatformBlock for="WinUI">
@@ -726,7 +721,7 @@ Infragistics.SkiaSharpRenderer.Use();
 ## Declare the Namespaces
 
 Each package of controls lives in its own namespace, and a XAML file declares the ones it uses. WinUI and
-Uno Platform uses the `using:` form:
+Uno Platform use the `using:` form:
 
 ```xml
 
@@ -884,13 +879,13 @@ Build and run the Blazor app.
 In an app created from the **Blazor WebAssembly Standalone App** template (`dotnet new blazorwasm`), every component is interactive, so no render mode is needed. Follow the steps above with these differences:
 
 - Add the style sheet in the **`<head>`** element of the **wwwroot/index.html** file.
-- Skip the script reference in step 4.
+- This file is plain HTML, not Razor, so use the direct link from step 3, not the **Assets** one.
 
 ## Existing Blazor Server Apps
 
 Apps created from the **Blazor Server App** template before .NET 8 are still supported, but Microsoft recommends Blazor Web Apps (see [Convert a Blazor Server app into a Blazor Web App](https://learn.microsoft.com/aspnet/core/migration/70-to-80#convert-a-blazor-server-app-into-a-blazor-web-app)). Until you convert, no render mode is needed. Follow the steps above with these differences:
 
 - Add the style sheet in the **`<head>`** element of the **Pages/_Host.cshtml** file (**Pages/_Layout.cshtml** in .NET 6).
-- Skip the script reference in step 4.
+- This file is a Razor Pages file, not a Razor component, so use the direct link from step 3, not the **Assets** one.
 
 </PlatformBlock>
