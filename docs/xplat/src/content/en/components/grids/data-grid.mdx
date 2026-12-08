@@ -597,6 +597,8 @@ The implicit value is enough to format or style what the cell shows. To read oth
 ```
 
 ```typescript
+import { live } from 'lit/directives/live.js';
+
 constructor() {
     var grid = this.grid = document.getElementById('grid') as IgcGridComponent;
     var name = this.name = document.getElementById('name') as IgcColumnComponent;
@@ -613,17 +615,21 @@ public nameCellTemplate = (ctx: IgcCellTemplateContext) => {
 }
 
 public subscriptionCellTemplate = (ctx: IgcCellTemplateContext) => {
-    if (ctx.cell.value) {
-            return html` <input type="checkbox" checked /> `;
-    } else {
-            return html` <input type="checkbox"/> `;
-    }
+    // live() compares the value with the box, which the user changes
+    return html`
+        <input type="checkbox" .checked="${live(ctx.cell.value)}"
+            @change="${(e: Event) => this.updateSubscription(e, ctx.cell)}" />
+    `;
 }
 
 public deleteRow(e: KeyboardEvent, rowID: any) {
     if (e.code === "Delete") {
         this.grid.deleteRow(rowID);
     }
+}
+
+public updateSubscription(e: Event, cell: IgcCellType) {
+    cell.update((e.target as HTMLInputElement).checked);
 }
 
 public formatTitleCase(value: string) {
@@ -647,19 +653,10 @@ function nameCellTemplate(ctx: IgrCellTemplateContext) {
 }
 
 function subscriptionCellTemplate(ctx: IgrCellTemplateContext) {
-    if (ctx.cell.value) {
-            return (
-                <>
-                <input type="checkbox" checked />
-                </>
-            );
-    } else {
-            return (
-                <>
-                <input type="checkbox"/>
-                </>
-            );
-    }
+    return (
+        <input type="checkbox" checked={ctx.cell.value}
+            onChange={(e) => ctx.cell.update(e.target.checked)} />
+    );
 }
 
 function deleteRow(rowID: any) {
@@ -697,17 +694,24 @@ registerScript("NameCellTemplate", (ctx) => {
 });
 
 registerScript("SubscriptionCellTemplate", (ctx) => {
-    if (ctx.cell.value) {
-            return html` <input type="checkbox" checked /> `;
-    } else {
-            return html` <input type="checkbox"/> `;
-    }
+    return html`
+        <input type="checkbox" .checked=${ctx.cell.value}
+            @change=${(e) => updateSubscription(e, ctx.cell)} />
+    `;
 });
 
 function deleteRow(e, cell) {
     if (e.code === "Delete") {
         cell.grid.deleteRow(cell.id.rowID);
     }
+}
+
+function updateSubscription(e, cell) {
+    const checked = e.target.checked;
+    // The template doesn't see the click: put the box back
+    // and let the grid render the new value.
+    e.target.checked = !checked;
+    cell.update(checked);
 }
 
 function formatTitleCase(value) {
@@ -1512,7 +1516,7 @@ public class EmployeesNestedData : List<EmployeesNestedDataItem>
 
 </PlatformBlock>
 
-The cell template that renders the nested data:
+The cell template that renders the nested data<PlatformBlock for="React,WebComponents,Blazor"> shows the first employee of each row in an expansion panel</PlatformBlock>:
 
 <PlatformBlock for="Angular">
 
@@ -1573,7 +1577,7 @@ public addressCellTemplate = (ctx: IgcCellTemplateContext) => {
                 </div>
                 <div style="display: flex; align-items: center;">
                     <div for="age" style="width: 2rem; margin: 0rem;">Age</div>
-                    <input id='Age' type="text" name="title" value="${ctx.cell.value[0].Age}" style="text-overflow: ellipsis;" />
+                    <input id='Age' type="text" name="age" value="${ctx.cell.value[0].Age}" style="text-overflow: ellipsis;" />
                 </div>
             </div>
         </igc-expansion-panel>
@@ -1599,12 +1603,12 @@ function addressCellTemplate(ctx: IgrCellTemplateContext) {
                   <div className="description">
                       <IgrInput type="text" label="Title" name="title" value={value.Title} style={{textOverflow: "ellipsis"}}
                           onInput={(e: CustomEvent<string>) => {
-                              ctx.cell.value[0][e.target.label] = e.detail;
+                              value.Title = e.detail;
                               grid.current.markForCheck();
                           }} />
-                      <IgrInput type="number" label="Age" name="title" value={value.Age} style={{textOverflow: "ellipsis"}}
+                      <IgrInput type="number" label="Age" name="age" value={value.Age} style={{textOverflow: "ellipsis"}}
                           onInput={(e: CustomEvent<string>) => {
-                              ctx.cell.value[0][e.target.label] = e.detail;
+                              value.Age = Number(e.detail);
                               grid.current.markForCheck();
                           }} />
                   </div>
@@ -1649,7 +1653,7 @@ registerScript("WebGridNestedDataCellTemplate", (ctx) => {
             </div>
             <div>
                 <label for="age">Age</label>
-                <input id='Age' type="text" name="title" value="${person.Age}" style="text-overflow: ellipsis;" />
+                <input id='Age' type="text" name="age" value="${person.Age}" style="text-overflow: ellipsis;" />
             </div>
         </div>
     </igc-expansion-panel>
@@ -1670,7 +1674,7 @@ The result:
 
 <PlatformBlock for="React,WebComponents,Blazor">
 
-<Sample src="/{GridSample}/binding-nested-data-1" showThemePicker height={460} noBorder={false} spacing="md" alt="{Platform} Data Grid with an Employees column whose cells list nested employee records in expansion panels" />
+<Sample src="/{GridSample}/binding-nested-data-1" showThemePicker height={460} noBorder={false} spacing="md" alt="{Platform} Data Grid with an Employees column whose cells show the first nested employee record in an expansion panel" />
 
 </PlatformBlock>
 
@@ -2561,7 +2565,7 @@ The {Platform} Data Grid has the following limitations.
 | --- | --- |
 | Column widths in `%` and `px` | Mixing percentage and pixel column widths is not supported. |
 | Filtering a number column | A value that is not a number in the filter input returns `NaN`. |
-| Data Grid width and column widths | Unless the <ApiLink type="Grid" member="width" /> of the Data Grid is `null`, the column widths do not determine the width of the Data Grid; the width of the Data Grid or of its parent container does. |
+| Data Grid width and column widths | Unless the width of the Data Grid (<ApiLink type="Grid" member="width" />) is `null`, the column widths do not determine the width of the Data Grid; the width of the Data Grid or of its parent container does. |
 | Minimum column width | Resizing or auto-sizing doesn't make a column narrower than 56 px (small), 64 px (medium) or 80 px (large), depending on `--ig-size`, unless the column has a minimum width of its own. A narrower width that you set yourself applies. |
 <PlatformBlock for="Angular">| `OnPush` change detection | The Data Grid uses `ChangeDetectionStrategy.OnPush`. When a customization changes what the Data Grid shows, make sure that the Data Grid is notified about the change. |
 </PlatformBlock>| Row height and virtualization | A custom cell template that is outside the viewport does not affect the row height until it scrolls into view. |
