@@ -1,0 +1,66 @@
+name: Check localized images
+
+# Runs after a merge, never on a pull request, so English image updates are not blocked.
+on:
+  push:
+    branches: [master, vnext]
+    paths:
+      - 'docs/xplat/src/assets/images/**'
+      - 'docs/xplat/src/assets/images-*/**'
+      - 'docs/xplat/scripts/check-localized-images.mjs'
+      - '.github/workflows/check-localized-images.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: check-localized-images
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Find localized images that need a review
+        run: node docs/xplat/scripts/check-localized-images.mjs --report-dir="$RUNNER_TEMP/localized-images"
+
+      - name: Open, update or close the review issue of each language
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for dir in docs/xplat/src/assets/images-*/; do
+            [ -d "$dir" ] || continue
+            lang=$(basename "$dir")
+            lang=${lang#images-}
+            title="Localized images need review ($lang)"
+            report="$RUNNER_TEMP/localized-images/$lang.md"
+            # Not --search: the search index lags, so an issue opened by the previous run could be missed.
+            number=$(gh issue list --state open --json number,title \
+              --jq "map(select(.title == \"$title\")) | first | .number // empty")
+
+            if [ -f "$report" ]; then
+              if [ -n "$number" ]; then
+                gh issue edit "$number" --body-file "$report"
+              else
+                case "$lang" in
+                  jp) lang_label="i18n-japanese" ;;
+                  kr) lang_label="i18n-korean" ;;
+                  *) lang_label="" ;;
+                esac
+                labels=":symbols: status: pending-localization"
+                [ -n "$lang_label" ] && labels="$labels,$lang_label"
+                gh issue create --title "$title" --body-file "$report" --label "$labels"
+              fi
+            elif [ -n "$number" ]; then
+              gh issue close "$number" --comment "All localized images in \`docs/xplat/src/assets/images-$lang/\` are up to date as of $GITHUB_SHA on \`$GITHUB_REF_NAME\`."
+            fi
+          done

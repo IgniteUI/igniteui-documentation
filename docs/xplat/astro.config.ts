@@ -63,6 +63,7 @@ const XPLAT_ROOT = path.join(__dirname, 'generated', platform, lang);
 //
 // A non-English build looks for a localized copy in src/assets/images-{lang}
 // first, and falls back to the English image in src/assets/images.
+// See "Localized images" in scripts/README.md.
 // ---------------------------------------------------------------------------
 
 const XPLAT_IMAGES = '@xplat-images';
