@@ -576,6 +576,18 @@ for (const file of filesToScan) {
             brokenLinks.push({ file: relFile, line, href: href + hash, reason: 'bare-path' });
         }
     }
+
+    // Third pass, jQuery doc set: a link to an .html page that is relative to
+    // the page, as the old help wrote some (help/topic.html#section). On the
+    // site it resolves against the page's own address, never to a topic, so it
+    // is reported whatever it names. Absolute .html links are the legacy-html
+    // case above.
+    const RELATIVE_HTML_RE = /\]\((?!https?:\/\/|#|\/|mailto:|{)([^)\s:#]+\.html?)(#[^)]*)?\)/gi;
+    const relativeHtmlLinks = relFile.startsWith(`${JQUERY_ROOT}/`) ? content.matchAll(RELATIVE_HTML_RE) : [];
+    for (const m of relativeHtmlLinks) {
+        const line = (content.slice(0, m.index).match(/\n/g) || []).length + 1;
+        brokenLinks.push({ file: relFile, line, href: m[1] + (m[2] ?? ''), reason: 'relative-html' });
+    }
 }
 
 // toc.json navigation
@@ -768,6 +780,7 @@ if (brokenLinks.length === 0) {
                   : item.reason === 'missing-mdx'       ? '[add .mdx extension]'
                   : item.reason === 'components-prefix' ? '[drop the /components prefix]'
                   : item.reason === 'legacy-html'       ? '[drop the .html extension]'
+                  : item.reason === 'relative-html'     ? '[page-relative .html link: use ./page.mdx]'
                   : item.reason === 'toc-not-found'     ? '[toc target missing — entry is dropped from the sidebar]'
                   : item.reason.startsWith('unparseable') ? `[${item.reason}]`
                   : '[not found]';
@@ -810,6 +823,7 @@ if (MD_OUTPUT) {
                         : item.reason === 'missing-mdx'       ? 'add .mdx extension'
                         : item.reason === 'components-prefix' ? 'drop the /components prefix'
                         : item.reason === 'legacy-html'       ? 'drop the .html extension'
+                        : item.reason === 'relative-html'     ? 'page-relative .html link: use ./page.mdx'
                         : item.reason === 'toc-not-found'     ? 'toc target missing — entry is dropped from the sidebar'
                         : item.reason.startsWith('unparseable') ? item.reason
                         : 'not found';
