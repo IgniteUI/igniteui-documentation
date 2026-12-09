@@ -1,138 +1,242 @@
 ---
-title: "{Platform} Tree Grid Component - {ProductName} by Infragistics"
-description: The {ProductName} Tree Grid is used to display and manipulate hierarchical or flat data with ease. Quickly bind your data with very little coding. Try it for FREE
-keywords: "{Platform} tree grid, igniteui for {Platform}, infragistics"
+title: "{Platform} Tree Grid Component"
+description: "The {ProductName} Tree Grid displays self-referencing or nested data in rows that expand and collapse to show child rows with the same columns."
+keywords: "{Platform} Tree Grid, {ProductName}, nested data, child collection, primary key, foreign key, expand and collapse"
 license: commercial
-mentionedTypes: ["GridBaseDirective", "TreeGrid", "Column"]
+last_updated: "2026-12-07"
+relatedComponents: ["HierarchicalGrid", "Grid"]
+mentionedTypes: ["TreeGrid", "Column", "GridToolbar", "Paginator", "RowType", "TreeGridRecord", "GridSelectionMode", "TreeGridModule"]
 namespace: Infragistics.Controls
 llms:
-  description: "The {Platform} Tree Grid is a UI component that combines the functionality of a data grid (table) with a tree view, allowing hierarchical data to be easily displayed in a tabular format."
+  description: "The {ProductName} Tree Grid combines a data grid with a tree view: rows can be expanded and collapsed to reveal child rows that share the same columns."
+platformType: web-only
 ---
 import DocsAside from 'igniteui-astro-components/components/mdx/DocsAside.astro';
 import PlatformBlock from 'igniteui-astro-components/components/mdx/PlatformBlock.astro';
 import Sample from 'igniteui-astro-components/components/mdx/Sample.astro';
 import ApiLink from 'igniteui-astro-components/components/mdx/ApiLink.astro';
+import Anatomy from 'igniteui-astro-components/components/mdx/Anatomy.astro';
+import DoDont from 'igniteui-astro-components/components/mdx/DoDont.astro';
+import Faq from 'igniteui-astro-components/components/mdx/Faq.astro';
+import FaqItem from 'igniteui-astro-components/components/mdx/FaqItem.astro';
+import treeGridAnatomy from '@xplat-images/anatomy-content-light/tree-grid-lt-a.png';
+import treeGridDoRecordKind from '@xplat-images/tree-grid/tree-grid-do-1.png';
+import treeGridDoNotRecordKind from '@xplat-images/tree-grid/tree-grid-do-not-1.png';
 
+# Tree Grid
 
-# {Platform} Tree Grid Overview and Configuration
+The {ProductName} Tree Grid (<PlatformBlock for="React,Blazor"><ApiLink type="TreeGrid" /></PlatformBlock><PlatformBlock for="WebComponents"><ApiLink type="TreeGrid" label="IgcTreeGridComponent" /></PlatformBlock><PlatformBlock for="Angular"><ApiLink type="TreeGrid" label="IgxTreeGridComponent" /></PlatformBlock>) combines a data grid with a tree view: rows can be expanded and collapsed to reveal child rows that share the same columns. It is for self-referencing or nested data where every level has the same schema, such as org charts, file systems, bills of materials or accounts with sub-accounts, bound either through a child collection key or a primary/foreign key pair. Choose it over the [Data Grid](../data-grid.mdx) when the parent–child relationship matters, and over the [Hierarchical Grid](../hierarchical-grid/overview.mdx) when all levels share the same columns.
 
-The {Platform} Tree Grid is a UI component that combines the functionality of a data grid (table) with a tree view, allowing hierarchical data to be easily displayed in a tabular format. Unlike a regular grid, a tree grid enables rows to expand and collapse, revealing child rows nested under parent rows, making it useful for representing structured data such as file explorers, organizational charts, project tasks, or product categories.
+## Live Demo
 
-{ProductName} Tree Grid is used to display and manipulate hierarchical or flat data with ease. Quickly bind your data with very little code or use a variety of events to customize different behaviors. This component provides a rich set of features like data selection, excel style filtering, sorting, paging, templating and column moving. Displaying of tabular data has never been easier and beautiful thanks to the Material Table-based UI Tree Grid.
+<PlatformBlock for="Angular">
 
-## {Platform} Tree Grid Example
+<Sample src="/tree-grid/tree-grid-overview" showThemePicker height={759} noBorder={false} spacing="md" alt="{Platform} Tree Grid example with a team workload in three levels, departments, teams and members, with avatars, workload bars, weekly-hours charts, Excel-style filtering, row editing and paging" />
 
-In this example, you can see how users can manipulate hierarchical or flat data. We have included filtering and sorting options, pinning and hiding, row selection, export to excel and csv.
+</PlatformBlock>
 
-### Example
+<PlatformBlock for="React,WebComponents,Blazor">
 
-<Sample src="/{TreeGridSample}/overview" height={700} alt="{Platform} Tree Grid example" />
+<Sample src="/{TreeGridSample}/overview-workload" showThemePicker height={759} noBorder={false} spacing="md" alt="{Platform} Tree Grid example with a team workload in three levels, departments, teams and members, with avatars, workload bars, weekly-hours charts, Excel-style filtering, row editing and paging" />
 
+</PlatformBlock>
 
+## Anatomy
 
-## Getting Started with {ProductName} Tree Grid
+The {Platform} Tree Grid consists of a header row and a body, in which the child rows appear under their expanded parent row and share its columns. The first visible column is the tree column: its cells indent each row by its level and hold the expand indicator. An optional toolbar sits above the grid, and an optional summary row and paginator below it.
+
+<Anatomy
+  class="tree-grid-anatomy"
+  src={treeGridAnatomy.src}
+  alt="Tree Grid anatomy showing the toolbar, the header row, a header cell, the tree column, a row expand indicator, a parent row, a child row, a cell, the summary row and the paginator"
+/>
+
+<style>{`
+  .tree-grid-anatomy {
+    --igd-anatomy-padding: 64px 32px;
+  }
+`}</style>
+
+<span class="ig-typography__body-2" style="display: block; margin-bottom: 24px;"><strong>1. Grid Toolbar:</strong> optional bar above the grid for a title and grid-level actions such as column hiding, pinning, export and advanced filtering<br />
+<strong>2. Header Row:</strong> the fixed top row with one header cell per visible column; it stays in view while the rows scroll<br />
+<strong>3. Header Cell:</strong> shows a column's title and hosts its sort, filter, move and resize interactions<br />
+<strong>4. Tree Column:</strong> the first visible column; its cells carry the expand indicator and the indentation that reveal the hierarchy<br />
+<strong>5. Row Expand Indicator:</strong> the arrow in the tree cell that expands or collapses a row's child rows<br />
+<strong>6. Parent Row:</strong> a record that has child records; collapsing it hides its whole subtree<br />
+<strong>7. Child Row:</strong> a record nested under its parent, displayed with the same columns one level deeper<br />
+<strong>8. Grid Cell:</strong> the intersection of a row and a column, showing (and optionally editing) a single value<br />
+<strong>9. Summaries:</strong> a footer row with aggregated values such as count, sum, min, max or average; the tree grid can also show them per expanded level<br />
+<strong>10. Paginator:</strong> the bottom bar that splits the flattened rows into pages and provides page navigation and page-size selection</span>
+
+<PlatformBlock for="React,WebComponents,Blazor">
+
+The `igc-tree-grid` element has no shadow root. It renders its header row and its body as `igx-` elements, and every visible record, at any level, as a row of the same body. The tree cell of a child row starts with an indentation element whose class names the level of the row, such as `igx-grid__tree-cell--padding-level-1`, followed by the expand indicator and the value. The `igc-column` elements <PlatformBlock for="React,WebComponents">that you declare</PlatformBlock><PlatformBlock for="Blazor">that your `IgbColumn` components render</PlatformBlock> stay in the grid element:
+
+```text
+igc-tree-grid.igx-grid[role="treegrid"]      // aria-rowcount, aria-colcount
+├─ igc-grid-toolbar.igx-grid-toolbar         // optional
+├─ igx-grid-header-row.igx-grid-thead[role="rowgroup"]
+│  └─ div.igx-grid-thead__wrapper
+│     └─ div.igx-grid__tr[role="row"]
+│        └─ igx-display-container            // the headers in view
+│           └─ igx-grid-header-group         // one for each column in view
+│              └─ igx-grid-header[role="columnheader"]
+├─ div.igx-grid__tbody
+│  └─ div.igx-grid__tbody-content[role="rowgroup"]
+│     └─ igx-display-container               // the rows in view
+│        ├─ div                              // one for each row in view
+│        │  └─ igx-tree-grid-row.igx-grid__tr[role="row"]
+│        │     └─ igx-display-container      // the cells in view
+│        │        ├─ igx-tree-grid-cell[role="gridcell"]  // the tree cell
+│        │        │  ├─ div.igx-grid__tree-cell--padding-level-1
+│        │        │  ├─ div.igx-grid__tree-grouping-indicator
+│        │        │  └─ div.igx-grid__td-text
+│        │        └─ igx-grid-cell[role="gridcell"]
+│        └─ div                              // after the children of a row
+│           └─ igx-grid-summary-row[role="row"]  // summaries of the level
+├─ div.igx-grid__tfoot
+│  └─ div[role="rowgroup"]
+│     └─ igx-grid-summary-row[role="row"]    // when a column has summaries
+└─ div.igx-grid__footer
+   └─ igc-paginator.igx-paginator            // optional
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular">
+
+The `igx-tree-grid` element renders its header row and its body, and every visible record, at any level, as a row of the same body. The tree cell of a child row starts with an indentation element whose class names the level of the row, such as `igx-grid__tree-cell--padding-level-1`, followed by the expand indicator and the value:
+
+```text
+igx-tree-grid.igx-grid[role="treegrid"]      // aria-rowcount, aria-colcount
+├─ igx-grid-toolbar.igx-grid-toolbar         // optional
+├─ igx-grid-header-row.igx-grid-thead[role="rowgroup"]
+│  └─ div.igx-grid-thead__wrapper
+│     └─ div.igx-grid__tr[role="row"]
+│        └─ igx-display-container            // the headers in view
+│           └─ igx-grid-header-group         // one for each column in view
+│              └─ igx-grid-header[role="columnheader"]
+├─ div.igx-grid__tbody
+│  └─ div.igx-grid__tbody-content[role="rowgroup"]
+│     └─ igx-display-container               // the rows in view
+│        ├─ div                              // one for each row in view
+│        │  └─ igx-tree-grid-row.igx-grid__tr[role="row"]
+│        │     └─ igx-display-container      // the cells in view
+│        │        ├─ igx-tree-grid-cell[role="gridcell"]  // the tree cell
+│        │        │  ├─ div.igx-grid__tree-cell--padding-level-1
+│        │        │  ├─ div.igx-grid__tree-grouping-indicator
+│        │        │  └─ div.igx-grid__td-text
+│        │        └─ igx-grid-cell[role="gridcell"]
+│        └─ div                              // after the children of a row
+│           └─ igx-grid-summary-row[role="row"]  // summaries of the level
+├─ div.igx-grid__tfoot
+│  └─ div[role="rowgroup"]
+│     └─ igx-grid-summary-row[role="row"]    // when a column has summaries
+└─ div.igx-grid__footer
+   └─ igx-paginator.igx-paginator            // optional
+```
+
+</PlatformBlock>
+
+## Getting Started
 
 ### Dependencies
 
-Getting started with our {Platform} Grid library and the {Platform} Tree Grid in particular is the first step to building powerful, data-rich applications that display hierarchical information in a clear and interactive way. The {Platform} Tree Grid allows you to present parent-child data structures in a familiar tabular format, complete with features like row expansion, sorting, filtering, editing, and virtualization for high performance with large datasets.
+<PlatformBlock for="Angular">
 
-<PlatformBlock for="Blazor">
+Install {ProductName} in an existing Angular application, as the [{ProductName} Getting Started](../../general/getting-started.mdx) topic describes:
 
-To get started with the {Platform} tree grid, first you need to install the {PackageCommon} package.
-
-</PlatformBlock>
-
-<PlatformBlock for="WebComponents">
-
-To get started with the {Platform} tree grid, first you need to install the `{PackageGrids}` package.
-
-</PlatformBlock>
-
-<PlatformBlock for="React">
-
-To get started with the {Platform} tree grid, first you need to install the `{PackageCommon}` and `{PackageGrids}` packages.
-
-</PlatformBlock>
-
-
-
-<PlatformBlock for="Blazor">
-
-
-
-Please refer to these topics on adding the IgniteUI.Blazor package:
-
-- [Getting Started](../../general-getting-started.mdx)
-- [Adding Nuget Package](../../general-nuget-feed.mdx)
-
-You also need to include the following CSS link in the index.html file of your application to provide the necessary styles to the tree grid:
-
-```razor
-<link href="_content/IgniteUI.Blazor/themes/grid/light/bootstrap.css" rel="stylesheet" />
-```
-
-Afterwards, you may start implementing the control by adding the following namespaces:
-
-```razor
-@using IgniteUI.Blazor.Controls
-```
-
-
-</PlatformBlock>
-
-
-
-<PlatformBlock for="Angular, React, WebComponents">
-
-
-
-<PlatformBlock for="Angular, WebComponents">
 ```cmd
-npm install --save {PackageGrids}
+ng add igniteui-angular
 ```
-</PlatformBlock>
 
-<PlatformBlock for="React">
-```cmd
-npm install --save {PackageCommon}
-npm install --save {PackageGrids}
-```
-</PlatformBlock>
-
-<PlatformBlock for="WebComponents">
-
-You also need to include the following import to use the tree grid:
+Import the component: add the [`IGX_TREE_GRID_DIRECTIVES`](https://github.com/IgniteUI/igniteui-angular/blob/master/projects/igniteui-angular/grids/tree-grid/src/tree-grid.module.ts) token to the `imports` of your component. It holds the <ApiLink type="TreeGrid" />, the column, toolbar and paginator components, the Group By area and pipe, and the template directives; to import only the grid, use `IgxTreeGridComponent`:
 
 ```typescript
-import 'igniteui-webcomponents-grids/grids/combined';
+// home.component.ts
+
+import { Component } from '@angular/core';
+import { IGX_TREE_GRID_DIRECTIVES } from 'igniteui-angular/grids/tree-grid';
+// import { IGX_TREE_GRID_DIRECTIVES } from '@infragistics/igniteui-angular/grids/tree-grid'; for licensed package
+import { Employee } from './employee'; // the type of your records
+
+@Component({
+    selector: 'app-home',
+    template: `
+    <igx-tree-grid [data]="employees" childDataKey="Employees" [autoGenerate]="true">
+    </igx-tree-grid>
+    `,
+    imports: [IGX_TREE_GRID_DIRECTIVES]
+    /* or imports: [IgxTreeGridComponent] */
+})
+export class HomeComponent {
+    public employees: Employee[] = [];
+}
 ```
 
-The corresponding styles should also be referenced. You can choose light or dark option for one of the [themes](../../themes/overview.mdx) and based on your project configuration to import it:
+The Tree Grid uses Angular animations, so include `provideAnimations()` in the providers of the application, as [Add Components Manually](../../general/getting-started.mdx#add-components-manually-standalone) shows. Without it, the grid throws the `NG03600` error and shows no rows.
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+Install the `{PackageGrids}` package:
+
+```cmd
+npm install --save {PackageGrids}
+```
+
+Import the component:
+
+```tsx
+import { IgrTreeGrid, IgrColumn, IgrPaginator } from 'igniteui-react-grids';
+```
+
+Import a theme stylesheet (light or dark variant of any [theme](../../themes/overview.mdx)):
+
+```tsx
+import 'igniteui-react-grids/grids/themes/light/bootstrap.css';
+```
+
+The components that you place in cell templates, such as the Avatar and the Chip, come from `{PackageCommon}`; install it when you use them:
+
+```cmd
+npm install --save {PackageCommon}
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="WebComponents">
+
+Install the `{PackageGrids}` package:
+
+```cmd
+npm install --save {PackageGrids}
+```
+
+Import the component; the import registers the `igc-tree-grid` element and the elements that you place in it, such as `igc-column`, `igc-grid-toolbar` and `igc-paginator`:
+
+```typescript
+import 'igniteui-webcomponents-grids/grids/combined.js';
+```
+
+Import a theme stylesheet (light or dark variant of any [theme](../../themes/overview.mdx)):
 
 ```typescript
 import 'igniteui-webcomponents-grids/grids/themes/light/bootstrap.css';
 ```
 
-Or to link it:
+Or link it:
 
-```typescript
+```html
 <link rel='stylesheet' href='node_modules/igniteui-webcomponents-grids/grids/themes/light/bootstrap.css'>
 ```
 
-For more details on how to customize the appearance of the tree grid, you may have a look at the [styling](./overview.mdx#web-components-tree-grid-styling-configuration) section.
 </PlatformBlock>
-
-
-</PlatformBlock>
-
-
-
-<PlatformBlock for="Angular, Blazor">
-
-
-### Component Modules
 
 <PlatformBlock for="Blazor">
+
+Install the {PackageCommon} package, as the [Getting Started](../../general-getting-started.mdx) and [Adding NuGet Package](../../general-nuget-feed.mdx) topics describe.
 
 Register the {ProductName} services:
 
@@ -144,309 +248,355 @@ builder.Services.AddIgniteUIBlazor();
 
 Registering <ApiLink pkg="core" type="TreeGridModule" />, the client resource module of the <ApiLink type="TreeGrid" />, is **optional**: the component loads its resources when it first renders. Listing it in `builder.Services.AddIgniteUIBlazor(typeof(IgbTreeGridModule))` can be used to preload resources or to support elements created only on the client (see [Component Modules](../../general-getting-started.mdx#component-modules)).
 
-</PlatformBlock>
+Link the grid theme in the host page of the app (**wwwroot/index.html** in a standalone Blazor WebAssembly or Blazor Hybrid app, **Pages/_Host.cshtml** in a Blazor Server app, **Components/App.razor** in a Blazor Web App):
 
-<PlatformBlock for="Angular">
+```razor
+<link href="_content/IgniteUI.Blazor/themes/grid/light/bootstrap.css" rel="stylesheet" />
+```
 
-```typescript
-// app.module.ts
+Then add the namespace to **_Imports.razor**:
 
-import { IgxTreeGridModule } from 'igniteui-angular';
-// import { IgxTreeGridModule } from '@infragistics/igniteui-angular'; for licensed package
-
-@NgModule({
-    imports: [
-        // ...
-        IgxTreeGridModule,
-        // ...
-    ]
-})
-export class AppModule {}
+```razor
+@using IgniteUI.Blazor.Controls
 ```
 
 </PlatformBlock>
 
-</PlatformBlock>
-
+To customize the look, see [Theming](../_shared/theming.mdx).
 
 ## Usage
 
-The tree grid shares a lot of features with the grid, but it also adds the ability to display its data hierarchically.
-In order to achieve this, the tree grid provides us with a couple of ways to define the relations among our data objects - by using a [child collection](./overview.mdx#child-collection) for every data object or by using [primary and foreign keys](./overview.mdx#primary-and-foreign-keys) for every data object.
+### Basic Configuration
 
-### Tree Cells
+Bind the Tree Grid to a nested collection and point <PlatformBlock for="Angular,React,WebComponents"><ApiLink type="TreeGrid" member="childDataKey" label="childDataKey" /></PlatformBlock><PlatformBlock for="Blazor"><ApiLink type="TreeGrid" member="childDataKey" label="ChildDataKey" /></PlatformBlock> to the property that holds each record's children. The hierarchy is built from the data, and the first visible column becomes the tree column:
 
-Regardless of which option is used for building the tree grid's hierarchy (child collection or primary and foreign keys), the tree grid's rows are constructed of two types of cells:
+<PlatformBlock for="Angular">
 
-- `GridCell` - Ordinary cell that contains a value.
-- `TreeGridCell` - Tree cell that contains a value, an expand/collapse indicator and an indentation div element, which is based on the level of the cell's row. The level of a row component can be accessed through the `level` property of its inner `treeRow`.
+```html
+<igx-tree-grid [data]="employees" childDataKey="Employees" primaryKey="ID" [autoGenerate]="true">
+</igx-tree-grid>
+```
 
-<DocsAside type="info">
-Each row can have only one tree cell, but it can have multiple (or none) ordinary cells.
-</DocsAside>
+</PlatformBlock>
 
-### Initial Expansion Depth
+<PlatformBlock for="React">
 
-Initially the tree grid will expand all node levels and show them. This behavior can be configured using the <ApiLink type="TreeGrid" member="expansionDepth" label="ExpansionDepth" /> property. By default its value is **Infinity** which means all node levels will be expanded. You may control the initial expansion depth by setting this property to a numeric value. For example **0** will show only root level nodes, **1** will show root level nodes and their child nodes and so on.
+```tsx
+<IgrTreeGrid data={employees} childDataKey="Employees" primaryKey="ID" autoGenerate={true}>
+</IgrTreeGrid>
+```
 
-### Child Collection
+</PlatformBlock>
 
-When we are using the child collection option, every data object contains a child collection, that is populated with items of the same type as the parent data object. This way every record in the  tree grid will have a direct reference to any of its children. In this case the data property of our tree grid that contains the original data source will be a hierarchically defined collection.
+<PlatformBlock for="WebComponents">
 
-For this sample, let's use the following collection structure:
+```html
+<igc-tree-grid id="treeGrid" child-data-key="Employees" primary-key="ID" auto-generate="true">
+</igc-tree-grid>
+```
 
-<PlatformBlock for="Angular, WebComponents">
 ```typescript
-const EMPLOYEE_DATA = [
+import { IgcTreeGridComponent } from 'igniteui-webcomponents-grids/grids';
+
+const treeGrid = document.getElementById('treeGrid') as IgcTreeGridComponent;
+treeGrid.data = employees;
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+```razor
+<IgbTreeGrid Data="employees" ChildDataKey="Employees" PrimaryKey="ID">
+    <IgbColumn Field="Name"></IgbColumn>
+    <IgbColumn Field="JobTitle"></IgbColumn>
+    <IgbColumn Field="Age" DataType="GridColumnDataType.Number"></IgbColumn>
+</IgbTreeGrid>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular,React,WebComponents">
+
+The generated columns follow the order of the fields, so `ID` becomes the tree column here. To choose the tree column, declare the columns, as in [Column Configuration](#column-configuration).
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular,React,WebComponents"><ApiLink type="TreeGrid" member="expansionDepth" label="expansionDepth" /></PlatformBlock><PlatformBlock for="Blazor"><ApiLink type="TreeGrid" member="expansionDepth" label="ExpansionDepth" /></PlatformBlock> controls how many levels are expanded initially: by default every level is expanded, and `0` shows only the root rows.
+
+### Column Configuration
+
+Set <PlatformBlock for="Angular,React,WebComponents"><ApiLink type="TreeGrid" member="autoGenerate" label="autoGenerate" /></PlatformBlock><PlatformBlock for="Blazor"><ApiLink type="TreeGrid" member="autoGenerate" label="AutoGenerate" /></PlatformBlock> to false and declare the columns. The child collection is used only to build the hierarchy and is not declared as a column:
+
+<PlatformBlock for="Angular">
+
+```html
+<igx-tree-grid [data]="employees" childDataKey="Employees" primaryKey="ID" [autoGenerate]="false" rowSelection="multiple">
+    <igx-column field="Name" [sortable]="true" [editable]="true"></igx-column>
+    <igx-column field="JobTitle" [sortable]="true"></igx-column>
+    <igx-column field="Age" dataType="number" [hasSummary]="true"></igx-column>
+    <igx-paginator [perPage]="10"></igx-paginator>
+</igx-tree-grid>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+```tsx
+<IgrTreeGrid data={employees} childDataKey="Employees" primaryKey="ID" autoGenerate={false} rowSelection="multiple">
+    <IgrColumn field="Name" sortable={true} editable={true}></IgrColumn>
+    <IgrColumn field="JobTitle" sortable={true}></IgrColumn>
+    <IgrColumn field="Age" dataType="number" hasSummary={true}></IgrColumn>
+    <IgrPaginator perPage={10}></IgrPaginator>
+</IgrTreeGrid>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="WebComponents">
+
+```html
+<igc-tree-grid id="treeGrid" child-data-key="Employees" primary-key="ID" auto-generate="false" row-selection="multiple">
+    <igc-column field="Name" sortable="true" editable="true"></igc-column>
+    <igc-column field="JobTitle" sortable="true"></igc-column>
+    <igc-column field="Age" data-type="number" has-summary="true"></igc-column>
+    <igc-paginator per-page="10"></igc-paginator>
+</igc-tree-grid>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+```razor
+<IgbTreeGrid Data="employees" ChildDataKey="Employees" PrimaryKey="ID" AutoGenerate="false" RowSelection="GridSelectionMode.Multiple">
+    <IgbColumn Field="Name" Sortable="true" Editable="true"></IgbColumn>
+    <IgbColumn Field="JobTitle" Sortable="true"></IgbColumn>
+    <IgbColumn Field="Age" DataType="GridColumnDataType.Number" HasSummary="true"></IgbColumn>
+    <IgbPaginator PerPage="10"></IgbPaginator>
+</IgbTreeGrid>
+```
+
+</PlatformBlock>
+
+The snippet also turns on multiple row selection, sorting on the Name and JobTitle columns, cell editing on the Name column, a summary of the Age column and a paginator with 10 rows per page.
+
+Whichever column <PlatformBlock for="Angular,React,WebComponents">has a <ApiLink type="Column" member="visibleIndex" label="visibleIndex" /> of 0</PlatformBlock><PlatformBlock for="Blazor">ends up at visible index 0</PlatformBlock> after pinning, hiding or moving becomes the tree column. Header, cell and editor templates work the same way as in the Data Grid. See [Column Types](../_shared/column-types.mdx).
+
+### Data Binding
+
+The Tree Grid supports two data shapes. With a child collection, every record holds its children in a nested array of the same type:
+
+<PlatformBlock for="Angular,React,WebComponents">
+
+```typescript
+const employees = [
     {
-        Name: "Johnathan Winchester",
-        ID: 1,
-        HireDate: new Date(2008, 3, 20),
-        Age: 55,
+        ID: 1, Name: "John Winchester", JobTitle: "Development Manager", Age: 55,
         Employees: [
-            {
-                Name: "Michael Burke",
-                ID: 3,
-                HireDate: new Date(2011, 6, 3),
-                Age: 43,
-                Employees: []
-            },
-            {
-                Name: "Thomas Anderson"
-                ID: 2,
-                HireDate: new Date(2009, 6, 19),
-                Age: 29,
-                Employees: []
-            },
-            // ...
+            { ID: 3, Name: "Michael Burke", JobTitle: "Senior Software Developer", Age: 43 },
+            { ID: 2, Name: "Thomas Anderson", JobTitle: "Senior Software Developer", Age: 29 }
         ]
     },
     // ...
-]
-```
-</PlatformBlock>
-
-<PlatformBlock for="Blazor">
-
-```csharp
-public class EmployeesNestedDataItem
-{
-    public double ID { get; set; }
-    public double Age { get; set; }
-    public double Salary { get; set; }
-    public double Productivity { get; set; }
-    public string City { get; set; }
-    public string Country { get; set; }
-    public string Phone { get; set; }
-    public string HireDate { get; set; }
-    public string Name { get; set; }
-    public string Title { get; set; }
-    public List<EmployeesItem> Employees { get; set; }
-}
-public class EmployeesItem
-{
-    public double Age { get; set; }
-    public double Salary { get; set; }
-    public double Productivity { get; set; }
-    public string City { get; set; }
-    public string Country { get; set; }
-    public string Phone { get; set; }
-    public string HireDate { get; set; }
-    public double ID { get; set; }
-    public string Name { get; set; }
-    public string Title { get; set; }
-}
-```
-
-</PlatformBlock>
-
-Now let's start by importing our <ApiLink type="TreeGrid" member="data" label="Data" /> collection and binding it to our tree grid.
-
-
-<PlatformBlock for="Blazor">
-
-```razor
- <IgbTreeGrid
-    AutoGenerate="false"
-    ChildDataKey="Employees"
-    Data="EmployeesNestedData"
-    Name="treeGrid"
-    @ref="treeGrid">
-        <IgbColumn Field="Name" DataType="GridColumnDataType.String"></IgbColumn>
-        <IgbColumn Field="HireDate" DataType="GridColumnDataType.Date"></IgbColumn>
-        <IgbColumn Field="Age" DataType="GridColumnDataType.Number"> </IgbColumn>
-</IgbTreeGrid>
-```
-
-</PlatformBlock>
-
-<PlatformBlock for="WebComponents">
-
-```html
-<igc-tree-grid auto-generate="false" id="treeGrid" name="treeGrid">
-    <igc-column field="name" header="Name" data-type="string"></igc-column>
-    <igc-column field="hireDate" header="Hire Date" data-type="date"></igc-column>
-    <igc-column field="age" header="Age" data-type="number"></igc-column>
-</igc-tree-grid>
-```
-
-</PlatformBlock>
-
-<PlatformBlock for="WebComponents">
-
-```ts
-    constructor() {
-        var treeGrid = document.getElementById('treeGrid') as IgcTreeGridComponent;
-        treeGrid.childDataKey = "Employees";
-        treeGrid.data = this.employeesNestedData;
-    }
-```
-
-</PlatformBlock>
-
-In order for the tree grid to build the hierarchy, we will have to set its <ApiLink type="TreeGrid" member="childDataKey" label="ChildDataKey" /> property to the name of the child collection that is used in each of our data objects. In our case that will be the **Employees** collection.
-In addition, we can disable the automatic column generation and define them manually by matching them to the actual properties of our data objects. (The **Employees** collection will be automatically used for the hierarchy, so there is no need to include it in the columns' definitions.)
-
-We can now enable the row selection and paging features of the tree grid by using the <ApiLink type="GridBaseDirective" member="rowSelection" label="RowSelection" /> and add the <ApiLink type="Paginator" /> element.
-We can also enable the summaries, the filtering, sorting, editing, moving and resizing features for each of our columns.
-
-<PlatformBlock for="WebComponents">
-
-```html
-<igc-tree-grid auto-generate="false" id="treeGrid" child-data-key="Employees" row-selection="multiple" allow-filtering="true" moving="true">
-    <igc-column field="name" header="Name" data-type="string" sortable="true" resizable="true" has-summary="true" editable="true"></igc-column>
-    <igc-column field="hireDate" header="Hire Date" data-type="date" sortable="true" resizable="true" has-summary="true" editable="true"></igc-column>
-    <igc-column field="age" header="Age" data-type="number" sortable="true" resizable="true" has-summary="true" editable="true"></igc-column>
-    <igc-paginator></igc-paginator>
-</igc-tree-grid>
-```
-
-</PlatformBlock>
-
-<PlatformBlock for="Blazor">
-
-```razor
-<IgbTreeGrid AutoGenerate="false"
-             ChildDataKey="Employees"
-             Data="EmployeesNestedData"
-             RowSelection="GridSelectionMode.Multiple"
-             AllowFiltering=true
-             Moving=true
-            Name="treeGrid"
-            @ref="treeGrid">
-    <IgbColumn Field="Name" DataType="GridColumnDataType.String" Sortable=true Editable=true Resizable=true HasSummary=true></IgbColumn>
-    <IgbColumn Field="HireDate" DataType="GridColumnDataType.Date" Sortable=true Editable=true Resizable=true HasSummary=true></IgbColumn>
-    <IgbColumn Field="Age" DataType="GridColumnDataType.Number" Sortable=true Editable=true Resizable=true HasSummary=true> </IgbColumn>
-    <IgbPaginator></IgbPaginator>
-</IgbTreeGrid>
-```
-
-</PlatformBlock>
-
-Finally, we can enable the toolbar of our tree grid, along with the column hiding, column pinning and exporting features by using the <ApiLink type="GridToolbar" />, <ApiLink type="GridToolbarHiding" />, <ApiLink type="GridToolbarPinning" /> and <ApiLink type="GridToolbarExporter" /> respectively.
-
-<PlatformBlock for="WebComponents">
-
-```html
-<igc-tree-grid auto-generate="false" id="treeGrid" name="treeGrid" child-data-key="Employees" row-selection="multiple" allow-filtering="true" moving="true">
-    <igc-column field="name" header="Name" data-type="string" sortable="true" resizable="true" has-summary="true" editable="true"></igc-column>
-    <igc-column field="hireDate" header="Hire Date" data-type="date" sortable="true" resizable="true" editable="true"></igc-column>
-    <igc-column field="age" header="Age" data-type="number" sortable="true" resizable="true" editable="true"></igc-column>
-    <igc-paginator></igc-paginator>
-    <igc-grid-toolbar>
-        <igc-grid-toolbar-title> Employees </igc-grid-toolbar-title>
-        <igc-grid-toolbar-actions>
-            <igc-grid-toolbar-hiding> </igc-grid-toolbar-hiding>
-            <igc-grid-toolbar-pinning> </igc-grid-toolbar-pinning>
-            <igc-grid-toolbar-exporter export-csv="true" export-excel="true"> </igc-grid-toolbar-exporter>
-        </igc-grid-toolbar-actions>
-    </igc-grid-toolbar>
-</igc-tree-grid>
-```
-
-</PlatformBlock>
-
-<PlatformBlock for="Blazor">
-
-```razor
-<IgbTreeGrid AutoGenerate="false"
-             ChildDataKey="Employees"
-             Data="EmployeesNestedData"
-             RowSelection="GridSelectionMode.Multiple"
-             AllowFiltering=true
-             Moving=true
-            Name="treeGrid"
-            @ref="treeGrid">
-    <IgbColumn Field="Name" DataType="GridColumnDataType.String" Sortable=true Editable=true Resizable=true HasSummary=true></IgbColumn>
-    <IgbColumn Field="HireDate" DataType="GridColumnDataType.Date" Sortable=true Editable=true Resizable=true></IgbColumn>
-    <IgbColumn Field="Age" DataType="GridColumnDataType.Number" Sortable=true Editable=true Resizable=true > </IgbColumn>
-    <IgbPaginator></IgbPaginator>
-    <IgbGridToolbar>
-        <IgbGridToolbarTitle> Employees </IgbGridToolbarTitle>
-        <IgbGridToolbarActions>
-            <IgbGridPinningActions></IgbGridPinningActions>
-            <IgbGridToolbarHiding></IgbGridToolbarHiding>
-            <IgbGridToolbarExporter></IgbGridToolbarExporter>
-    </IgbGridToolbarActions>
-    </IgbGridToolbar>
-</IgbTreeGrid>
-```
-
-</PlatformBlock>
-
-You can see the result of the code from above at the beginning of this article in the [Tree Grid Example](./overview.mdx#example) section.
-
-### Primary and Foreign keys
-When we are using the **primary and foreign keys** option, every data object contains a primary key and a foreign key. The primary key is the unique identifier of the current data object and the foreign key is the unique identifier of its parent. In this case the `data` property of our tree grid that contains the original data source will be a flat collection.
-
-
-<PlatformBlock for="Blazor">
-
-```csharp
-public class EmployeesFlatDataItem
-{
-    public double Age { get; set; }
-    public string HireDate { get; set; }
-    public double ID { get; set; }
-    public string Name { get; set; }
-    public string Phone { get; set; }
-    public bool OnPTO { get; set; }
-    public double ParentID { get; set; }
-    public string Title { get; set; }
-}
-```
-
-</PlatformBlock>
-
-<PlatformBlock for="Angular, WebComponents">
-```typescript
-const data = [
-    { ID: 1, ParentID: -1, Name: "Casey Houston", JobTitle: "Vice President", Age: 32 },
-    { ID: 2, ParentID: 1, Name: "Gilberto Todd", JobTitle: "Director", Age: 41 },
-    { ID: 3, ParentID: 2, Name: "Tanya Bennett", JobTitle: "Director", Age: 29 },
-    { ID: 4, ParentID: 2, Name: "Jack Simon", JobTitle: "Software Developer", Age: 33 },
-    { ID: 5, ParentID: 8, Name: "Celia Martinez", JobTitle: "Senior Software Developer", Age: 44 },
-    { ID: 6, ParentID: -1, Name: "Erma Walsh", JobTitle: "CEO", Age: 52 },
-    { ID: 7, ParentID: 2, Name: "Debra Morton", JobTitle: "Associate Software Developer", Age: 35 },
-    { ID: 8, ParentID: 10, Name: "Erika Wells", JobTitle: "Software Development Team Lead", Age: 50 },
-    { ID: 9, ParentID: 8, Name: "Leslie Hansen", JobTitle: "Associate Software Developer", Age: 28 },
-    { ID: 10, ParentID: -1, Name: "Eduardo Ramirez", JobTitle: "Development Manager", Age: 53 }
 ];
 ```
+
 </PlatformBlock>
 
-In the sample data above, all records have an ID, a ParentID and some additional properties like Name, JobTitle and Age. As mentioned previously, the ID of the records must be unique as it will be our <ApiLink type="GridBaseDirective" member="primaryKey" label="PrimaryKey" />. The ParentID contains the ID of the parent node and could be set as a <ApiLink type="TreeGrid" member="foreignKey" label="ForeignKey" />. If a row has a ParentID that does not match any row in the tree grid, then that means this row is a root row.
+<PlatformBlock for="Blazor">
 
-The parent-child relation is configured using the tree grid's <ApiLink type="GridBaseDirective" member="primaryKey" label="PrimaryKey" /> and <ApiLink type="TreeGrid" member="foreignKey" label="ForeignKey" /> properties.
+```csharp
+public class Employee
+{
+    public int ID { get; set; }
+    public string Name { get; set; }
+    public string JobTitle { get; set; }
+    public int Age { get; set; }
+    public List<Employee> Employees { get; set; }
+}
 
-Here is the template of the component which demonstrates how to configure the tree grid to display the data defined in the above flat collection:
+private List<Employee> employees = new()
+{
+    new Employee
+    {
+        ID = 1, Name = "John Winchester", JobTitle = "Development Manager", Age = 55,
+        Employees = new()
+        {
+            new Employee { ID = 3, Name = "Michael Burke", JobTitle = "Senior Software Developer", Age = 43 },
+            new Employee { ID = 2, Name = "Thomas Anderson", JobTitle = "Senior Software Developer", Age = 29 }
+        }
+    },
+    // ...
+};
+```
+
+</PlatformBlock>
+
+With primary and foreign keys, the data is a flat collection: each record has a unique <PlatformBlock for="Angular,React,WebComponents"><ApiLink type="TreeGrid" member="primaryKey" label="primaryKey" /></PlatformBlock><PlatformBlock for="Blazor"><ApiLink type="TreeGrid" member="primaryKey" label="PrimaryKey" /></PlatformBlock> and a <PlatformBlock for="Angular,React,WebComponents"><ApiLink type="TreeGrid" member="foreignKey" label="foreignKey" /></PlatformBlock><PlatformBlock for="Blazor"><ApiLink type="TreeGrid" member="foreignKey" label="ForeignKey" /></PlatformBlock> that points to its parent. Records whose foreign key matches no other row are root rows:
+
+<PlatformBlock for="Angular,React,WebComponents">
+
+```typescript
+const employeesFlat = [
+    { ID: 1, ParentID: -1, Name: "John Winchester", JobTitle: "Development Manager", Age: 55 },
+    { ID: 3, ParentID: 1, Name: "Michael Burke", JobTitle: "Senior Software Developer", Age: 43 },
+    { ID: 2, ParentID: 1, Name: "Thomas Anderson", JobTitle: "Senior Software Developer", Age: 29 },
+    // ...
+];
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+```csharp
+public class FlatEmployee
+{
+    public int ID { get; set; }
+    public int ParentID { get; set; }
+    public string Name { get; set; }
+    public string JobTitle { get; set; }
+    public int Age { get; set; }
+}
+
+private List<FlatEmployee> employeesFlat = new()
+{
+    new FlatEmployee { ID = 1, ParentID = -1, Name = "John Winchester", JobTitle = "Development Manager", Age = 55 },
+    new FlatEmployee { ID = 3, ParentID = 1, Name = "Michael Burke", JobTitle = "Senior Software Developer", Age = 43 },
+    new FlatEmployee { ID = 2, ParentID = 1, Name = "Thomas Anderson", JobTitle = "Senior Software Developer", Age = 29 },
+    // ...
+};
+```
+
+</PlatformBlock>
+
+Set the keys of the grid to the names of the two fields:
+
+<PlatformBlock for="Angular">
+
+```html
+<igx-tree-grid [data]="employeesFlat" primaryKey="ID" foreignKey="ParentID">
+    <igx-column field="Name"></igx-column>
+    <igx-column field="JobTitle"></igx-column>
+    <igx-column field="Age" dataType="number"></igx-column>
+</igx-tree-grid>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+```tsx
+<IgrTreeGrid data={employeesFlat} primaryKey="ID" foreignKey="ParentID">
+    <IgrColumn field="Name"></IgrColumn>
+    <IgrColumn field="JobTitle"></IgrColumn>
+    <IgrColumn field="Age" dataType="number"></IgrColumn>
+</IgrTreeGrid>
+```
+
+</PlatformBlock>
 
 <PlatformBlock for="WebComponents">
 
 ```html
- <igc-tree-grid auto-generate="false" name="treeGrid" id="treeGrid" primary-key="ID" foreign-key="ParentID" allow-filtering="true" moving="true" row-selection="multiple">
-    <igc-column field="Name" data-type="string"></igc-column>
-    <igc-column field="JobTitle" header="Job Title"></igc-column>
+<igc-tree-grid id="treeGrid" primary-key="ID" foreign-key="ParentID">
+    <igc-column field="Name"></igc-column>
+    <igc-column field="JobTitle"></igc-column>
+    <igc-column field="Age" data-type="number"></igc-column>
+</igc-tree-grid>
+```
+
+```typescript
+import { IgcTreeGridComponent } from 'igniteui-webcomponents-grids/grids';
+
+const treeGrid = document.getElementById('treeGrid') as IgcTreeGridComponent;
+treeGrid.data = employeesFlat;
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+```razor
+<IgbTreeGrid Data="employeesFlat" PrimaryKey="ID" ForeignKey="ParentID">
+    <IgbColumn Field="Name"></IgbColumn>
+    <IgbColumn Field="JobTitle"></IgbColumn>
+    <IgbColumn Field="Age" DataType="GridColumnDataType.Number"></IgbColumn>
+</IgbTreeGrid>
+```
+
+</PlatformBlock>
+
+The following sample binds a child collection:
+
+<PlatformBlock for="Angular">
+
+<Sample lob src="/tree-grid/treegrid-childdatakey" height={850} noBorder={false} spacing="md" alt="{Platform} Tree Grid bound to a child collection of employees, with row selection, filtering, a toolbar and paging" />
+
+</PlatformBlock>
+
+<PlatformBlock for="React,WebComponents,Blazor">
+
+<Sample src="/{TreeGridSample}/overview" height={700} noBorder={false} spacing="md" alt="{Platform} Tree Grid bound to a child collection of employees, with row selection, filtering, a toolbar and paging" />
+
+</PlatformBlock>
+
+The following sample binds a flat collection with primary and foreign keys:
+
+<PlatformBlock for="Angular">
+
+<Sample lob src="/tree-grid/treegrid-primaryforeignkey" height={450} noBorder={false} spacing="md" alt="{Platform} Tree Grid bound to a flat collection of employees through primary and foreign keys, with row selection and filtering" />
+
+</PlatformBlock>
+
+<PlatformBlock for="React,WebComponents,Blazor">
+
+<Sample src="/{TreeGridSample}/using-primary-foreign-keys" height={700} noBorder={false} spacing="md" alt="{Platform} Tree Grid bound to a flat collection of employees through primary and foreign keys, with row selection and filtering" />
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular,WebComponents">
+
+To load the child rows of a record only when it expands, see [Load on Demand](./load-on-demand.mdx).
+
+</PlatformBlock>
+
+### Expand and Collapse
+
+Rows expand and collapse through the indicator in the tree cell or through the API (<PlatformBlock for="Angular,React,WebComponents"><ApiLink type="TreeGrid" member="expandRow" label="expandRow" />, <ApiLink type="TreeGrid" member="collapseRow" label="collapseRow" />, <ApiLink type="TreeGrid" member="toggleRow" label="toggleRow" />, <ApiLink type="TreeGrid" member="expandAll" label="expandAll" />, <ApiLink type="TreeGrid" member="collapseAll" label="collapseAll" /></PlatformBlock><PlatformBlock for="Blazor"><ApiLink type="TreeGrid" member="expandRow" label="ExpandRow" />, <ApiLink type="TreeGrid" member="collapseRow" label="CollapseRow" />, <ApiLink type="TreeGrid" member="toggleRow" label="ToggleRow" />, <ApiLink type="TreeGrid" member="expandAll" label="ExpandAll" />, <ApiLink type="TreeGrid" member="collapseAll" label="CollapseAll" /></PlatformBlock>). Set <PlatformBlock for="Angular,React,WebComponents"><ApiLink type="TreeGrid" member="expansionDepth" label="expansionDepth" /></PlatformBlock><PlatformBlock for="Blazor"><ApiLink type="TreeGrid" member="expansionDepth" label="ExpansionDepth" /></PlatformBlock> to control the initial state, for example to `0` to show only the root rows:
+
+<PlatformBlock for="Angular">
+
+```html
+<igx-tree-grid [data]="employees" childDataKey="Employees" [expansionDepth]="0">
+    <igx-column field="Name"></igx-column>
+    <igx-column field="JobTitle"></igx-column>
+    <igx-column field="Age" dataType="number"></igx-column>
+</igx-tree-grid>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+```tsx
+<IgrTreeGrid data={employees} childDataKey="Employees" expansionDepth={0}>
+    <IgrColumn field="Name"></IgrColumn>
+    <IgrColumn field="JobTitle"></IgrColumn>
+    <IgrColumn field="Age" dataType="number"></IgrColumn>
+</IgrTreeGrid>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="WebComponents">
+
+```html
+<igc-tree-grid id="treeGrid" child-data-key="Employees" expansion-depth="0">
+    <igc-column field="Name"></igc-column>
+    <igc-column field="JobTitle"></igc-column>
     <igc-column field="Age" data-type="number"></igc-column>
 </igc-tree-grid>
 ```
@@ -456,28 +606,390 @@ Here is the template of the component which demonstrates how to configure the tr
 <PlatformBlock for="Blazor">
 
 ```razor
-<IgbTreeGrid AutoGenerate="false"
-             PrimaryKey="ID"
-             ForeignKey="ParentID"
-             Data="EmployeesFlatDataItem"
-             Name="treeGrid">
-    <IgbColumn Field="Name" DataType="GridColumnDataType.String"></IgbColumn>
-    <IgbColumn Field="JobTitle" DataType="GridColumnDataType.String"></IgbColumn>
+<IgbTreeGrid Data="employees" ChildDataKey="Employees" ExpansionDepth="0">
+    <IgbColumn Field="Name"></IgbColumn>
+    <IgbColumn Field="JobTitle"></IgbColumn>
     <IgbColumn Field="Age" DataType="GridColumnDataType.Number"></IgbColumn>
 </IgbTreeGrid>
 ```
 
 </PlatformBlock>
 
-In addition we will enable the row selection feature of the tree grid by using the rowSelection property and also the filtering, sorting, editing, moving and resizing features for each of our columns.
+Sorting, filtering and paging keep the hierarchy: rows are sorted within their own level, and the parents of filtered rows stay visible.
+
+<PlatformBlock for="Angular">
+
+### Performance (Experimental)
+
+In an application that uses the zone.js-based change detection, the <ApiLink type="TreeGrid" /> works with the event coalescing of Angular, which improves the responsiveness of interactions by roughly **20%**. Enable it by setting the `eventCoalescing` and `runCoalescing` options of `provideZoneChangeDetection` to `true` in the providers of the application:
+
+```typescript
+// app.config.ts
+
+import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
+import { provideAnimations } from '@angular/platform-browser/animations';
+
+export const appConfig: ApplicationConfig = {
+    providers: [
+        provideAnimations(),
+        provideZoneChangeDetection({ eventCoalescing: true, runCoalescing: true })
+    ]
+};
+```
+
+Zoneless applications, the default from Angular 21, don't need it: their change detection already combines the changes into one pass. In an NgModule-based application, pass `provideZoneChangeDetection()` with the same options in the `applicationProviders` option of `bootstrapModule()`.
+
+<DocsAside type="info">
+Event coalescing is experimental for the `IgxTreeGridComponent` and can cause unexpected behavior in the grid; if it does, report it on [GitHub]({GithubLink}/discussions). It applies to the whole application, so it can also affect parts that don't use the grid.
+</DocsAside>
+
+</PlatformBlock>
+
+### Do/Don't
+
+Use the Tree Grid when records are the parents of other records of the same kind, such as employees and the people who report to them, so that every level fills the same columns. When no record is the parent of another, use the [Data Grid](../data-grid.mdx), and when each level holds a different kind of record with its own fields, such as artists and their albums, use the [Hierarchical Grid](../hierarchical-grid/overview.mdx).
+
+<DoDont
+  doSrc={treeGridDoRecordKind}
+  doAlt="Tree Grid of employees in which John Winchester is expanded to show the two people who report to him, Ana Sanders is collapsed, and every row fills the Name, Job Title and Age columns"
+  dontSrc={treeGridDoNotRecordKind}
+  dontAlt="Tree Grid of artists and albums in which Miles Davis is expanded to show the albums Kind of Blue and Sketches of Spain, John Coltrane is collapsed, the artist rows leave the Year column empty and the album rows leave the Instrument column empty"
+>
+<Fragment slot="do">
+
+Use the Tree Grid for records that contain records of the same kind, so that every row fills the same columns.
+
+</Fragment>
+<Fragment slot="dont">
+
+Avoid the Tree Grid for records whose children have other fields, such as artists and their albums: every row leaves a column empty.
+
+</Fragment>
+</DoDont>
+
+## Features
+
+Most Data Grid features are available in the Tree Grid; the note says where the hierarchy changes the behavior.
+
+| Feature | What it does | Note |
+| --- | --- | --- |
+| [Sorting](../_shared/sorting.mdx) | Single and multi-column sorting, custom strategies. | Rows sort within their level |
+| [Filtering](../_shared/filtering.mdx) | Quick filter row, [Advanced](../_shared/advanced-filtering.mdx) and <PlatformBlock for="Angular,WebComponents,Blazor">[Excel-style filtering](../_shared/excel-style-filtering.mdx)</PlatformBlock><PlatformBlock for="React">Excel-style filtering</PlatformBlock>. | Parents of matching rows stay visible |
+| <PlatformBlock for="Angular">[Group By](./groupby.mdx)</PlatformBlock><PlatformBlock for="React,WebComponents,Blazor">Group By</PlatformBlock> | <PlatformBlock for="Angular">Groups flat records by column values under generated parent rows, with aggregated values.</PlatformBlock><PlatformBlock for="React,WebComponents,Blazor">—</PlatformBlock> | <PlatformBlock for="Angular">Through the `treeGridGrouping` pipe and the group-by area</PlatformBlock><PlatformBlock for="React,WebComponents,Blazor">Not supported</PlatformBlock> |
+| [Summaries](../_shared/summaries.mdx) | Per-column footer summaries. | Child summaries per expanded level |
+| [Search](../_shared/search.mdx) | Grid-level text search with highlighting. | Searches all levels |
+| [Paging](../_shared/paging.mdx) | Built-in paginator, <PlatformBlock for="Angular">[remote paging](../_shared/remote-data-operations.mdx#remote-paging)</PlatformBlock><PlatformBlock for="React,WebComponents,Blazor">remote paging</PlatformBlock>. | Pages the flattened rows |
+| [Editing](../_shared/editing.mdx) | [Cell editing](../_shared/cell-editing.mdx), [row editing](../_shared/row-editing.mdx), [row adding](../_shared/row-adding.mdx), <PlatformBlock for="Angular">[validation](../_shared/validation.mdx)</PlatformBlock><PlatformBlock for="React,WebComponents,Blazor">validation</PlatformBlock>, CRUD API. | Add a child row to any parent |
+| [Selection](../_shared/selection.mdx) | [Row](../_shared/row-selection.mdx), [cell](../_shared/cell-selection.mdx) and [column](../_shared/column-selection.mdx) selection. | Cascade mode selects a row with its children |
+| Columns | [Hiding](../_shared/column-hiding.mdx), <PlatformBlock for="Angular,WebComponents,Blazor">[moving](../_shared/column-moving.mdx)</PlatformBlock><PlatformBlock for="React">moving</PlatformBlock>, [pinning](../_shared/column-pinning.mdx), [resizing](../_shared/column-resizing.mdx), [column types](../_shared/column-types.mdx), [multi-column headers](../_shared/multi-column-headers.mdx). | Visible index 0 is always the tree column |
+| Rows | [Row pinning](../_shared/row-pinning.mdx), [row dragging](../_shared/row-drag.mdx), [row actions](../_shared/row-actions.mdx), [cell merging](../_shared/cell-merging.mdx). | |
+| [Export](../_shared/export-excel.mdx) | Export to Excel, CSV and PDF; copy to [clipboard](../_shared/clipboard-interactions.mdx). | Excel keeps hierarchy and expand state, CSV is flat |
+| <PlatformBlock for="Angular,WebComponents,Blazor">[Keyboard Navigation](../_shared/keyboard-navigation.mdx)</PlatformBlock><PlatformBlock for="React">Keyboard Navigation</PlatformBlock> | Excel-like navigation across header and body. | <kbd>Alt</kbd> + arrow keys collapse and expand the row |
+| [State Persistence](../_shared/state-persistence.mdx) | Save and restore sorting, filtering, paging, selection and column state. | |
+| [Toolbar](../_shared/toolbar.mdx) | Title, column hiding/pinning, advanced filtering and export. | |
+| [Virtualization](../_shared/virtualization.mdx) | Row and column virtualization. | |
+| [Theming](../_shared/theming.mdx) | Full theme from three colors, or fine-tuned CSS properties. | |
+
+## Properties
+
+The {Platform} Tree Grid exposes the following properties for the hierarchy. The other properties of the grid and the properties of its columns, such as sizing, filtering, selection and editing, are the same as in the [Data Grid](../data-grid.mdx). See the [API References](#api-references) for the complete list.
+
+<PlatformBlock for="React,WebComponents">
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| <ApiLink type="TreeGrid" member="data" label="data" /> | `any[]` | — | The records of the grid: with `childDataKey`, the root records, which hold their child records; with `foreignKey`, all records in one flat array. |
+| <ApiLink type="TreeGrid" member="childDataKey" label="childDataKey" /> | `string` | — | The property of each record that holds its child records. When it is set, the grid reads child collections and ignores `foreignKey`. |
+| <ApiLink type="TreeGrid" member="primaryKey" label="primaryKey" /> | `string` | — | The field whose value identifies each record. Flat data needs it to build the hierarchy, and row editing and the methods that update and delete rows need it. |
+| <ApiLink type="TreeGrid" member="foreignKey" label="foreignKey" /> | `string` | — | The field of a flat record that holds the primary key of its parent record. |
+| <ApiLink type="TreeGrid" member="expansionDepth" label="expansionDepth" /> | `number` | `Infinity` | The number of levels that are expanded when the grid loads; `0` shows only the root rows. |
+| <ApiLink type="TreeGrid" member="expansionStates" label="expansionStates" /> | `Map<any, boolean>` | empty | The expanded state of rows, by row ID. A row in the map ignores `expansionDepth`. |
+| <ApiLink type="TreeGrid" member="loadChildrenOnDemand" label="loadChildrenOnDemand" /> | `(parentID: any, done: (children: any[]) => void) => void` | — | The function that loads the child records of a row when the row is expanded for the first time. |
+| <ApiLink type="TreeGrid" member="hasChildrenKey" label="hasChildrenKey" /> | `string` | — | With load on demand, the boolean field that says whether a record has child records, so that only those rows show an expand indicator. |
+| <ApiLink type="TreeGrid" member="cascadeOnDelete" label="cascadeOnDelete" /> | `boolean` | `true` | With flat data, whether deleting a record also deletes its child records. A child collection is always deleted with its parent. |
+| <ApiLink type="TreeGrid" member="rowSelection" label="rowSelection" /> | `GridSelectionMode` | `none` | The row selection mode. `multipleCascade` selects and deselects a row together with all its child rows. |
+
+</PlatformBlock>
+
+<PlatformBlock for="WebComponents">
+
+In HTML, set the properties through their kebab-case attributes, such as `child-data-key`, `primary-key`, `foreign-key` and `expansion-depth`. Set the `data`, `expansionStates` and `loadChildrenOnDemand` properties in code.
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| <ApiLink type="TreeGrid" member="Data" label="Data" /> | `object` | — | The records of the grid: with `ChildDataKey`, the root records, which hold their child records; with `ForeignKey`, all records in one flat collection. |
+| <ApiLink type="TreeGrid" member="ChildDataKey" label="ChildDataKey" /> | `string` | — | The property of each record that holds its child records. When it is set, the grid reads child collections and ignores `ForeignKey`. |
+| <ApiLink type="TreeGrid" member="PrimaryKey" label="PrimaryKey" /> | `string` | — | The field whose value identifies each record. Flat data needs it to build the hierarchy, and row editing and the methods that update and delete rows need it. |
+| <ApiLink type="TreeGrid" member="ForeignKey" label="ForeignKey" /> | `string` | — | The field of a flat record that holds the primary key of its parent record. |
+| <ApiLink type="TreeGrid" member="ExpansionDepth" label="ExpansionDepth" /> | `double` | All levels | The number of levels that are expanded when the grid loads; `0` shows only the root rows. |
+| <ApiLink type="TreeGrid" member="CascadeOnDelete" label="CascadeOnDelete" /> | `bool` | `true` | With flat data, whether deleting a record also deletes its child records. A child collection is always deleted with its parent. |
+| <ApiLink type="TreeGrid" member="RowSelection" label="RowSelection" /> | `GridSelectionMode` | `None` | The row selection mode. `MultipleCascade` selects and deselects a row together with all its child rows. |
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular">
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| <ApiLink type="TreeGrid" member="data" label="data" /> | `any[] \| null` | — | The records of the grid: with `childDataKey`, the root records, which hold their child records; with `foreignKey`, all records in one flat array. |
+| <ApiLink type="TreeGrid" member="childDataKey" label="childDataKey" /> | `string` | — | The property of each record that holds its child records. When it is set, the grid reads child collections and ignores `foreignKey`. |
+| <ApiLink type="TreeGrid" member="primaryKey" label="primaryKey" /> | `string` | — | The field whose value identifies each record. Flat data needs it to build the hierarchy, and row editing and the methods that update and delete rows need it. |
+| <ApiLink type="TreeGrid" member="foreignKey" label="foreignKey" /> | `string` | — | The field of a flat record that holds the primary key of its parent record. |
+| <ApiLink type="TreeGrid" member="expansionDepth" label="expansionDepth" /> | `number` | `Infinity` | The number of levels that are expanded when the grid loads; `0` shows only the root rows. |
+| <ApiLink type="TreeGrid" member="expansionStates" label="expansionStates" /> | `Map<any, boolean>` | empty | The expanded state of rows, by row ID. A row in the map ignores `expansionDepth`. |
+| <ApiLink type="TreeGrid" member="loadChildrenOnDemand" label="loadChildrenOnDemand" /> | `(parentID: any, done: (children: any[]) => void) => void` | — | The function that loads the child records of a row when the row is expanded for the first time. |
+| <ApiLink type="TreeGrid" member="hasChildrenKey" label="hasChildrenKey" /> | `string` | — | With load on demand, the boolean field that says whether a record has child records, so that only those rows show an expand indicator. |
+| <ApiLink type="TreeGrid" member="cascadeOnDelete" label="cascadeOnDelete" /> | `boolean` | `true` | With flat data, whether deleting a record also deletes its child records. A child collection is always deleted with its parent. |
+| <ApiLink type="TreeGrid" member="rowSelection" label="rowSelection" /> | `GridSelectionMode` | `none` | The row selection mode. `multipleCascade` selects and deselects a row together with all its child rows. |
+
+</PlatformBlock>
+
+## Styling
+
+Besides the predefined themes, you can restyle the Tree Grid by setting its CSS properties. Give the grid a class:
+
+<PlatformBlock for="Angular">
+
+```html
+<igx-tree-grid class="grid"></igx-tree-grid>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+```tsx
+<IgrTreeGrid className="grid"></IgrTreeGrid>
+```
+
+</PlatformBlock>
 
 <PlatformBlock for="WebComponents">
 
 ```html
- <igc-tree-grid auto-generate="false" name="treeGrid" id="treeGrid" primary-key="ID" foreign-key="ParentID" allow-filtering="true" moving="true" row-selection="multiple">
-    <igc-column field="Name" data-type="string" sortable="true" editable="true" resizable="true"> </igc-column>
-    <igc-column field="JobTitle" header="Job Title" data-type="string" sortable="true" editable="true" resizable="true"> </igc-column>
-    <igc-column field="Age" data-type="number" sortable="true" editable="true" resizable="true"> </igc-column>
+<igc-tree-grid class="grid"></igc-tree-grid>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+```razor
+<IgbTreeGrid Class="grid"></IgbTreeGrid>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular,React,WebComponents">
+
+Then set the properties on that class:
+
+```css
+.grid {
+    --header-background: #494949;
+    --header-text-color: #FFF;
+}
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+The class goes to an element that wraps the grid, so set the global names of the properties, with the `--ig-grid-` prefix, on that class:
+
+```css
+.grid {
+    --ig-grid-header-background: #494949;
+    --ig-grid-header-text-color: #FFF;
+}
+```
+
+</PlatformBlock>
+
+To build a complete theme from a few colors, see [Theming](../_shared/theming.mdx).
+
+<PlatformBlock for="Angular,React,WebComponents">
+
+These variables change the most visible parts of the Tree Grid. The grid declares them on its own element, so set them on its class, as above. To change every grid of the page, set their global names, with the `--ig-grid-` prefix, such as `--ig-grid-header-background`:
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+These variables change the most visible parts of the Tree Grid. Set their global names, with the `--ig-grid-` prefix, on the class, as above, or on `:root` to change every grid of the page:
+
+</PlatformBlock>
+
+| Variable | What it changes |
+| --- | --- |
+| `--header-background` | The background of the header row. |
+| `--header-text-color` | The text color of the column headers. |
+| `--header-border-color` | The color of the header borders. |
+| `--content-background` | The background of the body. |
+| `--content-text-color` | The text color of the cells. |
+| `--row-odd-background` | The background of the odd rows. |
+| `--row-even-background` | The background of the even rows. |
+| `--row-hover-background` | The background of the row under the pointer. |
+| `--row-selected-background` | The background of a selected row. |
+| `--cell-selected-background` | The background of a selected cell. |
+| `--row-border-color` | The color of the border below each row. |
+| `--grid-border-color` | The color of the border around the grid. The Indigo theme doesn't draw this border.<PlatformBlock for="Blazor"> Before version 26.2, only the Fluent theme draws it.</PlatformBlock> |
+| `--expand-icon-color` | The color of the row expand indicators. |
+| `--expand-icon-hover-color` | The color of an expand indicator under the pointer. |
+| `--tree-filtered-text-color` | The text color of the parent rows that stay visible during filtering only because a child row matches. |
+
+<PlatformBlock for="React,WebComponents,Blazor">
+
+The following sample sets more of these properties, by their global names, such as `--ig-grid-expand-icon-color` and `--ig-grid-row-hover-background`:
+
+<Sample src="/{TreeGridSample}/overview-styling" height={700} noBackground={false} noBorder={false} spacing="md" alt="{Platform} Tree Grid with a dark header, yellow expand indicators and a yellow row hover background" />
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular">
+
+### Sass Theming
+
+The recommended way to style the Tree Grid is the <ApiLink kind="sass" module="themes" type="function-grid-theme" label="grid-theme" code={true} /> function of the [{ProductName} theme library](../../themes/sass/component-themes.mdx), with three colors: `background`, `foreground` and `accent-color`. There is no separate Sass theme function for the Tree Grid. All parts of the grid and its nested components, such as buttons, icons, inputs, drop-downs, checkboxes, scrollbars and chips, derive their colors from these three values:
+
+```scss
+@use "igniteui-angular/theming" as *;
+
+$custom-grid: grid-theme(
+  $background: #292826,
+  $foreground: #eeece1,
+  $accent-color: #ffcd0f
+);
+
+:host {
+  @include tokens($custom-grid);
+}
+```
+
+In the style file of a component, the `:host` selector and Angular's [ViewEncapsulation](https://angular.io/api/core/Component#encapsulation) apply the theme to the grids of that component only. To apply it to every Tree Grid of the application, include it in the global styles file under the `igx-tree-grid` selector.
+
+Instead of hard-coded colors, you can use the <ApiLink kind="sass" module="palettes" type="function-palette" label="palette" code={true} /> and <ApiLink kind="sass" module="palettes" type="function-color" label="color" code={true} /> functions; see the [Palettes](../../themes/sass/palettes.mdx) topic. The <ApiLink kind="sass" module="themes" type="function-grid-theme" label="grid-theme" code={true} /> function has more parameters for more specific changes.
+
+<Sample src="/tree-grid/treegrid-style" height={710} noBackground={false} noBorder={false} spacing="md" alt="Angular Tree Grid styled with a custom grid theme" />
+
+</PlatformBlock>
+
+## Accessibility
+
+The {Platform} Tree Grid can be operated with the keyboard and exposes its structure and the expanded state of its rows to assistive technology through ARIA roles and attributes.
+
+### Keyboard Interaction
+
+The grid element, the header row, the body and the summary row are separate tab stops. Inside the header row, the body and the summary row, the arrow keys move the active cell. The following keys work while the body has the focus, and the actions that name a column header also work while the header row has the focus:
+
+| Key | Action |
+| --- | --- |
+| <kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd> | Outside edit mode, the Tree Grid doesn't handle these keys, so they move the focus to the next or the previous tab stop. While a cell is in edit mode, they move to the next or the previous editable cell. While a row is in edit mode, they move through the editable cells of the row and its Cancel and Done buttons. |
+| <kbd>Arrow Up</kbd> / <kbd>Arrow Down</kbd> | Move the active cell one row up or down, through the parent and the child rows in the order in which they are shown. |
+| <kbd>Arrow Left</kbd> / <kbd>Arrow Right</kbd> | Move the active cell, or the active column header, one column to the left or to the right. |
+| <kbd>Home</kbd> / <kbd>End</kbd> | Move to the first or the last cell of the row. On the header row, move to the first or the last column header. |
+| <kbd>Ctrl</kbd> + <kbd>Home</kbd> / <kbd>Ctrl</kbd> + <kbd>End</kbd> | Move to the first cell of the first row, or to the last cell of the last row. On the header row, move to the first or the last column header. |
+| <kbd>Ctrl</kbd> + <kbd>Arrow Up</kbd> / <kbd>Ctrl</kbd> + <kbd>Arrow Down</kbd> | In the body, move to the first or the last row in the column. On the header of a sortable column, sort the column in ascending or descending order, or clear the sorting when the column is already sorted in that order. |
+| <kbd>Page Up</kbd> / <kbd>Page Down</kbd> | Scroll the body one page up or down. |
+| <kbd>Enter</kbd> / <kbd>F2</kbd> | Enter edit mode in an editable cell. |
+| <kbd>Esc</kbd> | Exit edit mode and discard the change. |
+| <kbd>Space</kbd> | In the body, select or deselect the row when row selection is on. On a column header, select or deselect the column when column selection is on. |
+| <kbd>Alt</kbd> + <kbd>Arrow Left</kbd> / <kbd>Alt</kbd> + <kbd>Arrow Up</kbd> | In the body, collapse the row, which hides its child rows. On the header of a collapsible column group, collapse the group. |
+| <kbd>Alt</kbd> + <kbd>Arrow Right</kbd> / <kbd>Alt</kbd> + <kbd>Arrow Down</kbd> | In the body, expand the row, which shows its child rows. On the header of a collapsible column group, expand the group. |
+| <kbd>Alt</kbd> + <kbd>+</kbd> / <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>+</kbd> | When row editing is on, start adding a row after the active row, or, with <kbd>Shift</kbd>, a child row of the active row. Where <kbd>+</kbd> needs <kbd>Shift</kbd>, as on a US keyboard, press <kbd>Alt</kbd> + <kbd>=</kbd> to add a row. |
+
+<PlatformBlock for="Angular,WebComponents,Blazor">
+
+For the complete list of keys and for custom keyboard handling, see the [Keyboard Navigation](../_shared/keyboard-navigation.mdx) topic.
+
+</PlatformBlock>
+
+### Screen Readers / ARIA
+
+The {Platform} Tree Grid renders the following roles and attributes:
+
+| Element | Role | Attributes |
+| --- | --- | --- |
+| <PlatformBlock for="Angular">`igx-tree-grid`</PlatformBlock><PlatformBlock for="React,WebComponents,Blazor">`igc-tree-grid`</PlatformBlock> | `treegrid` | `aria-rowcount` and `aria-colcount` |
+| `igx-grid-header-row` | `rowgroup` | `aria-activedescendant` that points to the active column header |
+| `div.igx-grid__tr` in the header row | `row` | `aria-rowindex="1"` |
+| `igx-grid-header` | `columnheader` | `aria-sort` (`ascending` or `descending`) when the column is sorted, `aria-selected`, `aria-colindex` and `aria-rowindex` |
+| `div.igx-grid__tbody-content` | `rowgroup` | `aria-activedescendant` that points to the active cell |
+| `igx-tree-grid-row` | `row` | `aria-expanded` (`true` or `false`) on the rows that have child rows, `aria-selected` and `aria-disabled` |
+| `igx-tree-grid-cell` and `igx-grid-cell` | `gridcell` | `aria-rowindex`, `aria-colindex`, `aria-selected`, `aria-readonly` when the cell can't be edited, and `aria-invalid` and `aria-describedby` when the value fails validation |
+| `div.igx-grid__tree-grouping-indicator` | none | The icon of the expand indicator has `aria-hidden="true"`. |
+| `igx-grid-summary-row` | `row` | The summary cells have the `cell` role. |
+| `igx-page-nav` in the paginator | `navigation` | The page buttons have accessible names, such as "Next page". |
+
+The {Platform} Tree Grid also behaves as follows for assistive technology:
+
+- All levels are rows of one `treegrid`; the level of a row shows only as the indentation of its tree cell.
+- The focus stays on the header row or on the body while the active cell moves, and `aria-activedescendant` points to the active column header or cell.
+- Only the rows and the columns in view are in the DOM. `aria-rowindex` and `aria-colindex` give each rendered cell its position.
+
+### Accessibility Compliance
+
+The [Accessibility Compliance](../../interactivity/accessibility-compliance.mdx) topic lists the standards that {ProductName} targets, WCAG 2.1 Level AA among them, and records what the Tree Grid documentation covers. It is a support summary, not a formal conformance statement.
+
+| Criterion | How the component complies |
+| --- | --- |
+| [1.3.1 Info and Relationships](https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships) | The `treegrid`, `rowgroup`, `row`, `columnheader` and `gridcell` roles expose the structure of the grid, and `aria-rowindex` and `aria-colindex` give the position of each cell. |
+| [2.1.1 Keyboard](https://www.w3.org/WAI/WCAG21/Understanding/keyboard) | The arrow keys, Home and End move through the cells of all levels, Page Up and Page Down scroll the body, Alt with the arrow keys expands and collapses rows, Enter and F2 start editing, Space selects rows, and Ctrl + Arrow Up and Ctrl + Arrow Down sort from a column header. |
+| [2.1.2 No Keyboard Trap](https://www.w3.org/WAI/WCAG21/Understanding/no-keyboard-trap) | Outside edit mode, the Tree Grid doesn't handle the Tab key, so Tab and Shift + Tab move the focus out of the header row and the body. |
+| [2.4.3 Focus Order](https://www.w3.org/WAI/WCAG21/Understanding/focus-order) | The grid element, the header row, the body and the summary row are separate tab stops, in their visual order. |
+| [2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG21/Understanding/focus-visible) | The active cell and the active column header show a border in the `--cell-active-border-color` color. |
+| [4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG21/Understanding/name-role-value) | Rows expose their expanded state through `aria-expanded`, cells expose the `gridcell` role and their selected and read-only states through `aria-selected` and `aria-readonly`, and column headers expose the sort direction through `aria-sort`. |
+
+Known exceptions:
+
+- The rows don't expose their level, as [1.3.1 Info and Relationships](https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships) asks: they have no `aria-level`, so assistive technology can't announce how deep a row is.
+- The expand indicators have no role or accessible name, as [4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG21/Understanding/name-role-value) asks. Keyboard users expand and collapse rows with <kbd>Alt</kbd> and the arrow keys.
+- With primary and foreign keys, and with child collections that are empty arrays, the rows without child rows also have `aria-expanded="false"`, so screen readers announce them as collapsed.
+- The `aria-rowcount` of the grid is calculated when the grid first renders and isn't updated when rows expand or collapse or when the data changes, so screen readers can announce a wrong number of rows. <PlatformBlock for="Angular">When the data arrives after the first render, it stays `1`.</PlatformBlock><PlatformBlock for="WebComponents">In the {Platform} Tree Grid, it stays `1`.</PlatformBlock><PlatformBlock for="React,Blazor">The data that you bind reaches the grid only after its first render, so it stays `1`.</PlatformBlock>
+- The grid element is a tab stop that shows no focus indicator, and so is the summary row when no column has summaries, as [2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG21/Understanding/focus-visible) asks.
+- When the body has a vertical scrollbar, browsers such as Chrome make the scrollbar one more tab stop, between the body and the summary row, and when the columns overflow, they make the horizontal scrollbar one more, after the summary row. Neither scrollbar has a role or an accessible name, as [4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG21/Understanding/name-role-value) asks.
+
+Your responsibilities:
+
+- Give the Tree Grid an accessible name, for example with `aria-label` or `aria-labelledby` on the grid element. The grid doesn't set one.
+- Give icons and icon-only buttons that you place in cell and header templates an accessible name.
+- Test the focusable elements that you place in cell templates with the keyboard. The grid handles the arrow keys, Enter, F2, Esc and Space on the body, so these elements may need to handle the keys that they use.
+- When you override the theme colors, keep a contrast ratio of at least 4.5:1 for the text of the headers and the cells, as [1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum) requires, and keep the border of the active cell visible. See [Styling](#styling).
+
+## Troubleshooting
+
+These questions cover common problems when you set up the {Platform} Tree Grid.
+
+Why are all my records shown as root rows?
+
+With flat data, the {Platform} Tree Grid builds the hierarchy from two keys: <PlatformBlock for="Angular,React,WebComponents"><ApiLink type="TreeGrid" member="primaryKey" label="primaryKey" /></PlatformBlock><PlatformBlock for="Blazor"><ApiLink type="TreeGrid" member="primaryKey" label="PrimaryKey" /></PlatformBlock> names the field with the unique ID of each record, and <PlatformBlock for="Angular,React,WebComponents"><ApiLink type="TreeGrid" member="foreignKey" label="foreignKey" /></PlatformBlock><PlatformBlock for="Blazor"><ApiLink type="TreeGrid" member="foreignKey" label="ForeignKey" /></PlatformBlock> names the field with the ID of its parent. A record whose parent ID matches no row in the grid becomes a root row, so check that both keys point to the right fields, as in [Data Binding](#data-binding), and that the IDs have the same type: a parent ID of `"3"` doesn't match the ID `3`. Also check that <PlatformBlock for="Angular,React,WebComponents"><ApiLink type="TreeGrid" member="childDataKey" label="childDataKey" /></PlatformBlock><PlatformBlock for="Blazor"><ApiLink type="TreeGrid" member="childDataKey" label="ChildDataKey" /></PlatformBlock> isn't set: with it, the grid reads child collections and ignores the foreign key.
+
+<PlatformBlock for="Angular">
+
+```html
+<igx-tree-grid [data]="employeesFlat" primaryKey="ID" foreignKey="ParentID" [autoGenerate]="true">
+</igx-tree-grid>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+```tsx
+<IgrTreeGrid data={employeesFlat} primaryKey="ID" foreignKey="ParentID" autoGenerate={true}>
+</IgrTreeGrid>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="WebComponents">
+
+```html
+<igc-tree-grid id="treeGrid" primary-key="ID" foreign-key="ParentID" auto-generate="true">
 </igc-tree-grid>
 ```
 
@@ -486,91 +998,172 @@ In addition we will enable the row selection feature of the tree grid by using t
 <PlatformBlock for="Blazor">
 
 ```razor
-<IgbTreeGrid AutoGenerate="false"
-             PrimaryKey="ID"
-             ForeignKey="ParentID"
-             Data="EmployeesFlatDataItem"
-             RowSelection="GridSelectionMode.Multiple"
-             AllowFiltering=true
-             Moving=true
-             Name="treeGrid"
-             @ref="treeGrid">
-    <IgbColumn Field="Name" DataType="GridColumnDataType.String" Sortable=true Editable=true Resizable=true></IgbColumn>
-    <IgbColumn Field="JobTitle" DataType="GridColumnDataType.String" Sortable=true Editable=true Resizable=true></IgbColumn>
-    <IgbColumn Field="Age" DataType="GridColumnDataType.Number" Sortable=true Editable=true Resizable=true> </IgbColumn>
+<IgbTreeGrid Data="employeesFlat" PrimaryKey="ID" ForeignKey="ParentID">
+    <IgbColumn Field="Name"></IgbColumn>
+    <IgbColumn Field="JobTitle"></IgbColumn>
+    <IgbColumn Field="Age" DataType="GridColumnDataType.Number"></IgbColumn>
 </IgbTreeGrid>
 ```
 
 </PlatformBlock>
 
-And here is the final result:
+Why are all rows expanded when the grid loads?
 
-<Sample src="/{TreeGridSample}/using-primary-foreign-keys" height={700} alt="{Platform} Tree using Primary and Foreign keys example" />
+By default, <PlatformBlock for="Angular,React,WebComponents"><ApiLink type="TreeGrid" member="expansionDepth" label="expansionDepth" /></PlatformBlock><PlatformBlock for="Blazor"><ApiLink type="TreeGrid" member="expansionDepth" label="ExpansionDepth" /></PlatformBlock> expands every level. Set it to 0 to show only the root rows, to 1 to show the root rows and their children, and so on, as in [Expand and Collapse](#expand-and-collapse).
 
+<PlatformBlock for="Angular">
 
-## Persistence and Integration
+```html
+<igx-tree-grid [data]="employeesFlat" primaryKey="ID" foreignKey="ParentID" [expansionDepth]="0" [autoGenerate]="true">
+</igx-tree-grid>
+```
 
-The indentation of the tree grid cell persists across other tree grid features like filtering, sorting and paging.
+</PlatformBlock>
 
-- When `Sorting` is applied on a column, the data rows get sorted by levels. This means that the root level rows will be sorted independently from their respective children. Their respective children collections will each be sorted independently as well and so on.
-- The first column (the one that has a <ApiLink type="Column" member="visibleIndex" label="VisibleIndex" /> of 0) is always the tree column.
-- The column that ends up with a <ApiLink type="Column" member="visibleIndex" label="VisibleIndex" /> of 0 after operations like column pinning, column hiding and column moving becomes the tree column.
-- Exported Excel worksheets reflect the hierarchy by grouping the records as they are grouped in the tree grid itself. All records expanded states would also be persisted and reflected.
-- When exporting to CSV, levels and expanded states are ignored and all data is exported as flat.
+<PlatformBlock for="React">
 
+```tsx
+<IgrTreeGrid data={employeesFlat} primaryKey="ID" foreignKey="ParentID" expansionDepth={0} autoGenerate={true}>
+</IgrTreeGrid>
+```
 
-<PlatformBlock for="WebComponents, Blazor">
-
-
-## {Platform} Tree Grid Styling Configuration
-
-
-In addition to the predefined themes, the grid could be further customized by setting some of the available CSS properties. To build a complete theme from just a few colors, see the [theming topic](../_shared/theming.mdx).
-In case you would like to change some of the colors, you need to set a class for the grid first:
+</PlatformBlock>
 
 <PlatformBlock for="WebComponents">
-```ts
-<igc-tree-grid class="tree-grid"></igc-tree-grid>
+
+```html
+<igc-tree-grid id="treeGrid" primary-key="ID" foreign-key="ParentID" expansion-depth="0" auto-generate="true">
+</igc-tree-grid>
 ```
+
 </PlatformBlock>
 
 <PlatformBlock for="Blazor">
+
 ```razor
-<IgbTreeGrid Class="tree-grid"></IgbTreeGrid>
+<IgbTreeGrid Data="employeesFlat" PrimaryKey="ID" ForeignKey="ParentID" ExpansionDepth="0">
+    <IgbColumn Field="Name"></IgbColumn>
+    <IgbColumn Field="JobTitle"></IgbColumn>
+    <IgbColumn Field="Age" DataType="GridColumnDataType.Number"></IgbColumn>
+</IgbTreeGrid>
 ```
-</PlatformBlock>
-
-Then set the related CSS properties for that class:
-
-```css
-.tree-grid {
-    --ig-grid-header-background: #494949;
-    --ig-grid-header-text-color: #FFF;
-    --ig-grid-expand-icon-color: #FFCD0F;
-    --ig-grid-expand-icon-hover-color: #E0B710;
-    --ig-grid-row-hover-background: #F8E495;
-}
-```
-
-<Sample src="/{TreeGridSample}/overview-styling" height={700} alt="{Platform} Tree Grid styling" />
-
-
 
 </PlatformBlock>
 
+<PlatformBlock for="Angular">
+
+How do I import the Tree Grid in an NgModule-based application?
+
+The `IGX_TREE_GRID_DIRECTIVES` token in [Getting Started](#getting-started) is for standalone components, which the Tree Grid supports as of version `16.0.0`. An application that still declares its components in NgModules can import the `IgxTreeGridModule` from the same entry point instead, which the package keeps for backward compatibility:
+
+```typescript
+// app.module.ts
+
+import { NgModule } from '@angular/core';
+import { IgxTreeGridModule } from 'igniteui-angular/grids/tree-grid';
+// import { IgxTreeGridModule } from '@infragistics/igniteui-angular/grids/tree-grid'; for licensed package
+
+@NgModule({
+    imports: [IgxTreeGridModule]
+})
+export class AppModule {}
+```
+
+</PlatformBlock>
+
+## Known Limitations
+
+| Limitation | Description |
+| --- | --- |
+| Group By | <PlatformBlock for="Angular">Group By works through the `treeGridGrouping` pipe, which groups the flat data that you bind, rather than through the grid itself, and sorting the groups needs the `IgxGroupedTreeGridSorting` strategy; see [Group By](./groupby.mdx).</PlatformBlock><PlatformBlock for="React,WebComponents,Blazor">The Group By feature is not supported by the Tree Grid.</PlatformBlock> |
+| Tree column | The first visible column is always the tree column; it cannot be chosen independently. |
+| CSV export | Levels and expanded states are ignored; all rows are exported flat. |<PlatformBlock for="Angular">
+| Templating tree cells | When you template a tree cell, content that extends past the boundaries of the cell isn't shown unless you place it in an overlay. |</PlatformBlock><PlatformBlock for="Blazor">
+| AutoGenerate | <ApiLink type="TreeGrid" member="autoGenerate" label="AutoGenerate" /> doesn't generate the right columns: depending on the version, the grid stays empty or shows an extra `___id` column. Declare the columns with <ApiLink type="Column" />. |</PlatformBlock>
+
+<PlatformBlock for="Angular">
+
+<DocsAside type="info">
+The grid uses the `igxForOf` directive internally, so the [`igxForOf` known limitations](../../for-of.mdx#known-limitations) apply to it too.
+</DocsAside>
+
+</PlatformBlock>
 
 ## API References
-
-
 
 <ApiLink type="TreeGrid" /><br />
 <ApiLink type="Column" /><br />
 <ApiLink type="GridToolbar" /><br />
-<PlatformBlock for="Angular,React,WebComponents"><ApiLink type="GridRowComponent" /></PlatformBlock><PlatformBlock for="Blazor"><ApiLink type="GridRow" /></PlatformBlock><br />
+<ApiLink type="Paginator" /><br />
+<ApiLink type="RowType" /><PlatformBlock for="Angular"><br />
+<ApiLink type="TreeGridRow" /><br />
+<ApiLink type="GridCell" /><br />
+<ApiLink type="Grid" /><br />
+<ApiLink type="BaseTransactionService" /><br />
+<ApiLink kind="sass" module="themes" type="function-grid-theme" label="grid-theme" /></PlatformBlock>
+
+## Dependencies
+
+The {Platform} Tree Grid uses the following components to render its features, so their themes apply inside the grid<PlatformBlock for="Angular">:</PlatformBlock><PlatformBlock for="React,WebComponents,Blazor">. The grid theme includes the styles of these components and reads their CSS properties. It sets some of them from the grid colors, such as `--ig-chip-background`, so a global value doesn't change them inside the grid:</PlatformBlock>
+
+<PlatformBlock for="Angular">
+
+- <ApiLink kind="sass" module="themes" type="function-icon-theme" label="Icon Theme" />
+- <ApiLink kind="sass" module="themes" type="function-input-group-theme" label="Input Group Theme" />
+- <ApiLink kind="sass" module="themes" type="function-chip-theme" label="Chip Theme" />
+- <ApiLink kind="sass" module="themes" type="function-ripple-theme" label="Ripple Theme" />
+- <ApiLink kind="sass" module="themes" type="function-button-theme" label="Button Theme" />
+- <ApiLink kind="sass" module="themes" type="function-overlay-theme" label="Overlay Theme" />
+- <ApiLink kind="sass" module="themes" type="function-drop-down-theme" label="Drop Down Theme" />
+- <ApiLink kind="sass" module="themes" type="function-calendar-theme" label="Calendar Theme" />
+- <ApiLink kind="sass" module="themes" type="function-action-strip-theme" label="Action Strip Theme" />
+- <ApiLink kind="sass" module="themes" type="function-snackbar-theme" label="Snackbar Theme" />
+- <ApiLink kind="sass" module="themes" type="function-badge-theme" label="Badge Theme" />
+
+</PlatformBlock>
+
+<PlatformBlock for="React,WebComponents,Blazor">
+
+- Icon: `--ig-icon-*`
+- Input Group: `--ig-input-group-*`
+- Chip: `--ig-chip-*`
+- Ripple: `--ig-ripple-*`
+- Button: `--ig-button-*`
+- Overlay: `--ig-overlay-*`
+- Drop Down: `--ig-drop-down-*`
+- Calendar: `--ig-calendar-*`
+- Action Strip: `--ig-action-strip-*`
+- Snackbar: `--ig-snackbar-*`
+- Badge: `--ig-badge-*`
+
+</PlatformBlock>
 
 ## Additional Resources
 
-Our community is active and always welcoming to new ideas.
+[{ProductName} Forums]({ForumsLink})<br />
+[{ProductName} GitHub]({GithubLink})<br />
+[Grid Sizing](../_shared/sizing.mdx)<PlatformBlock for="Angular"><br />
+[Ignite UI for Angular Skills](../../ai/skills.mdx), Agent Skills for grids, data operations and theming</PlatformBlock>
 
-- [{ProductName} **Forums**]({ForumsLink})
-- [{ProductName} **GitHub**]({GithubLink})
+## Related Components
+
+The {Platform} Tree Grid shows parent and child records with the same fields under one set of columns. Use these components when the data has a different structure:
+
+- [Hierarchical Grid](../hierarchical-grid/overview.mdx) — child records whose fields differ from the parent's, shown as child grids with their own columns.
+- [Data Grid](../data-grid.mdx) — flat records, which its Group By feature can group by column values.
+
+## FAQ
+
+These questions cover the license of the {Platform} Tree Grid, the level of a row and adding child rows.
+
+<Faq>
+  <FaqItem question="Is the {Platform} Tree Grid free?" indicatorPosition="end">
+    No. The {Platform} Tree Grid is a Premium component<PlatformBlock for="Angular">: `igniteui-angular` is dual-licensed, and the grids are under the Infragistics commercial license, which customer-facing deployments require</PlatformBlock><PlatformBlock for="React,WebComponents,Blazor"> under the Infragistics Ultimate license, and customer-facing deployments require a commercial license</PlatformBlock>. The free, open-source grid is [Grid Lite](../../grid-lite/overview.mdx), released under the MIT license. <PlatformBlock for="Angular">[Open-Source vs Premium](../../general/open-source-vs-premium.mdx)</PlatformBlock><PlatformBlock for="React,WebComponents,Blazor">[Open-Source vs Premium](../../general-open-source-vs-premium.mdx)</PlatformBlock> lists the open-source and the Premium components.
+  </FaqItem>
+  <FaqItem question="How do I get the level of a row in the {Platform} Tree Grid?" indicatorPosition="end">
+    <PlatformBlock for="Angular">Read the <ApiLink kind="interface" type="ITreeGridRecord" member="level" label="level" /> of the tree record of the row. The row object holds that record in its <ApiLink type="RowType" member="treeRow" label="treeRow" /> property, and the level is `0` for the root rows, `1` for their children, and so on. The record also holds the parent record and the child records of the row.</PlatformBlock><PlatformBlock for="React,WebComponents">Read the <ApiLink type="TreeGridRecord" member="level" label="level" /> of the tree record of the row. The row object holds that record in its <ApiLink type="RowType" member="treeRow" label="treeRow" /> property, and the level is `0` for the root rows, `1` for their children, and so on. The record also holds the parent record and the child records of the row.</PlatformBlock><PlatformBlock for="Blazor">Get the row with <ApiLink type="TreeGrid" member="GetRowByKeyAsync" label="GetRowByKeyAsync" /> or <ApiLink type="TreeGrid" member="GetRowByIndexAsync" label="GetRowByIndexAsync" />, and read the <ApiLink type="TreeGridRecord" member="level" label="Level" /> of the tree record of the row, which the row holds in its <ApiLink type="RowType" member="treeRow" label="TreeRow" /> property. The level is `0` for the root rows, `1` for their children, and so on. The record also holds the child records of the row in <ApiLink type="TreeGridRecord" member="children" label="Children" />. From version 26.2 of the {Platform} Tree Grid, these methods work for every row; in earlier versions, they throw an exception for every row that has a parent row or child rows.</PlatformBlock>
+  </FaqItem>
+  <FaqItem question="How do I add a child row to a record of the {Platform} Tree Grid?" indicatorPosition="end">
+    <PlatformBlock for="Angular,React,WebComponents">Call <ApiLink type="TreeGrid" member="addRow" label="addRow" /> with the new record and the primary key of the parent row. With flat data, the {Platform} Tree Grid sets the foreign key of the new record, and with a child collection, it adds the record to the collection of the parent.</PlatformBlock><PlatformBlock for="Blazor">With a child collection, call <ApiLink type="TreeGrid" member="AddRow(object, object)" label="AddRow" /> with the new record and the primary key of the parent row: the {Platform} Tree Grid adds the record to the collection of the parent, which must not be `null`. With flat data, set the foreign key of the new record to the primary key of the parent, and call <ApiLink type="TreeGrid" member="addRow" label="AddRow" /> with the record only.</PlatformBlock> To let the user enter the values in the grid, see [Row Adding](../_shared/row-adding.mdx).
+  </FaqItem>
+</Faq>
