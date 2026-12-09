@@ -1,0 +1,46 @@
+---
+title: "軸スケール区切りの設定"
+keywords: "Charting, How Do I"
+llms:
+  description: "軸の区切りを使用して、週末などの時間間隔を igFinancialChart の x 軸から除外する方法を示します。"
+---
+
+import { Image } from 'astro:assets';
+import ApiLink from 'igniteui-astro-components/components/mdx/ApiLink.astro';
+import imgFinancialchartScaleBreaksJquery from './images/financialchart_scale_breaks_jquery.PNG';
+
+# 軸スケール区切りの設定
+
+<ApiLink type="igFinancialChart" pkg="core" label="igFinancialChart" /> コントロールで基本データ ソースの時間間隔のどのデータを表示されることを決定できます。
+
+### 概要
+
+チャートの `xAxisBreaks` コレクションに `TimeAxisBreaks` を入れて、<ApiLink type="igFinancialChart" pkg="core" label="igFinancialChart" /> は X 軸のデータから間隔を解除できます。
+
+時間間隔のデータを解除するために `TimeAxisBreak` 要素はを一意の `start`、`end` と `interval` で設定できます。
+
+`XAxisBreaks` コレクションを使用するために <ApiLink type="igFinancialChart" member="options:xAxisMode" pkg="core" label="xAxisMode" /> プロパティは `Time` に設定する必要があります。
+
+### コード スニペット
+
+以下のコードは次の画像の igFinancialChart のように週末のデータを非表示にする `XAxisBreaks` コレクションの設定方法を表します。
+
+<Image src={imgFinancialchartScaleBreaksJquery} alt="週末を x 軸から除いた 1 月 1 日から 3 月 2 日までのローソク足チャートの igFinancialChart" />
+
+**JavaScript の場合:**
+
+```js
+$(function () {
+    $("#chart").igFinancialChart({
+        dataSource: data,
+        xAxisMode: "time",
+        xAxisBreaks: [
+            {
+                start: new Date("2018-01-06T00:00:00"),
+                end: new Date("2013-01-07T23:59:59"),
+                interval: 7 * 24 * 60 * 60 * 1000
+            }
+        ]
+    });
+});
+```
