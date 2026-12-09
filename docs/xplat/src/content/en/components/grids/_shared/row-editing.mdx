@@ -1,174 +1,150 @@
 ---
 title: "{Platform} {ComponentTitle} Editing Rows - {ProductName}"
-description: Want to enable row editing in {Platform} {ComponentTitle}? Need a powerful API for CRUD operations? Try our {ProductName} {ComponentTitle} rows editing component!
+description: "Row Editing in the {Platform} {ComponentTitle} lets users change the cells of a row and confirm or discard all of them together."
 keywords: "{Platform}, {ComponentKeywords}, {ProductName}, Infragistics"
 license: commercial
+last_updated: "2026-11-30"
 mentionedTypes: [{ComponentApiMembers}]
 sharedComponents: ["Grid", "TreeGrid", "PivotGrid", "HierarchicalGrid"]
 namespace: Infragistics.Controls
 _canonicalLink: "{CanonicalLinkToGridRowEditing}"
 llms:
-  description: "The {ProductName} Row Editing feature in {Platform} {ComponentTitle} allows editing data directly within the {ComponentName}."
+  description: "Row Editing in the {ProductName} {ComponentTitle} lets users change the cells of a row and confirm or discard all of them together."
+platformType: web-only
 ---
 import DocsAside from 'igniteui-astro-components/components/mdx/DocsAside.astro';
 import Sample from 'igniteui-astro-components/components/mdx/Sample.astro';
 import PlatformBlock from 'igniteui-astro-components/components/mdx/PlatformBlock.astro';
 import ApiLink from 'igniteui-astro-components/components/mdx/ApiLink.astro';
 
+# Row Editing
 
-# {Platform} {ComponentTitle} Row Editing
+Row Editing in the {Platform} {ComponentTitle} lets users change the cells of a row and confirm or discard all of them together. Set <ApiLink type="{ComponentName}" member="rowEditable" /> on the {ComponentTitle}, then press <kbd>Enter</kbd> on a cell or double-click it to start editing its row; the row stays in edit mode until Done or Cancel. Pending values are held by the grid's transaction service, and the full CRUD API is available for programmatic edits. This topic assumes the {ComponentTitle} is installed and bound to data — see <ComponentBlock for="Grid">[Getting Started](../data-grid.mdx)</ComponentBlock><ComponentBlock for="TreeGrid, HierarchicalGrid, PivotGrid">[Getting Started](overview.mdx)</ComponentBlock>.
 
-The {ProductName} Row Editing feature in {Platform} {ComponentTitle} allows editing data directly within the `{ComponentName}`. On top of this convenient way to manipulate data, there’s a powerful API for full CRUD operations. You can perform grid row editing by clicking on a row and pressing **Enter key**. Another quick way is to double click with the mouse on the row that needs to be modified.
-
-## {Platform} {ComponentTitle} Row Editing Example
-
-The following sample demonstrates how to enable row editing in the `{ComponentName}`. Changing a cell value and then clicking or navigating to another cell on the same row won't  update the row value until confirmed by using the **Done** button, or discarded by using **Cancel** button.
-
-<Sample src="/{ComponentSample}/row-editing-options" height={550} alt="{Platform} {ComponentTitle} Editing Rows Example" />
-
-
-
-<DocsAside type="info">
-When a row is in edit mode, clicking on a cell in another row will act like the "Done" button is pressed, submitting all changes made in the previous row. If the newly focused cell is editable, the new row enters edit mode as well. However, if the cell is not editable, only the previous row exits edit mode.
-</DocsAside>
-
-## Row Editing Usage
-
-<PlatformBlock for="Angular">
-To get started import the <ApiLink type="{ComponentModule}" /> in the **app.module.ts** file:
-
-```typescript
-// app.module.ts
-
-import { {ComponentModule} } from 'igniteui-{Platform}';
-
-@NgModule({
-    imports: [{ComponentModule}],
-})
-export class AppModule {}
-```
-
-</PlatformBlock>
-
-Define a `{ComponentName}` with bound data source and <ApiLink type="{ComponentName}" member="rowEditable" /> set to true:
+## Live Demo
 
 <ComponentBlock for="Grid">
 <PlatformBlock for="Angular">
+
+<Sample src="/grid/grid-row-editing" showThemePicker height={550} noBorder={false} spacing="md" alt="Angular Grid of products whose rows switch to edit mode with Cancel and Done buttons in an overlay below the row" />
+
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="TreeGrid">
+<PlatformBlock for="Angular">
+
+<Sample src="/tree-grid/treegrid-row-edit" showThemePicker height={590} noBorder={false} spacing="md" alt="Angular Tree Grid of employees whose rows switch to edit mode with Cancel and Done buttons in an overlay below the row" />
+
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="HierarchicalGrid">
+<PlatformBlock for="Angular">
+
+<Sample src="/hierarchical-grid/hierarchical-grid-row-editing" showThemePicker height={510} noBorder={false} spacing="md" alt="Angular Hierarchical Grid of artists, albums, songs and tours whose rows switch to edit mode with Cancel and Done buttons" />
+
+</PlatformBlock>
+</ComponentBlock>
+
+<PlatformBlock for="React,WebComponents,Blazor">
+
+<Sample src="/{ComponentSample}/row-editing-options" showThemePicker height={550} noBorder={false} spacing="md" alt="{Platform} {ComponentTitle} whose rows switch to edit mode with Cancel and Done buttons in an overlay below the row" />
+
+</PlatformBlock>
+
+## Usage
+
+### Enabling
+
+Define the {ComponentTitle} with a bound data source, a <ApiLink type="{ComponentName}" member="primaryKey" /> and <ApiLink type="{ComponentName}" member="rowEditable" /> set to `true`. Enabling editing per column is not necessary: every column with a field, except the primary key column, becomes editable, so set <ApiLink type="Column" member="editable" /> to `false` only on the columns that should stay read-only.
+
+<ComponentBlock for="Grid">
+<PlatformBlock for="Angular">
+
 ```html
-<{ComponentSelector} [data]="data" [primaryKey]="'ProductID'" width="100%" height="500px" [rowEditable]="true">
-    <igx-column field="ProductID" header="Product ID" editable="false"></igx-column>
+<igx-grid [data]="data" [primaryKey]="'ProductID'" width="100%" height="500px" [rowEditable]="true">
+    <igx-column field="ProductID" header="Product ID" [editable]="false"></igx-column>
     <igx-column field="ReorderLevel" header="Reorder Level" [dataType]="'number'"></igx-column>
     <igx-column field="ProductName" header="Product Name" [dataType]="'string'"></igx-column>
     <igx-column field="UnitsInStock" header="Units In Stock" [dataType]="'number'">
+        <!-- optional: a custom editor for this column -->
         <ng-template igxCellEditor let-cell="cell">
-            <input name="units" [(ngModel)]="cell.value" style="color: black" />
+            <input name="units" [(ngModel)]="cell.editValue" />
         </ng-template>
     </igx-column>
     <igx-column field="OrderDate" header="Order Date" [dataType]="'date'"></igx-column>
-    <igx-column field="Discontinued" [dataType]="'boolean'"></igx-column>
-</{ComponentSelector}>
+    <igx-column field="Discontinued" header="Discontinued" [dataType]="'boolean'"></igx-column>
+</igx-grid>
 ```
-</PlatformBlock>
 
+</PlatformBlock>
 <PlatformBlock for="WebComponents">
+
 ```html
 <{ComponentSelector} id="grid" primary-key="ProductID" width="100%" height="500px" row-editable="true">
     <igc-column field="ProductID" header="Product ID" editable="false"></igc-column>
     <igc-column field="ReorderLevel" header="Reorder Level" data-type="number"></igc-column>
     <igc-column field="ProductName" header="Product Name" data-type="string"></igc-column>
-    <igc-column id="unitsInStock" field="UnitsInStock" header="Units In Stock" data-type="number"></igc-column>
+    <igc-column field="UnitsInStock" header="Units In Stock" data-type="number"></igc-column>
     <igc-column field="OrderDate" header="Order Date" data-type="date"></igc-column>
-    <igc-column field="Discontinued" data-type="boolean"></igc-column>
+    <igc-column field="Discontinued" header="Discontinued" data-type="boolean"></igc-column>
 </{ComponentSelector}>
 ```
 
 ```ts
 constructor() {
-    var grid  = document.getElementById('grid') as {ComponentName}Component;
-    var unitsInStock = document.getElementById('unitsInStock') as IgcColumnComponent;
+    const grid = document.getElementById('grid') as {ComponentName}Component;
     grid.data = this.data;
-    unitsInStock.bodyTemplate = this.unitsInStockCellTemplate;
-}
-
-public unitsInStockCellTemplate = (ctx: IgcCellTemplateContext) => {
-    return html`<input name="units" value="${ctx.cell.value}" style="color: black" />`;
 }
 ```
 
 </PlatformBlock>
-
 <PlatformBlock for="React">
-```tsx
-const unitsInStockCellTemplate = (ctx: IgrCellTemplateContext) => {
-    return (
-        <>
-            <input name="units" value={ctx.cell.value} style={{color: "black"}} />;
-        </>
-    );
-}
 
-<{ComponentSelector} primaryKey="ProductID" width="100%" height="500px" rowEditable={true}>
+```tsx
+<{ComponentSelector} data={nwindData} primaryKey="ProductID" width="100%" height="500px" rowEditable={true}>
     <IgrColumn field="ProductID" header="Product ID" editable={false}></IgrColumn>
     <IgrColumn field="ReorderLevel" header="Reorder Level" dataType="number"></IgrColumn>
     <IgrColumn field="ProductName" header="Product Name" dataType="string"></IgrColumn>
-    <IgrColumn field="UnitsInStock" header="Units In Stock" dataType="number" bodyTemplate={unitsInStockCellTemplate}></IgrColumn>
+    <IgrColumn field="UnitsInStock" header="Units In Stock" dataType="number"></IgrColumn>
     <IgrColumn field="OrderDate" header="Order Date" dataType="date"></IgrColumn>
     <IgrColumn field="Discontinued" header="Discontinued" dataType="boolean"></IgrColumn>
 </{ComponentSelector}>
-
 ```
+
 </PlatformBlock>
-
 <PlatformBlock for="Blazor">
+
 ```razor
- <{ComponentSelector} Width="100%"  
-             Height="100%"
-             PrimaryKey="Key"
-             AutoGenerate="false"
-             Data="northwindEmployees"
-             RowEditable="true">
-        <IgbColumn Field="ID" Editable="false"></IgbColumn>
-        <IgbColumn Field="ContactName"></IgbColumn>
-        <IgbColumn Field="ContactTitle"></IgbColumn>
-        <IgbColumn Field="City"></IgbColumn>
-        <IgbColumn Field="CompanyName"></IgbColumn>
-        <IgbColumn Field="Fax"></IgbColumn>
-        <IgbColumn Field="Address"></IgbColumn>
-        <IgbColumn Field="PostalCode"></IgbColumn>
-        <IgbColumn Field="Country"></IgbColumn>
-        <IgbColumn Field="Phone"></IgbColumn>
-    </{ComponentSelector}>
-
-    @code {
-        public string Key = "ID";
-        private Northwind.EmployeesType[] northwindEmployees = Array.Empty<Northwind.EmployeesType>();
-        protected override async Task OnInitializedAsync()
-        {
-            northwindEmployees = await this.northwindService.GetEmployees() ?? northwindEmployees;
-
-        }
-    }
+<{ComponentSelector} Data="data" PrimaryKey="ProductID" Width="100%" Height="500px" AutoGenerate="false" RowEditable="true">
+    <IgbColumn Field="ProductID" Header="Product ID" Editable="false"></IgbColumn>
+    <IgbColumn Field="ReorderLevel" Header="Reorder Level" DataType="GridColumnDataType.Number"></IgbColumn>
+    <IgbColumn Field="ProductName" Header="Product Name" DataType="GridColumnDataType.String"></IgbColumn>
+    <IgbColumn Field="UnitsInStock" Header="Units In Stock" DataType="GridColumnDataType.Number"></IgbColumn>
+    <IgbColumn Field="OrderDate" Header="Order Date" DataType="GridColumnDataType.Date"></IgbColumn>
+    <IgbColumn Field="Discontinued" Header="Discontinued" DataType="GridColumnDataType.Boolean"></IgbColumn>
+</{ComponentSelector}>
 ```
 
 </PlatformBlock>
 </ComponentBlock>
-
 <ComponentBlock for="TreeGrid">
 <PlatformBlock for="Angular">
+
 ```html
-<{ComponentSelector} [data]="data" [primaryKey]="'ID'" width="100%" height="500px" [rowEditable]="true">
-    <igx-column field="Name" header="Name" [dataType]="'string'"></igx-column>
-    <igx-column field="Age" header="Reorder Level" [dataType]="'number'"></igx-column>
+<igx-tree-grid [data]="data" primaryKey="ID" foreignKey="ParentID" width="100%" height="550px" [rowEditable]="true">
+    <igx-column field="Name" header="Full Name" [dataType]="'string'"></igx-column>
+    <igx-column field="Age" header="Age" [dataType]="'number'"></igx-column>
     <igx-column field="Title" header="Title" [dataType]="'string'"></igx-column>
     <igx-column field="HireDate" header="Hire Date" [dataType]="'date'"></igx-column>
-</{ComponentSelector}>
+</igx-tree-grid>
 ```
-</PlatformBlock>
 
+</PlatformBlock>
 <PlatformBlock for="WebComponents">
+
 ```html
-<{ComponentSelector} id="grid" primary-key="ID" width="100%" height="500px" row-editable="true">
-    <igc-column field="Name" header="Name" data-type="string"></igc-column>
+<{ComponentSelector} id="grid" primary-key="ID" foreign-key="ParentID" width="100%" height="500px" row-editable="true">
+    <igc-column field="Name" header="Full Name" data-type="string"></igc-column>
     <igc-column field="Age" header="Age" data-type="number"></igc-column>
     <igc-column field="Title" header="Title" data-type="string"></igc-column>
     <igc-column field="HireDate" header="Hire Date" data-type="date"></igc-column>
@@ -177,97 +153,108 @@ const unitsInStockCellTemplate = (ctx: IgrCellTemplateContext) => {
 
 ```ts
 constructor() {
-    var grid  = document.getElementById('grid') as {ComponentName}Component;
+    const grid = document.getElementById('grid') as {ComponentName}Component;
     grid.data = this.data;
 }
 ```
 
 </PlatformBlock>
-
 <PlatformBlock for="React">
+
 ```tsx
-<{ComponentSelector} primaryKey="ID" width="100%" height="500px" rowEditable={true}>
-    <IgrColumn field="Name" header="Name" dataType="string"></IgrColumn>
+<{ComponentSelector} data={employeesData} primaryKey="ID" foreignKey="ParentID" width="100%" height="500px" rowEditable={true}>
+    <IgrColumn field="Name" header="Full Name" dataType="string"></IgrColumn>
     <IgrColumn field="Age" header="Age" dataType="number"></IgrColumn>
     <IgrColumn field="Title" header="Title" dataType="string"></IgrColumn>
     <IgrColumn field="HireDate" header="Hire Date" dataType="date"></IgrColumn>
 </{ComponentSelector}>
 ```
-</PlatformBlock>
 
+</PlatformBlock>
 <PlatformBlock for="Blazor">
+
 ```razor
- <{ComponentSelector} Width="100%" Height="100%" PrimaryKey="ID" AutoGenerate="false" Data="data" RowEditable="true">
-        <IgbColumn Field="Name" Header="Name" DataType="GridColumnDataType.String"></IgbColumn>
-        <IgbColumn Field="Age" Header="Age" DataType="GridColumnDataType.Number"></IgbColumn>
-        <IgbColumn Field="Title" Header="Title" DataType="GridColumnDataType.String"></IgbColumn>
-        <IgbColumn Field="HireDate" Header="Hire Date" DataType="GridColumnDataType.Date"></IgbColumn>
+<{ComponentSelector} Data="data" PrimaryKey="ID" ForeignKey="ParentID" Width="100%" Height="500px" AutoGenerate="false" RowEditable="true">
+    <IgbColumn Field="Name" Header="Full Name" DataType="GridColumnDataType.String"></IgbColumn>
+    <IgbColumn Field="Age" Header="Age" DataType="GridColumnDataType.Number"></IgbColumn>
+    <IgbColumn Field="Title" Header="Title" DataType="GridColumnDataType.String"></IgbColumn>
+    <IgbColumn Field="HireDate" Header="Hire Date" DataType="GridColumnDataType.Date"></IgbColumn>
 </{ComponentSelector}>
 ```
+
 </PlatformBlock>
 </ComponentBlock>
-
 <ComponentBlock for="HierarchicalGrid">
 <PlatformBlock for="Angular">
-```html
-<{ComponentSelector} [data]="data" [primaryKey]="'ProductID'" width="100%" height="500px" [rowEditable]="true">
-    <igx-column field="ProductID" header="Product ID" editable="false"></igx-column>
-    <igx-column field="ReorderLevel" header="Reorder Level" [dataType]="'number'"></igx-column>
-    <igx-column field="ProductName" header="Product Name" [dataType]="'string'"></igx-column>
-    <igx-column field="UnitsInStock" header="Units In Stock" [dataType]="'number'">
-        <ng-template igxCellEditor let-cell="cell">
-            <input name="units" [(ngModel)]="cell.value" style="color: black" />
-        </ng-template>
-    </igx-column>
-    <igx-column field="OrderDate" header="Order Date" [dataType]="'date'"></igx-column>
-    <igx-column field="Discontinued" [dataType]="'boolean'"></igx-column>
-</{ComponentSelector}>
-```
-</PlatformBlock>
 
-<PlatformBlock for="WebComponents">
 ```html
-<igc-hierarchical-grid auto-generate="false" name="hierarchicalGrid" id="hierarchicalGrid" primary-key="ID" row-editable="true">
-    <igc-column field="Artist" header="Artist" data-type="string"> </igc-column>
-    <igc-column field="Photo" header="Photo" data-type="image" editable="false"> </igc-column>
-    <igc-column field="Debut" header="Debut" data-type="number"> </igc-column>
-    <igc-column field="GrammyNominations" header="Grammy Nominations" data-type="number"> </igc-column>
-    <igc-column field="GrammyAwards" header="Grammy Awards" data-type="number"> </igc-column>
+<igx-hierarchical-grid [data]="localdata" primaryKey="ID" [autoGenerate]="false" [rowEditable]="true">
+    <igx-column field="Artist" [dataType]="'string'"></igx-column>
+    <igx-column field="Photo" [editable]="false"></igx-column>
+    <igx-column field="Debut" [dataType]="'number'"></igx-column>
+    <igx-column field="GrammyNominations" header="Grammy Nominations" [dataType]="'number'"></igx-column>
+    <igx-column field="GrammyAwards" header="Grammy Awards" [dataType]="'number'"></igx-column>
+
+    <igx-row-island [key]="'Albums'" primaryKey="Album" [autoGenerate]="false" [rowEditable]="true">
+        <igx-column field="Album" [dataType]="'string'"></igx-column>
+        <igx-column field="LaunchDate" header="Launch Date" [dataType]="'date'"></igx-column>
+        <igx-column field="BillboardReview" header="Billboard Review" [dataType]="'number'"></igx-column>
+        <igx-column field="USBillboard200" header="US Billboard 200" [dataType]="'number'"></igx-column>
+        <igx-row-island [key]="'Songs'" primaryKey="Number" [autoGenerate]="false" [rowEditable]="true">
+            <igx-column field="Number" header="No."></igx-column>
+            <igx-column field="Title"></igx-column>
+            <igx-column field="Released" [dataType]="'date'"></igx-column>
+            <igx-column field="Genre"></igx-column>
+        </igx-row-island>
+    </igx-row-island>
+</igx-hierarchical-grid>
+```
+
+</PlatformBlock>
+<PlatformBlock for="WebComponents">
+
+```html
+<igc-hierarchical-grid auto-generate="false" id="hierarchicalGrid" primary-key="ID" row-editable="true">
+    <igc-column field="Artist" header="Artist" data-type="string"></igc-column>
+    <igc-column field="Photo" header="Photo" data-type="image" editable="false"></igc-column>
+    <igc-column field="Debut" header="Debut" data-type="number"></igc-column>
+    <igc-column field="GrammyNominations" header="Grammy Nominations" data-type="number"></igc-column>
+    <igc-column field="GrammyAwards" header="Grammy Awards" data-type="number"></igc-column>
 
     <igc-row-island child-data-key="Albums" auto-generate="false" primary-key="Album" row-editable="true">
-        <igc-column field="Album" header="Album" data-type="string"> </igc-column>
-        <igc-column field="LaunchDate" header="Launch Date" data-type="date"> </igc-column>
-        <igc-column field="BillboardReview" header="Billboard Review" data-type="string"> </igc-column>
-        <igc-column field="USBillboard200" header="US Billboard 200" data-type="string"> </igc-column>
+        <igc-column field="Album" header="Album" data-type="string"></igc-column>
+        <igc-column field="LaunchDate" header="Launch Date" data-type="date"></igc-column>
+        <igc-column field="BillboardReview" header="Billboard Review" data-type="string"></igc-column>
+        <igc-column field="USBillboard200" header="US Billboard 200" data-type="string"></igc-column>
         <igc-row-island child-data-key="Songs" auto-generate="false" primary-key="Number" row-editable="true">
-            <igc-column field="Number" header="No." data-type="string"> </igc-column>
-            <igc-column field="Title" header="Title" data-type="string"> </igc-column>
-            <igc-column field="Released" header="Released" data-type="date"> </igc-column>
-            <igc-column field="Genre" header="Genre" data-type="string"> </igc-column>
+            <igc-column field="Number" header="No." data-type="string"></igc-column>
+            <igc-column field="Title" header="Title" data-type="string"></igc-column>
+            <igc-column field="Released" header="Released" data-type="date"></igc-column>
+            <igc-column field="Genre" header="Genre" data-type="string"></igc-column>
         </igc-row-island>
     </igc-row-island>
 
     <igc-row-island child-data-key="Tours" auto-generate="false" primary-key="Tour" row-editable="true">
-        <igc-column field="Tour" header="Tour" data-type="string"> </igc-column>
-        <igc-column field="StartedOn" header="Started on" data-type="string"> </igc-column>
-        <igc-column field="Location" header="Location" data-type="string"> </igc-column>
-        <igc-column field="Headliner" header="Headliner" data-type="string"> </igc-column>
+        <igc-column field="Tour" header="Tour" data-type="string"></igc-column>
+        <igc-column field="StartedOn" header="Started on" data-type="string"></igc-column>
+        <igc-column field="Location" header="Location" data-type="string"></igc-column>
+        <igc-column field="Headliner" header="Headliner" data-type="string"></igc-column>
     </igc-row-island>
 </igc-hierarchical-grid>
 ```
 
 ```ts
 constructor() {
-    var grid  = document.getElementById('hierarchicalGrid') as {ComponentName}Component;
+    const grid = document.getElementById('hierarchicalGrid') as {ComponentName}Component;
     grid.data = this.data;
 }
 ```
 
 </PlatformBlock>
-
 <PlatformBlock for="React">
+
 ```tsx
-<IgrHierarchicalGrid autoGenerate={false} data={singersData} ref={hierarchicalGridRef} id="hierarchicalGrid" primaryKey="ID" rowEditable={true}>
+<IgrHierarchicalGrid autoGenerate={false} data={singersData} id="hierarchicalGrid" primaryKey="ID" rowEditable={true}>
     <IgrColumn field="Artist" header="Artist" dataType="string" />
     <IgrColumn field="Photo" header="Photo" dataType="image" editable={false} />
     <IgrColumn field="Debut" header="Debut" dataType="number" />
@@ -295,126 +282,38 @@ constructor() {
         <IgrColumn field="Headliner" header="Headliner" dataType="string" />
     </IgrRowIsland>
 </IgrHierarchicalGrid>
-
 ```
+
 </PlatformBlock>
-
 <PlatformBlock for="Blazor">
+
 ```razor
-<IgbHierarchicalGrid
-AutoGenerate="false"
-Data="SingersData"
-Name="hierarchicalGrid"
-@ref="hierarchicalGrid"
-Id="hierarchicalGrid"
-PrimaryKey="ID"
-RowEditable="true">
-    <IgbColumn
-    Field="Artist"
-    Header="Artist"
-    DataType="GridColumnDataType.String">
-    </IgbColumn>
-    <IgbColumn
-    Field="Photo"
-    Header="Photo"
-    DataType="GridColumnDataType.Image"
-    Editable="false">
-    </IgbColumn>
-    <IgbColumn
-    Field="Debut"
-    Header="Debut"
-    DataType="GridColumnDataType.Number">
-    </IgbColumn>
-    <IgbColumn
-    Field="GrammyNominations"
-    Header="Grammy Nominations"
-    DataType="GridColumnDataType.Number">
-    </IgbColumn>
-    <IgbColumn
-    Field="GrammyAwards"
-    Header="Grammy Awards"
-    DataType="GridColumnDataType.Number">
-    </IgbColumn>
+<IgbHierarchicalGrid AutoGenerate="false" Data="SingersData" @ref="hierarchicalGrid" Id="hierarchicalGrid" PrimaryKey="ID" RowEditable="true">
+    <IgbColumn Field="Artist" Header="Artist" DataType="GridColumnDataType.String"></IgbColumn>
+    <IgbColumn Field="Photo" Header="Photo" DataType="GridColumnDataType.Image" Editable="false"></IgbColumn>
+    <IgbColumn Field="Debut" Header="Debut" DataType="GridColumnDataType.Number"></IgbColumn>
+    <IgbColumn Field="GrammyNominations" Header="Grammy Nominations" DataType="GridColumnDataType.Number"></IgbColumn>
+    <IgbColumn Field="GrammyAwards" Header="Grammy Awards" DataType="GridColumnDataType.Number"></IgbColumn>
 
-    <IgbRowIsland
-    ChildDataKey="Albums"
-    AutoGenerate="false"
-    PrimaryKey="Album"
-    RowEditable="true">
-        <IgbColumn
-        Field="Album"
-        Header="Album"
-        DataType="GridColumnDataType.String">
-        </IgbColumn>
-        <IgbColumn
-        Field="LaunchDate"
-        Header="Launch Date"
-        DataType="GridColumnDataType.Date">
-        </IgbColumn>
-        <IgbColumn
-        Field="BillboardReview"
-        Header="Billboard Review"
-        DataType="GridColumnDataType.String">
-        </IgbColumn>
-        <IgbColumn
-        Field="USBillboard200"
-        Header="US Billboard 200"
-        DataType="GridColumnDataType.String">
-        </IgbColumn>
+    <IgbRowIsland ChildDataKey="Albums" AutoGenerate="false" PrimaryKey="Album" RowEditable="true">
+        <IgbColumn Field="Album" Header="Album" DataType="GridColumnDataType.String"></IgbColumn>
+        <IgbColumn Field="LaunchDate" Header="Launch Date" DataType="GridColumnDataType.Date"></IgbColumn>
+        <IgbColumn Field="BillboardReview" Header="Billboard Review" DataType="GridColumnDataType.String"></IgbColumn>
+        <IgbColumn Field="USBillboard200" Header="US Billboard 200" DataType="GridColumnDataType.String"></IgbColumn>
 
-        <IgbRowIsland
-        ChildDataKey="Songs"
-        AutoGenerate="false"
-        PrimaryKey="Number"
-        RowEditable="true">
-            <IgbColumn
-            Field="Number"
-            Header="No."
-            DataType="GridColumnDataType.String">
-            </IgbColumn>
-            <IgbColumn
-            Field="Title"
-            Header="Title"
-            DataType="GridColumnDataType.String">
-            </IgbColumn>
-            <IgbColumn
-            Field="Released"
-            Header="Released"
-            DataType="GridColumnDataType.Date">
-            </IgbColumn>
-            <IgbColumn
-            Field="Genre"
-            Header="Genre"
-            DataType="GridColumnDataType.String">
-            </IgbColumn>
+        <IgbRowIsland ChildDataKey="Songs" AutoGenerate="false" PrimaryKey="Number" RowEditable="true">
+            <IgbColumn Field="Number" Header="No." DataType="GridColumnDataType.String"></IgbColumn>
+            <IgbColumn Field="Title" Header="Title" DataType="GridColumnDataType.String"></IgbColumn>
+            <IgbColumn Field="Released" Header="Released" DataType="GridColumnDataType.Date"></IgbColumn>
+            <IgbColumn Field="Genre" Header="Genre" DataType="GridColumnDataType.String"></IgbColumn>
         </IgbRowIsland>
     </IgbRowIsland>
 
-    <IgbRowIsland
-    ChildDataKey="Tours"
-    AutoGenerate="false"
-    PrimaryKey="Tour"
-    RowEditable="true">
-        <IgbColumn
-        Field="Tour"
-        Header="Tour"
-        DataType="GridColumnDataType.String">
-        </IgbColumn>
-        <IgbColumn
-        Field="StartedOn"
-        Header="Started on"
-        DataType="GridColumnDataType.String">
-        </IgbColumn>
-        <IgbColumn
-        Field="Location"
-        Header="Location"
-        DataType="GridColumnDataType.String">
-        </IgbColumn>
-        <IgbColumn
-        Field="Headliner"
-        Header="Headliner"
-        DataType="GridColumnDataType.String">
-        </IgbColumn>
+    <IgbRowIsland ChildDataKey="Tours" AutoGenerate="false" PrimaryKey="Tour" RowEditable="true">
+        <IgbColumn Field="Tour" Header="Tour" DataType="GridColumnDataType.String"></IgbColumn>
+        <IgbColumn Field="StartedOn" Header="Started on" DataType="GridColumnDataType.String"></IgbColumn>
+        <IgbColumn Field="Location" Header="Location" DataType="GridColumnDataType.String"></IgbColumn>
+        <IgbColumn Field="Headliner" Header="Headliner" DataType="GridColumnDataType.String"></IgbColumn>
     </IgbRowIsland>
 </IgbHierarchicalGrid>
 ```
@@ -422,131 +321,49 @@ RowEditable="true">
 </PlatformBlock>
 </ComponentBlock>
 
-<DocsAside type="info">
-Setting primary key is mandatory for row editing operations.
-</DocsAside>
+Setting a primary key is mandatory for row editing: without one, rows don't enter edit mode. While a row is being edited, the grid keeps the pending cell changes in an internal transaction service<PlatformBlock for="Angular">, <ApiLink type="BaseTransactionService" />,</PlatformBlock> until the row is submitted or cancelled.
 
-<DocsAside type="info">
-Enabling editing for individual columns is not necessary. Using the <ApiLink type="{ComponentName}" member="rowEditable" /> property in the `{ComponentName}`, all rows, with defined `Field` property (excluding the primary row) will be editable. If you want to disable editing for a specific column, simply set the <ApiLink type="{ComponentName}" member="editable" /> input of that column to `false`.
-</DocsAside>
+### Interaction
 
-<PlatformBlock for="Angular">
-```typescript
-import { Component, ViewChild } from '@{Platform}/core';
-import { data } from './data';
-import { {ComponentName} } from 'igniteui-{Platform}';
+<kbd>Enter</kbd>, <kbd>F2</kbd> or a double-click puts the row in edit mode. <kbd>Tab</kbd> moves through the editable cells of the row and on to the Cancel and Done buttons; <kbd>Esc</kbd> leaves edit mode and discards every change made in the row. Done submits the changes to the data source (or to a transaction, if available) and Cancel reverts them. Clicking a cell in another row acts like Done: the previous row is submitted and, if the clicked cell is editable, the new row enters edit mode. A row stays in edit mode while it is scrolled out of view or when the user clicks outside the {ComponentTitle}. Each modified cell keeps the edited style until the row edit is finished — or, with transactions, until the changes are committed.
 
-@Component({
-    selector: 'app-grid-row-edit',
-    styleUrls: [app-grid-row-edit.component.css],
-    templateUrl: 'app-grid-row-edit.component.html'
-})
-export class {ComponentName}RowEditSampleComponent {
-    @ViewChild('gridRowEdit', { read: {ComponentName} }) public gridRowEdit: {ComponentName};
+Clicking or tabbing to another cell of the same row keeps the row in edit mode, and its changes reach the data only when the row edit ends. When the row is scrolled back into view, its overlay appears again.
 
-    public data: any[];
+### Overlay position
 
-    constructor() {
-        this.data = data;
-    }
-}
+The Done / Cancel overlay opens below the row in edit mode, or above it when there is no space below. Once shown, it keeps that position while the {ComponentTitle} scrolls, until the overlay is closed.
 
-```
-</PlatformBlock>
+### Templates
 
+The text and the buttons of the row editing overlay can both be replaced through templates.
 
-<DocsAside type="info">
-The `{ComponentName}` utilizes `BaseTransactionService` - an internal provider that holds pending cell changes until the row state is either submitted or cancelled.
-</DocsAside>
-
-## Positioning
-
-- Default position of the overlay will be below the row that is in edit mode
-
-- If there is no space below the row then overlay will appear above the row.
-
-- Once shown - top or bottom, overlay will maintain this position during scrolling, until the overlay is closed.
-
-## Behavior
-
-- If row is in edit mode, then editing will continue, if a cell from the same row is clicked.
-
-- Clicking "Done" button will finish row editing and will submit changes either to the data source, or to a transaction if available. In addition row will exit edit mode.
-
-- Clicking "Cancel" button will revert all current changes in the row and row will exit edit mode.
-
-- If row is in edit mode, then clicking a cell from another row will finish the current row edit and will submit new row changes (the same behavior clicking "Done" button). If the new cell that gets focus is editable, then the new row also enters edit mode, while if the cell is not editable, then only the previous row exits edit mode.
-
-- If row is in edit mode and `{ComponentName}` is scrolled so that row goes outside the visible area, the latter will be still in edit mode. When `{ComponentName}` is scrolled, so that the row is visible again, the row will be still in edit mode. When clicked outside the `{ComponentName}`, the cell will also stay in edit mode.
-
-- When perform **sorting**, **filtering**, **searching** and **hiding** operations, will revert all current changes in the row and row will exit edit mode.
-
-- When perform **paging**, **resizing**, **pinning** and **moving** operations, will exit edit mode and will submit latest value.
-
-- Each modified cell gets edited style until row edit is finished. This is the behavior, when `{ComponentName}` is not provided with transactions. When transactions are available - then cell edit style is applied until all the changes are committed.
-
-
-## Keyboard Navigation
-
-- <kbd>ENTER</kbd> and <kbd>F2</kbd> enters row edit mode
-
-- <kbd>ESC</kbd> exits row edit mode and doesn't submit any of the cell changes, made while the row was in edit mode.
-
-- <kbd>TAB</kbd> move focus from one editable cell in the row to the next and from the right-most editable cell to the CANCEL and DONE buttons. Navigation from DONE button goes to the left-most editable cell within the currently edited row.
-
-
-## Feature Integration
-
-- Any data changing operation will terminate row editing operations and will submit current row changes. This will include operations like sorting, changing grouping and filtering criteria, paging, etc.
-
-- Summaries will be updated after row edit is finished. Same is valid for the other features like sorting, filtering, etc.
-
-<ComponentBlock for="Grid">
-- Expanding and collapsing grouped rows will not terminate editing for the current row.
-
-</ComponentBlock>
-
-## Customizing Row Editing Overlay
-
-### Customizing Text
-
-Customizing the text of the row editing overlay is possible using via templating.
+Custom text — <ApiLink type="{ComponentName}" member="rowEditTextTemplate" /><PlatformBlock for="Angular">, or an `ng-template` inside the {ComponentTitle} marked with the `igxRowEditText` directive,</PlatformBlock> receives the number of changed cells:
 
 <PlatformBlock for="Angular">
-The `RowChangesCount` property is exposed and it holds the count of the changed cells.
-
 
 ```html
 <ng-template igxRowEditText let-rowChangesCount>
-    Changes: {{rowChangesCount}}
+    Changes: {{ rowChangesCount }}
 </ng-template>
 ```
 
 </PlatformBlock>
 
-<PlatformBlock for="Blazor">
-```javascript
-igRegisterScript("RowEditTextTemplate", (ctx) => {
-    var html = window.igTemplating.html;
-    return html`<div>
-   Changes: ${ctx.implicit}
-</div>`;
-}, false);
-```
-</PlatformBlock>
-
 <PlatformBlock for="WebComponents">
+
 ```ts
 public rowEditTextTemplate = (ctx: IgcGridRowEditTextTemplateContext) => {
     return html`Changes: ${ctx.implicit}`;
 }
 ```
+
 </PlatformBlock>
 
-<PlatformBlock for="React">
 <ComponentBlock for="Grid, TreeGrid, HierarchicalGrid">
+<PlatformBlock for="React">
+
 ```tsx
-const rowEditTextTemplate = (ctx: IgrGridRowEditTextTemplateContext) =>{
+const rowEditTextTemplate = (ctx: IgrGridRowEditTextTemplateContext) => {
     return (
         <>
             Changes: {ctx.implicit}
@@ -554,40 +371,42 @@ const rowEditTextTemplate = (ctx: IgrGridRowEditTextTemplateContext) =>{
     );
 }
 ```
+
+</PlatformBlock>
 </ComponentBlock>
+
+<PlatformBlock for="Blazor">
+
+```razor
+<{ComponentSelector} RowEditable="true" RowEditTextTemplateScript="RowEditTextTemplate">
+</{ComponentSelector}>
+```
+
+```javascript
+// In JavaScript
+igRegisterScript("RowEditTextTemplate", (ctx) => {
+    var html = window.igTemplating.html;
+    return html`<div>Changes: ${ctx.implicit}</div>`;
+}, false);
+```
+
 </PlatformBlock>
 
-### Customizing Buttons
-
-Customizing the buttons of the row editing overlay also possible via templating.
+Custom buttons — <ApiLink type="{ComponentName}" member="rowEditActionsTemplate" /><PlatformBlock for="Angular">, or an `ng-template` marked with the `igxRowEditActions` directive,</PlatformBlock> receives the `endRowEdit` callback; call it with `true` to commit the row or `false` to cancel:
 
 <PlatformBlock for="Angular">
-If you want the buttons to be part of the keyboard navigation, then each on of them should have the `RowEditTabStopDirective`.
-</PlatformBlock>
 
-<PlatformBlock for="Angular">
 ```html
- <ng-template igxRowEditActions let-endRowEdit>
+<ng-template igxRowEditActions let-endRowEdit>
     <button igxButton igxRowEditTabStop (click)="endRowEdit(false)">Cancel</button>
     <button igxButton igxRowEditTabStop (click)="endRowEdit(true)">Apply</button>
 </ng-template>
 ```
-</PlatformBlock>
 
-<PlatformBlock for="Blazor">
-```javascript
- igRegisterScript("RowEditActionsTemplate", (ctx) => {
-    var html = window.igTemplating.html;
-    window.endRowEdit = ctx.implicit;
-    return html`<div>
-  <button @click="(event) => endRowEdit(false, event)">Cancel</button>
-    <button @click="(event) => endRowEdit(true, event)">Apply</button>
-</div>`;
-}, false);
-```
 </PlatformBlock>
 
 <PlatformBlock for="WebComponents">
+
 ```ts
 public rowEditActionsTemplate = (ctx: IgcGridRowEditActionsTemplateContext) => {
     const endRowEdit = ctx.implicit;
@@ -597,12 +416,14 @@ public rowEditActionsTemplate = (ctx: IgcGridRowEditActionsTemplateContext) => {
     `;
 }
 ```
+
 </PlatformBlock>
 
-<PlatformBlock for="React">
 <ComponentBlock for="Grid, TreeGrid, HierarchicalGrid">
+<PlatformBlock for="React">
+
 ```tsx
-const rowEditActionsTemplate =(ctx: IgrGridRowEditActionsTemplateContext) => {
+const rowEditActionsTemplate = (ctx: IgrGridRowEditActionsTemplateContext) => {
     const endRowEdit = ctx.implicit;
     return (
         <>
@@ -612,91 +433,178 @@ const rowEditActionsTemplate =(ctx: IgrGridRowEditActionsTemplateContext) => {
     );
 }
 ```
+
+</PlatformBlock>
 </ComponentBlock>
+
+<PlatformBlock for="Blazor">
+
+```razor
+<{ComponentSelector} RowEditable="true" RowEditActionsTemplateScript="RowEditActionsTemplate">
+</{ComponentSelector}>
+```
+
+```javascript
+// In JavaScript
+igRegisterScript("RowEditActionsTemplate", (ctx) => {
+    var html = window.igTemplating.html;
+    var endRowEdit = ctx.implicit;
+    return html`<div>
+        <button @click="${(event) => endRowEdit(false, event)}">Cancel</button>
+        <button @click="${(event) => endRowEdit(true, event)}">Apply</button>
+    </div>`;
+}, false);
+```
+
 </PlatformBlock>
 
 <PlatformBlock for="Angular">
 
-## Styling
+To keep the custom buttons in the keyboard navigation of the row, add the `igxRowEditTabStop` directive to each of them.
 
-Using the [{ProductName} Theme Library](themes/index.mdx), we can greatly alter the Row Editing overlay.
+### Component Setup
 
-The Row Editing overlay is a composite element - its UI is comprised of a couple of other components:
+The {ComponentTitle}, its columns and the row editing directives (`igxRowEditText`, `igxRowEditActions` and `igxRowEditTabStop`) are standalone and are part of the directive collection of the {ComponentTitle}. Import the collection in the component that hosts the {ComponentTitle} and set the data:
 
-- [igx-banner](banner.mdx) in order to render its contents
-- [igx-button](button.mdx)s are rendered in the default template (for the `Done` and `Cancel` buttons).
+</PlatformBlock>
 
-In the below example, we will make use of those two components' styling options, ([button styling](button.mdx#styling) & [banner-styling](../banner.mdx#styling)), to customize the experience of our `{ComponentName}`'s Row Editing.
+<ComponentBlock for="Grid">
+<PlatformBlock for="Angular">
 
-We will also style the current cell's editor and background to make it more distinct. You can learn more about cell styling in this [topic](cell-editing.mdx#styling).
+```typescript
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { IGX_GRID_DIRECTIVES } from 'igniteui-angular/grids/grid';
+// import { IGX_GRID_DIRECTIVES } from '@infragistics/igniteui-angular/grids/grid'; for licensed package
+import { DATA } from './data';
 
-### Import Theme
-
-The easiest way to style the Row Editing banner is to define styles in our `app`'s global style file (typically `styles.scss`).
-The first thing we need to do is import the `themes/index` file - this gives us access to all the powerful tools of the {ProductName} Sass framework:
-
-```scss
-@use "igniteui-{Platform}/theming" as *;
-
-// IMPORTANT: Prior to {ProductName} version 13 use:
-// @import '~igniteui-{Platform}/lib/core/styles/themes/index';
-```
-
-Once we've imported the themes file, we can create custom themes.
-
-#### Define the Theme
-
-We can now define a custom <ApiLink type="function-banner-theme" label="banner theme" kind="sass" module="index.html" /> that will affect our Row Editing background and make use of one of the predefined palettes namely `$purple-palette` :
-
-```scss
-    $my-light-gray: #e3e3e3;
-    $my-banner-palette: $purple-palette;
-
-    $banner-theme: banner-theme(
-        $banner-background: $my-light-gray,
-        $banner-message-color: color($my-banner-palette, "secondary", 600)
-    );
-```
-
-Here we are using `my-banner-palette` in conjunction with `igx-color` (exposed by the theme library) for generating our colors.
-
-### Include the Theme
-
-All we have to do now is apply the theme with a Sass `@include` statement. We pass our newly defined `$banner-theme` through the **igx-banner mixin**:
-
-```scss
-@include banner($banner-theme);
-```
-
-This will apply our custom banner theme to the Row Editing overlay. However, since we defined these in the global styles file, these styles will also apply to **all** banners in our application.
-
-### Component Styles
-
-Since the Row Editing overlay makes use of a lot of other components' themes, styling it via the global styles can affect other parts of our application (e.g. banners, buttons, etc.). The best way to prevent that is to scope our banner theme. We can define our styles (including the [theme import](#import-theme)) in the component containing our `{ComponentName}`.
-
-<DocsAside type="info">
-If the component is using an [Emulated](themes/styles.mdx#view-encapsulation) ViewEncapsulation, it is necessary to penetrate this encapsulation using `::ng-deep` in order to style the grid.
-We wrap the statement inside of a `:host` selector to prevent our styles from affecting elements outside of our component:
-</DocsAside>
-
-```scss
-// custom.component.scss
-
-:host {
-    ::ng-deep {
-        @include banner($banner-theme);
-    }
+@Component({
+    selector: 'app-grid-row-edit',
+    templateUrl: 'grid-row-edit.component.html',
+    imports: [IGX_GRID_DIRECTIVES, FormsModule]
+})
+export class GridRowEditComponent {
+    public data = DATA;
 }
 ```
 
-With the above syntax, our custom banner theme properly applies to the grid's Row Editing overlay.
+`FormsModule` is needed only for the `ngModel` of the custom editor above.
 
-### Custom Templates
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="TreeGrid">
+<PlatformBlock for="Angular">
 
-To further customize our Row Editing overlay, we can pass a custom template so we can style the `Done` and `Cancel` buttons separately:
+```typescript
+import { Component } from '@angular/core';
+import { IGX_TREE_GRID_DIRECTIVES } from 'igniteui-angular/grids/tree-grid';
+// import { IGX_TREE_GRID_DIRECTIVES } from '@infragistics/igniteui-angular/grids/tree-grid'; for licensed package
+import { EMPLOYEES } from './data';
+
+@Component({
+    selector: 'app-tree-grid-row-edit',
+    templateUrl: 'tree-grid-row-edit.component.html',
+    imports: [IGX_TREE_GRID_DIRECTIVES]
+})
+export class TreeGridRowEditComponent {
+    public data = EMPLOYEES;
+}
+```
+
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="HierarchicalGrid">
+<PlatformBlock for="Angular">
+
+```typescript
+import { Component } from '@angular/core';
+import { IGX_HIERARCHICAL_GRID_DIRECTIVES } from 'igniteui-angular/grids/hierarchical-grid';
+// import { IGX_HIERARCHICAL_GRID_DIRECTIVES } from '@infragistics/igniteui-angular/grids/hierarchical-grid'; for licensed package
+import { SINGERS } from './data';
+
+@Component({
+    selector: 'app-hierarchical-grid-row-edit',
+    templateUrl: 'hierarchical-grid-row-edit.component.html',
+    imports: [IGX_HIERARCHICAL_GRID_DIRECTIVES]
+})
+export class HierarchicalGridRowEditComponent {
+    public localdata = SINGERS;
+}
+```
+
+</PlatformBlock>
+</ComponentBlock>
+
+<PlatformBlock for="Angular">
+
+An application that still uses NgModules can import `{ComponentModule}` from the same entry point instead.
+
+</PlatformBlock>
+
+## Feature Integration
+
+Any data-changing operation of another feature ends the row edit: sorting, filtering, searching, <ComponentBlock for="Grid">grouping, </ComponentBlock>paging, row pinning, and column hiding, pinning and moving revert the pending changes, while adding or deleting a row through the API submits them. Resizing a column does not end the edit. Summaries, sorting and filtering are recalculated once the row edit is finished.<ComponentBlock for="Grid"> Expanding or collapsing a group row ends the edit and reverts the changes when a cell is in edit mode; otherwise, the row stays in edit mode.</ComponentBlock><ComponentBlock for="TreeGrid"> Expanding or collapsing a row does not end the edit.</ComponentBlock>
+
+## Styling
+
+In addition to the predefined themes, the grid could be further customized by setting some of the available CSS properties. To build a complete theme from just a few colors, see the [theming topic](theming.mdx). Give the grid a class:
+
+<PlatformBlock for="Angular">
 
 ```html
-<!-- in component.html -->
+<{ComponentSelector} class="grid"></{ComponentSelector}>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="WebComponents">
+
+```html
+<{ComponentSelector} class="grid"></{ComponentSelector}>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+```tsx
+<{ComponentSelector} className="grid"></{ComponentSelector}>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+```razor
+<{ComponentSelector} Class="grid"></{ComponentSelector}>
+```
+
+</PlatformBlock>
+
+Then set the related CSS properties for that class:
+
+```css
+.grid {
+    --ig-grid-background: #e3e3e3;
+    --ig-grid-foreground: #423589;
+}
+```
+
+The overlay takes its background and text color from the {ComponentTitle}, so these properties also color the parts that the {ComponentTitle} derives from them, such as the toolbar, the Excel style filtering menu and the summaries.
+
+<PlatformBlock for="React,WebComponents,Blazor">
+
+<Sample src="/{ComponentSample}/row-editing-style" height={560} noBackground={false} noBorder={false} spacing="md" alt="{Platform} {ComponentTitle} row editing styling sample" />
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular">
+
+### Sass Theming
+
+The theme functions and the `tokens()` mixin come from `igniteui-angular/theming`. With Sass, the overlay follows the `$background` and `$foreground` of the <ApiLink kind="sass" module="themes" type="function-grid-theme" label="grid-theme" code={true} /> function together with the rest of the {ComponentTitle}, and its default Cancel and Done buttons are [flat buttons](../../inputs/button.mdx) in the `$accent-color` of the grid theme. To style the buttons on their own, replace them with a template:
+
+```html
 <{ComponentSelector}>
     <ng-template igxRowEditActions let-endRowEdit>
         <div class="custom-buttons">
@@ -711,11 +619,10 @@ To further customize our Row Editing overlay, we can pass a custom template so w
 </{ComponentSelector}>
 ```
 
-After we've defined our custom buttons, we can make use of the <ApiLink type="function-flat-icon-button-theme" label="flat-icon-button-theme" kind="sass" module="index.html" /> to style them. You can learn more about `igx-icon-button` styling in this [topic](../icon-button.mdx#styling). We can create a custom theme for our `Done` and `Cancel`:
+Then create a <ApiLink kind="sass" module="themes" type="function-flat-icon-button-theme" label="flat-icon-button-theme" code={true} /> and include it with the <ApiLink kind="sass" module="themes" type="mixin-tokens" label="tokens" code={true} /> mixin in `.custom-buttons`, so that it applies only to these two buttons. The [Icon Button](../../icon-button.mdx#icon-button-styling) topic lists the other parameters.
 
 ```scss
-// custom.component.scss
-// ...
+@use "igniteui-angular/theming" as *;
 
 $button-theme: flat-icon-button-theme(
   $background: #e3e3e3,
@@ -727,92 +634,137 @@ $button-theme: flat-icon-button-theme(
 }
 ```
 
-We scope our `@include` statement in `.custom-buttons` so that it is only applied to the `Done`and `Cancel` buttons.
-
-### Demo
-
-After styling the banner and buttons, we also define a custom style for [the cell in edit mode](cell-editing.mdx#styling). The result of all the combined styles can be seen below:
-
-
-<Sample src="/{ComponentSample}/row-editing-style" height={560} alt="{Platform} {ComponentTitle} Row Editing Styling Example" />
-
-
-
 <DocsAside type="info">
-The sample will not be affected by the selected global theme from **Change Theme**.
+Instead of hard-coded colors, you can take the colors from a palette with the <ApiLink kind="sass" module="palettes" type="function-palette" label="palette" code={true} /> and <ApiLink kind="sass" module="palettes" type="function-color" label="color" code={true} /> functions. See the [Palettes](../../themes/sass/palettes.mdx) topic.
 </DocsAside>
 
-</PlatformBlock>
-
-<PlatformBlock for="WebComponents, Blazor, React">
-## Styling
-
-In addition to the predefined themes, the grid could be further customized by setting some of the available CSS properties. To build a complete theme from just a few colors, see the [theming topic](theming.mdx).
-In case you would like to change some of the colors, you need to set a class for the grid first:
-
-<PlatformBlock for="WebComponents">
-```html
-<{ComponentSelector} class="grid"></{ComponentSelector}>
-```
-</PlatformBlock>
-
-<PlatformBlock for="React">
-```tsx
-<{ComponentSelector} className="grid"></{ComponentSelector}>
-```
-</PlatformBlock>
-
-<PlatformBlock for="Blazor">
-```razor
-<{ComponentSelector} class="grid"></{ComponentSelector}>
-```
-</PlatformBlock>
-
-Then set the related CSS properties for that class:
-
-```css
-.grid {
-    --ig-banner-banner-background: #e3e3e3;
-    --ig-banner-banner-message-color: #423589;
-}
-```
-
-### Demo
-
-<Sample src="/{ComponentSample}/row-editing-style" height={560} alt="{Platform} {ComponentTitle} Row Editing Styling Example" />
-
+The samples below replace the text and the buttons of the overlay with templates and style them. For the styles of the cell in edit mode, see [Cell Editing](cell-editing.mdx#styling).
 
 </PlatformBlock>
 
-## Known Issues and Limitations
-
-- When the grid has no <ApiLink type="{ComponentName}" member="primaryKey" /> set and remote data scenarios are enabled (when paging, sorting, filtering, scrolling trigger requests to a remote server to retrieve the data to be displayed in the grid), a row will lose the following state after a data request completes:
-
-- Row Selection
-- Row Expand/collapse
-- Row Editing
-- Row Pinning
-
-## API References
-<ApiLink type="{ComponentName}" />
-## Additional Resources
-
-<PlatformBlock for="Angular">
-- [Build CRUD operations with igxGrid](/general/how-to/how-to-perform-crud.mdx)
-
-- [{ComponentTitle} Editing](editing.mdx)
-- [{ComponentTitle} Transactions](batch-editing.mdx)
-
-</PlatformBlock>
-
-<PlatformBlock for="Blazor">
 <ComponentBlock for="Grid">
-- [{ComponentTitle} Editing](editing.mdx)
+<PlatformBlock for="Angular">
+
+<Sample src="/grid/grid-row-edit-style" height={560} noBackground={false} noBorder={false} spacing="md" alt="Angular Grid whose row editing overlay shows a custom change count and clear and check icon buttons" />
+
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="TreeGrid">
+<PlatformBlock for="Angular">
+
+<Sample src="/tree-grid/treegrid-row-edit-style" height={560} noBackground={false} noBorder={false} spacing="md" alt="Angular Tree Grid whose row editing overlay shows a custom change count and clear and check icon buttons" />
+
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="HierarchicalGrid">
+<PlatformBlock for="Angular">
+
+<Sample src="/hierarchical-grid/hierarchical-grid-row-edit-style" height={560} noBackground={false} noBorder={false} spacing="md" alt="Angular Hierarchical Grid whose row editing overlay shows a custom change count and clear and check icon buttons" />
+
+</PlatformBlock>
 </ComponentBlock>
 
+## Accessibility
+
+### Keyboard Navigation
+
+<kbd>Enter</kbd> or <kbd>F2</kbd> on a focused editable cell puts its row in edit mode and moves focus into that cell's editor. <kbd>Tab</kbd> and <kbd>Shift</kbd> + <kbd>Tab</kbd> move through the editable cells of the row and on to the Cancel and Done buttons in the overlay; <kbd>Tab</kbd> on Done returns to the first editable cell, and <kbd>Shift</kbd> + <kbd>Tab</kbd> on Cancel to the last one. <kbd>Enter</kbd> activates a button, and <kbd>Enter</kbd> or <kbd>F2</kbd> in an editor submits the row, like Done. <kbd>Esc</kbd> leaves edit mode and discards the changes, returning focus to the {ComponentTitle} on the last active cell.<ComponentBlock for="Grid, TreeGrid, HierarchicalGrid"> The complete key list is on the [Keyboard Navigation](keyboard-navigation.mdx) page.</ComponentBlock>
+
+### Screen readers
+
+The row editing overlay opens inside the {ComponentTitle} and is hidden from assistive technology while it is closed. Its text, with the number of changed cells and hidden columns, is updated each time the change of a cell is committed to the row, for example when the focus moves to the next cell, and its Cancel and Done buttons are native buttons labelled by their text. Cells of read-only columns have `aria-readonly="true"`, and when validation fails, the cell is marked `aria-invalid` and described by the error message, and so are the default text and number inputs.
+
+## Known Limitations
+
+| Limitation | Description |
+| --- | --- |
+| Remote data without a primary key | When <ApiLink type="{ComponentName}" member="primaryKey" /> is not set and the {ComponentTitle} works with remote data (paging, sorting, filtering or scrolling request data from a server), a row loses its selection, expand/collapse and pinning state after each data request completes. Without a primary key, rows don't enter edit mode at all. |
+
+## API References
+
+<PlatformBlock for="React,WebComponents,Blazor">
+
+- <ApiLink type="{ComponentName}" />
+- <ApiLink type="Column" />
+- <ApiLink type="GridRowEditTextTemplateContext" />
+- <ApiLink type="GridRowEditActionsTemplateContext" />
+
 </PlatformBlock>
 
-Our community is active and always welcoming to new ideas.
+<PlatformBlock for="Angular">
+
+- <ApiLink type="{ComponentName}" />
+- <ApiLink type="Column" />
+- <ApiLink type="GridRowEditTextTemplateContext" />
+- <ApiLink type="GridRowEditActionsTemplateContext" />
+- <ApiLink type="{ComponentName}" member="rowEditable" />
+- <ApiLink type="{ComponentName}" member="rowEditEnter" />
+- <ApiLink type="{ComponentName}" member="rowEdit" />
+- <ApiLink type="{ComponentName}" member="rowEditDone" />
+- <ApiLink type="{ComponentName}" member="rowEditExit" />
+- <ApiLink type="{ComponentName}" member="endEdit" label="endEdit" />
+- <ApiLink type="{ComponentName}" member="primaryKey" />
+- <ApiLink type="Column" member="field" />
+- <ApiLink type="Column" member="editable" />
+- <ApiLink kind="sass" module="themes" type="function-grid-theme" label="grid-theme" />
+- <ApiLink kind="sass" module="themes" type="function-flat-icon-button-theme" label="flat-icon-button-theme" />
+
+</PlatformBlock>
+
+## Additional Resources
+
+<ComponentBlock for="Grid, TreeGrid, HierarchicalGrid">
+<PlatformBlock for="React,WebComponents,Blazor">
+
+- [Editing Overview](editing.mdx)
+- [Cell Editing](cell-editing.mdx)
+- [Row Adding](row-adding.mdx)
+- [Keyboard Navigation](keyboard-navigation.mdx)
+- [Row Actions](row-actions.mdx)
+- [{ComponentTitle} Transactions](batch-editing.mdx)
+- [{ProductName} **Forums**]({ForumsLink})
+- [{ProductName} **GitHub**]({GithubLink})
+
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="PivotGrid">
+<PlatformBlock for="React,WebComponents,Blazor">
 
 - [{ProductName} **Forums**]({ForumsLink})
 - [{ProductName} **GitHub**]({GithubLink})
+
+</PlatformBlock>
+</ComponentBlock>
+
+<ComponentBlock for="Grid">
+<PlatformBlock for="Angular">
+
+- [Editing Overview](editing.mdx)
+- [Cell Editing](cell-editing.mdx)
+- [Row Adding](row-adding.mdx)
+- [Keyboard Navigation](keyboard-navigation.mdx)
+- [Row Actions](row-actions.mdx)
+- [{ComponentTitle} Transactions](batch-editing.mdx)
+- [{ComponentTitle} overview](../data-grid.mdx)
+- [Build CRUD operations with igxGrid](../../general/how-to/how-to-perform-crud.mdx)
+- [{ProductName} **Forums**]({ForumsLink})
+- [{ProductName} **GitHub**]({GithubLink})
+
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="TreeGrid, HierarchicalGrid, PivotGrid">
+<PlatformBlock for="Angular">
+
+- [Editing Overview](editing.mdx)
+- [Cell Editing](cell-editing.mdx)
+- [Row Adding](row-adding.mdx)
+- [Keyboard Navigation](keyboard-navigation.mdx)
+- [Row Actions](row-actions.mdx)
+- [{ComponentTitle} Transactions](batch-editing.mdx)
+- [{ComponentTitle} overview](overview.mdx)
+- [Build CRUD operations with igxGrid](../../general/how-to/how-to-perform-crud.mdx)
+- [{ProductName} **Forums**]({ForumsLink})
+- [{ProductName} **GitHub**]({GithubLink})
+
+</PlatformBlock>
+</ComponentBlock>
