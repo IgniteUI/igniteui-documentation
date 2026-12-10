@@ -32,18 +32,23 @@ under the same relative path and file name.
 
 Each `images-{lang}/` folder has a `sources.json` that records, for every localized image, the
 SHA-256 of the English image it was made from. After adding, updating or removing a localized image,
-record the current English images and commit `sources.json` with the images:
+update `sources.json` and commit it with the images:
 
 ```
-npm run update:localized-images --prefix docs/xplat
+npm run update:localized-images --prefix docs/xplat -- general/nuget-manage-packages.jpg
 ```
+
+It records the images that are new to `sources.json` and drops the ones whose localized image is
+gone, but keeps the hash of every other image, so an image whose English original changed stays
+flagged until someone redoes it. Pass the path, relative to `images-{lang}/`, of each image you
+redid to record its current English image. `-- --all` records every image again.
 
 `npm run check:localized-images --prefix docs/xplat` lists the localized images that need a review:
 the English image changed, the English image was removed or renamed, the image is not recorded in
 `sources.json`, or `sources.json` records an image that is missing. Add `-- --lang=jp` to either
 command to limit it to one language.
 
-The `check-localized-images.yml` workflow runs the same check after a push to `master` or `vnext`.
+The `check-localized-images.yml` workflow runs the same check after a push to `vnext`.
 It never blocks a pull request. When a language needs a review, it opens an issue titled
 `Localized images need review ({lang})`, or updates the open one, and closes it once nothing needs
 a review.

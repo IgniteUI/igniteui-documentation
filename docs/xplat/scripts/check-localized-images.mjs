@@ -15,11 +15,20 @@ const IMAGE_EXT = new Set(['.png', '.jpg', '.jpeg', '.gif', '.svg', '.webp', '.a
 
 const arg = (name) => process.argv.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3);
 const UPDATE = process.argv.includes('--update');
+const UPDATE_ALL = process.argv.includes('--all');
 const REPORT_DIR = arg('report-dir');
 const ONLY_LANG = arg('lang');
+// Image paths to re-record with --update, relative to images-{lang}/ (a leading .../images-{lang}/ is dropped).
+const RERECORD = process.argv.slice(2).filter(a => !a.startsWith('--'))
+    .map(p => p.replace(/\\/g, '/').replace(/^(?:.*?\/)?images(?:-[^/]+)?\//, ''));
 
 const toPosix = (p) => p.split(path.sep).join('/');
-const sha256 = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+// SVG is text, so git may check it out with CRLF on Windows and LF on the CI runner.
+const sha256 = (file) => {
+    let bytes = fs.readFileSync(file);
+    if (path.extname(file).toLowerCase() === '.svg') bytes = Buffer.from(bytes.toString('latin1').replace(/\r\n/g, '\n'), 'latin1');
+    return crypto.createHash('sha256').update(bytes).digest('hex');
+};
 
 /** Image paths under dir, relative and in posix form, sorted. */
 function listImages(dir, base = dir) {
@@ -41,15 +50,19 @@ const langs = fs.readdirSync(ASSETS, { withFileTypes: true })
     .sort();
 
 let failed = false;
+const found = new Set();
 
 for (const lang of langs) {
     const dir = path.join(ASSETS, `images-${lang}`);
     const manifestFile = path.join(dir, MANIFEST);
     const manifest = readManifest(manifestFile);
     const images = listImages(dir);
+    images.forEach(rel => found.add(rel));
 
     if (UPDATE) {
+        // Keep recorded hashes unless asked, so images nobody redid stay flagged.
         const next = {};
+        const rerecorded = [];
         for (const rel of images) {
             const en = path.join(EN_IMAGES, rel);
             if (!fs.existsSync(en)) {
@@ -57,10 +70,17 @@ for (const lang of langs) {
                 failed = true;
                 continue;
             }
+            if (rel in manifest && !UPDATE_ALL && !RERECORD.includes(rel)) {
+                next[rel] = manifest[rel];
+                continue;
+            }
             next[rel] = sha256(en);
+            if (rel in manifest && manifest[rel] !== next[rel]) rerecorded.push(rel);
         }
+        const added = Object.keys(next).filter(rel => !(rel in manifest));
+        const dropped = Object.keys(manifest).filter(rel => !(rel in next));
         fs.writeFileSync(manifestFile, JSON.stringify(next, null, 2) + '\n');
-        console.log(`[${lang}] recorded ${Object.keys(next).length} image(s) in images-${lang}/${MANIFEST}`);
+        console.log(`[${lang}] images-${lang}/${MANIFEST}: ${added.length} added, ${rerecorded.length} re-recorded, ${dropped.length} dropped.`);
         continue;
     }
 
@@ -100,6 +120,11 @@ for (const lang of langs) {
     }
 }
 
+for (const rel of RERECORD.filter(rel => !found.has(rel))) {
+    console.error(`${rel} is not a localized image; nothing recorded for it.`);
+    failed = true;
+}
+
 process.exitCode = failed && !REPORT_DIR ? 1 : 0;
 
 function renderReport(lang, sections) {
@@ -117,7 +142,7 @@ function renderReport(lang, sections) {
         '### How to resolve',
         '',
         `1. Update, rename or remove the localized images in \`docs/xplat/src/assets/images-${lang}/\` to match the English images.`,
-        `2. Run \`npm run update:localized-images --prefix docs/xplat\` to record the current English images in \`sources.json\`.`,
+        `2. Run \`npm run update:localized-images --prefix docs/xplat -- <path>...\` with the path of each localized image you updated, relative to \`images-${lang}/\`, to record its current English image in \`sources.json\`. Added, renamed and removed images are recorded without a path.`,
         '3. Commit both and open a pull request. This issue is closed automatically once the change is merged.',
         '',
     );
