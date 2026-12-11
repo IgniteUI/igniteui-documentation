@@ -1,0 +1,93 @@
+---
+title: "チャート ツールチップ"
+keywords: "Charting, How Do I, Styling"
+llms:
+  description: "igFinancialChart の既定のツールチップについて説明し、カスタム テンプレートで置き換える方法と無効にする方法を示します。"
+---
+
+import { Image } from 'astro:assets';
+import ApiLink from 'igniteui-astro-components/components/mdx/ApiLink.astro';
+import imgFinancialchartJqueryDefaultTooltip from './images/financialchart_jquery_default_tooltip.PNG';
+import imgFinancialchartJqueryCustomTooltip from './images/financialchart_jquery_custom_tooltip.PNG';
+
+# チャート ツールチップ
+
+ここでは、コード例とともに、<ApiLink type="igFinancialChart" pkg="core" label="igFinancialChart" /> コントロールのツールチップを無効にする方法およびカスタム ツールチップを作成する方法を説明します。
+
+## 概要
+
+igFinancialChart コントロールで、マウス カーソルがシリーズ上にホバーするときにツールチップは表示されます。
+
+## ツールチップの概要
+
+igFinancialChart コントロールは、各データ シリーズにデフォルト ツールチップを提供します。デフォルト ツールチップは、特定の項目 (時間、開値、高値、低値、終値、出来高など) に関するすべての情報を表示し、シリーズ スタイルに一致するためにスタイルが設定されます。デフォルト ツールチップは、TooltipType プロパティを Default に設定すると表示されます。
+
+デフォルト ツールチップが適さない場合、カスタム ツールチップを設定することもできます。ツールチップは次の特性をカスタマイズできます。
+
+- ツールチップのコンテンツ
+- ツールチップのルック アンド フィール
+
+デフォルトのツールチップを使用する場合、ツールチップの構造は、igFinancialChart コントロールの <ApiLink type="igFinancialChart" member="options:tooltipTemplate" pkg="core" label="tooltipTemplate" /> オプションにテンプレート要素の ID 文字列を提供してカスタマイズできます。
+
+## デフォルト ツールチップ
+
+以下のスクリーン ショットは、igFinancialChart のデフォルト ツールチップについて紹介します。
+
+<Image src={imgFinancialchartJqueryDefaultTooltip} alt="GOOG シリーズの日付、タイトル、Open、High、Low、Close、Volume の値を表示する既定のツールチップがある igFinancialChart" />
+
+## コード例: カスタム ツールチップの表示
+
+この例は、任意のデータ ポイントの売上高の開値、高値、低値、および終値に関する情報をツールチップで表示する方法を示します。
+
+### プレビュー
+
+<Image src={imgFinancialchartJqueryCustomTooltip} alt="GOOG シリーズのタイトル、日付、Open、High、Low、Close、Volume の値を表示するカスタム ツールチップがある igFinancialChart" />
+
+図 1: カスタム ツールチップを持つ igFinancialChart コントロール
+
+## 手順
+
+1. チャートのツールチップのカスタム スタイルを追加します。
+
+   **HTML の場合:**
+
+   ```html
+   <script id="chartTooltip" type="text/tmpl">
+       <div class="ui-chart-tooltip">
+           <div>${series.title}</div>
+           <div>${item.time}</div>
+           <div>Open: ${item.open}</div>
+           <div>High: ${item.high}</div>
+           <div>Low: ${item.low}</div>
+           <div>Close: ${item.close}</div>
+           <div>Volume: ${item.volume}</div>
+       </div>
+   </script>
+   ```
+
+2. igFinancialChart にカスタム ツールチップ スタイルを設定します。
+
+   **JavaScript の場合:**
+
+   ```js
+   $("#chart").igFinancialChart({
+       dataSource: data,
+       tooltipTemplate: "chartTooltip"
+   });
+   ```
+
+## ツールチップの無効化
+
+ツールチップを表示しないために空の tooltipTemplate を設定します。
+
+**HTML の場合:**
+
+```html
+<script id="chartTooltip" type="text/tmpl"></script>
+```
+
+## 関連コンテンツ
+
+| トピック                                                   | 目的                                          |
+| ------------------------------------------------------ | ------------------------------------------- |
+| [チャート ナビゲーション](./financial-chart-chart-navigation.mdx) | このトピックは、igFinancialChart のナビゲーションについて説明します。 |

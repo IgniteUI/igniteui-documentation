@@ -70,6 +70,16 @@ describe('getPlatformContext', () => {
             .toBe('https://www.infragistics.com/api/angular/igniteui-angular/latest');
     });
 
+    it.each([undefined, 'jp'])('roots the jQuery API packages at its own, English origin for LANG_CODE %s', async (lang) => {
+        useTmpAsCwd();
+        vi.stubEnv('LANG_CODE', lang);
+        const { getPlatformContext } = await loadModule();
+        const roots = Object.values(getPlatformContext('jQuery').apiPackages).map(pkg => pkg.docRoot);
+
+        expect(roots.length).toBeGreaterThan(0);
+        expect(roots.every(root => root.startsWith('https://www.igniteui.com/api/'))).toBe(true);
+    });
+
     it('rewrites the docRoot from API_DOCS_BASE_URL', async () => {
         useTmpAsCwd();
         vi.stubEnv('API_DOCS_BASE_URL', 'https://custom.test/api');
