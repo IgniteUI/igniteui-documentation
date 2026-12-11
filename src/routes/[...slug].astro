@@ -25,12 +25,15 @@ const { Content, headings } = await render(entry);
 type EntryData = {
   title: string;
   description?: string | null;
+  llms?: { description?: string | null } | null;
   keywords?: string | null;
   tableOfContents?: false | { minHeadingLevel?: number; maxHeadingLevel?: number };
   license?: string;
 };
 
-const { title, description, keywords, tableOfContents, license } = entry.data as EntryData;
+const { title, description: ownDescription, llms, keywords, tableOfContents, license } = entry.data as EntryData;
+// A topic without a description of its own takes the one written for llms.txt.
+const description = ownDescription || llms?.description || undefined;
 const currentSlug = entry.id.replace(/\.(md|mdx)$/i, '');
 ---
 
