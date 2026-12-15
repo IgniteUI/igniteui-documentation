@@ -1,6 +1,16 @@
 # Ignite UI Documentation
 
-This public repository contains the documentation source for the Ignite UI for Angular, Ignite UI for Blazor, Ignite UI for React, Ignite UI for Web Components, Ignite UI for WinUI, and Ignite UI for Uno Platform products. They are built and hosted using Astro.
+This public repository contains the documentation source for the Ignite UI for Angular, Ignite UI for Blazor, Ignite UI for React, Ignite UI for Web Components, Ignite UI for WinUI, Ignite UI for Uno Platform, and Ignite UI for jQuery products. They are built and hosted using Astro.
+
+The products come from three doc sets, each a package under `docs/`:
+
+| Doc set | Products | Languages |
+| --- | --- | --- |
+| `docs/angular` | Angular, together with the topics it takes from `docs/xplat` | English, Japanese, Korean |
+| `docs/xplat` | React, Web Components, Blazor, WinUI, Uno Platform | English, Japanese |
+| `docs/jquery` | jQuery, with its ASP.NET MVC and ASP.NET Core wrappers | English, Japanese |
+
+The jQuery doc set stands on its own. It shares the site code in `src/` with the others, but no content: nothing is generated for it, and a change to it does not build or deploy the other doc sets. Its pull requests are built by its own workflow, `.github/workflows/ci-jquery.yml`, and a change to its English topics is carried over to the Japanese ones by the same kind of sync as for the other doc sets (see [.github/AW-README.md](.github/AW-README.md)). No workflow deploys it yet.
 
 ## Prerequisites
 
@@ -15,8 +25,9 @@ cd igniteui-documentation
 npm install
 ```
 
-Then build the snippet emitter once. Every dev and build command generates content from
-`docs/xplat`, and that generation stops with `no snippet emitter found` until it has been built:
+Then build the snippet emitter once. Every Angular and xplat dev and build command generates
+content from `docs/xplat`, and that generation stops with `no snippet emitter found` until it has
+been built (the jQuery commands generate nothing and do not need it):
 
 ```bash
 cd docs/xplat/scripts/snippet-emitter
@@ -36,6 +47,9 @@ igniteui-documentation/
 │   │   ├── public/       # Angular-specific static assets
 │   │   ├── scripts/      # Angular sync and generation scripts
 │   │   └── src/          # Angular Astro pages, MDX content, and components
+│   ├── jquery/           # jQuery documentation package: one flat folder of topics per language
+│   │   ├── scripts/      # jQuery API registry script
+│   │   └── src/          # jQuery root page and MDX content (content/en, content/jp), each with its images, toc.json and environment.json
 │   └── xplat/            # Shared xplat source for React, Web Components, Blazor, WinUI, Uno, and Angular-generated docs
 │       ├── public/       # xplat static assets
 │       ├── scripts/      # xplat generation scripts
@@ -69,13 +83,17 @@ Use the platform-specific commands from the root workspace:
 | WinUI Japanese | `npm run xplat:dev:winui:jp`
 | Uno | `npm run xplat:dev:uno`
 | Uno Japanese | `npm run xplat:dev:uno:jp`
+| jQuery | `npm run jquery:dev`
+| jQuery Japanese | `npm run jquery:dev:jp`
+
+Each product has `build` and `preview` commands named the same way, for example `npm run jquery:build:jp` and `npm run jquery:preview:jp`.
 
 
 ## Header and footer
 
 The Infragistics header and footer come from the marketing site
 (Marketing-Infragistics), which publishes them at
-`/assets/chrome/fragment.html`. Both sites (`docs/angular` and `docs/xplat`) render a **snapshot** of it kept in this
+`/assets/chrome/fragment.html`. Every doc set (`docs/angular`, `docs/xplat` and `docs/jquery`) renders a **snapshot** of it kept in this
 repo, through igniteui-astro-components' `igChrome()`. Nothing is fetched at build
 time or at runtime: the chrome's CSS, JS and images are copied into the build
 and served from `{base}/_ig-chrome/{build}/`.
@@ -86,7 +104,7 @@ ig-chrome/
   production/   from https://www.infragistics.com            (`DOCS_ENV=production`)
 ```
 
-One folder serves both sites: `createDocsSite` in `src/integration.ts` picks
+One folder serves every doc set: `createDocsSite` in `src/integration.ts` picks
 `ig-chrome/production` for `DOCS_ENV=production` builds and `ig-chrome/staging`
 otherwise.
 
@@ -223,6 +241,7 @@ Use the root `check-mdx-links` scripts to validate `ApiLink` references:
 | React xplat docs | `npm run check-mdx-links:react` |
 | Web Components xplat docs | `npm run check-mdx-links:wc` |
 | Blazor xplat docs | `npm run check-mdx-links:blazor` |
+| jQuery docs (resolve only: its API reference is not deployed yet, so the links cannot be opened) | `npm run check-mdx-links:broken:jquery` |
 | Markdown reports | `npm run check-mdx-links:report:<platform>` |
 | Resolve-only broken-link reports | `npm run check-mdx-links:broken:<platform>` |
 
