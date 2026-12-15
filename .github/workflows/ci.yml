@@ -38,31 +38,46 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          # The merge commit and its parents: the next step compares it with the base branch.
+          fetch-depth: 2
+
+      # A pull request that changes only the jQuery doc set has nothing to build here: that doc set
+      # shares no content with these and has its own CI (ci-jquery.yml). The job still runs and
+      # passes with its steps skipped, because the branch ruleset requires its checks, and a
+      # workflow left out by a path filter would leave them waiting forever.
+      - name: See whether the change needs this build
+        id: changes
+        run: node scripts/changed-doc-sets.mjs >> "$GITHUB_OUTPUT"
 
       - name: Use Node.js 24.x
+        if: steps.changes.outputs.angular-xplat == 'true'
         uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: 'npm'
 
       - name: Install dependencies
+        if: steps.changes.outputs.angular-xplat == 'true'
         run: npm ci
 
       # Generating a topic emits its json-snippet fences, which the product's code generating
       # renderer does — it ships in igniteui-webcomponents-core, so this needs nothing but npm.
       - name: Build the snippet emitter
+        if: steps.changes.outputs.angular-xplat == 'true'
         working-directory: docs/xplat/scripts/snippet-emitter
         run: |
           npm install --no-audit --no-fund
           npm run build
 
       - name: Build ${{ matrix.platform }}
+        if: steps.changes.outputs.angular-xplat == 'true'
         run: npm run xplat:build:${{ matrix.platform }}
         env:
           DOCS_TOC_STRICT: 'true'
 
       - name: Build Angular Unique
-        if: matrix.platform == 'angular'
+        if: steps.changes.outputs.angular-xplat == 'true' && matrix.platform == 'angular'
         run: npm run angular:build
         env:
           DOCS_TOC_STRICT: 'true'
