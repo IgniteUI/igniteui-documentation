@@ -10,11 +10,19 @@ translate English documentation into Japanese when changes are pushed to
 |---|---|---|
 | `workflows/sync-jp-docs-angular.md` | `workflows/sync-jp-docs-angular.lock.yml` | `docs/angular/src/content/en/**` on `vnext` |
 | `workflows/sync-jp-docs-xplat.md` | `workflows/sync-jp-docs-xplat.lock.yml` | `docs/xplat/src/content/en/**` on `vnext` |
+| `workflows/sync-jp-docs-jquery.md` | `workflows/sync-jp-docs-jquery.lock.yml` | `docs/jquery/src/content/en/**` on `vnext` |
 
 The `.md` files are the human-editable source. The `.lock.yml` files are
 auto-generated and are what GitHub Actions actually executes. **Do not edit
 `.lock.yml` files directly.** After changing a workflow `.md`, run `gh aw compile`
 and commit the regenerated `.lock.yml` file(s) (and `actions-lock.json` if it changed).
+
+The jQuery workflow syncs text only. The jQuery doc set keeps a picture folder
+per language, and the agent cannot copy files, so its pull request lists what
+is left for a person under "Pictures to add", "Addresses that changed" (a
+removed or renamed topic needs a redirect) and "Not synced". When an English
+topic gets a new picture, the Japanese build of that pull request fails until
+the picture is added to `docs/jquery/src/content/jp/images/`.
 
 ## How to update a workflow
 
