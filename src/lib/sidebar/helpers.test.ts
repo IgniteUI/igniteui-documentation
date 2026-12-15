@@ -3,6 +3,7 @@ import {
     getActiveLabel,
     getAncestorTrail,
     getBreadcrumb,
+    getBreadcrumbTrail,
     hasActive,
     isActive,
     isGroup,
@@ -17,7 +18,7 @@ import type { SidebarEntry, SidebarGroup } from './types';
  *
  *   Grids & Lists            (root group)
  *     └ Data Grid            (nested group)
- *         └ Editing          (nested group)
+ *         └ Editing          (nested group, overviewSlug grids/data-grid/editing)
  *             ├ Overview     grids/data-grid/editing
  *             └ Cell Editing grids/data-grid/editing/cell
  *     └ List                 grids/list
@@ -36,6 +37,7 @@ const tree = (): SidebarEntry[] => [
                     {
                         label: 'Editing',
                         collapsed: true,
+                        overviewSlug: 'grids/data-grid/editing',
                         items: [
                             { label: 'Overview', slug: 'grids/data-grid/editing' },
                             { label: 'Cell Editing', slug: 'grids/data-grid/editing/cell' },
@@ -215,5 +217,33 @@ describe('getBreadcrumb', () => {
 
     it('returns an empty array when the slug is not in the tree', () => {
         expect(getBreadcrumb(tree(), 'charts/pie')).toEqual([]);
+    });
+});
+
+describe('getBreadcrumbTrail', () => {
+    it('gives each crumb the slug of its page and none to a group without one', () => {
+        expect(getBreadcrumbTrail(tree(), 'grids/data-grid/editing/cell')).toEqual([
+            { label: 'Data Grid' },
+            { label: 'Editing', slug: 'grids/data-grid/editing' },
+            { label: 'Cell Editing', slug: 'grids/data-grid/editing/cell' },
+        ]);
+    });
+
+    it('gives a group and its Overview the same slug on the group page', () => {
+        expect(getBreadcrumbTrail(tree(), 'grids/data-grid/editing')).toEqual([
+            { label: 'Data Grid' },
+            { label: 'Editing', slug: 'grids/data-grid/editing' },
+            { label: 'Overview', slug: 'grids/data-grid/editing' },
+        ]);
+    });
+
+    it('returns just the leaf for a page directly under a root group', () => {
+        expect(getBreadcrumbTrail(tree(), 'general/getting-started')).toEqual([
+            { label: 'Getting Started', slug: 'general/getting-started' },
+        ]);
+    });
+
+    it('returns an empty array when the slug is not in the tree', () => {
+        expect(getBreadcrumbTrail(tree(), 'charts/pie')).toEqual([]);
     });
 });

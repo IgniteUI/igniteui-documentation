@@ -14,3 +14,10 @@ export type {
   SidebarBadge,
   SidebarBadgeVariant,
 } from 'igniteui-astro-components/lib/sidebar/types';
+
+declare module 'igniteui-astro-components/lib/sidebar/types' {
+  interface SidebarGroup {
+    /** Slug of the page the group's toc entry links to, which the sidebar lists as its Overview. The renderer ignores it. */
+    overviewSlug?: string;
+  }
+}
