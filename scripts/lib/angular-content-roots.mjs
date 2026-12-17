@@ -33,10 +33,12 @@ export const ANGULAR_OVERLAY_ROOT = 'docs/xplat/generated/Angular';
 
 /**
  * Overlay subtrees, relative to `{lang}/components`, that the site does not
- * serve: `changelog/` and `grids/` stay Angular-owned even though xplat emits
- * them too.
+ * serve: `changelog/` stays Angular-owned even though xplat emits it too.
+ * `grids/` needs no exclude: the generator emits a `grids/` page for Angular
+ * only when the xplat TOC lists it for Angular, and Angular keeps its own grid
+ * topics otherwise.
  */
-export const ANGULAR_OVERLAY_EXCLUDE = ['changelog/**', 'grids/**'];
+export const ANGULAR_OVERLAY_EXCLUDE = ['changelog/**'];
 
 /** The docs/angular npm script that generates each language's overlay. */
 export const OVERLAY_GENERATE_SCRIPTS = { en: 'xplat:generate', jp: 'xplat:generate:jp' };
@@ -123,8 +125,8 @@ export function isShadowedAuthoredFile(filePath) {
     const parsed = parseAngularPath(filePath);
     if (parsed?.root !== ANGULAR_AUTHORED_ROOT || componentsRel(parsed.rest) === null) return false;
     const overlayCandidate = peerPath(parsed);
-    // An overlay file the site excludes shadows nothing — `grids/` and
-    // `changelog/` stay Angular-owned even though xplat also emits them.
+    // An overlay file the site excludes shadows nothing — `changelog/` stays
+    // Angular-owned even though xplat also emits it.
     return !isUnservedOverlayFile(overlayCandidate) && existsSync(overlayCandidate);
 }
 
