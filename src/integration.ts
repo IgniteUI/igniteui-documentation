@@ -1004,7 +1004,7 @@ export function createDocsSite(options: CreateDocsSiteOptions = {} as CreateDocs
                 selectedPackage,
                 head: [...gtmHead, ...platformHead, ...codeViewHead, ...chromeHead, ...head],
             }),
-            igChrome({ snapshot: chromeSnapshot(mode, navLang), lang: navLang }),
+            igChrome({ snapshot: chromeSnapshot(mode, navLang) }),
             ...(base ? [createBasePrependIntegration(base)] : []),
             ...extraIntegrations,
         ],
