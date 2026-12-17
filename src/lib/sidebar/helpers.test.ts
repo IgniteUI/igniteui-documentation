@@ -223,6 +223,7 @@ describe('getBreadcrumb', () => {
 describe('getBreadcrumbTrail', () => {
     it('gives each crumb the slug of its page and none to a group without one', () => {
         expect(getBreadcrumbTrail(tree(), 'grids/data-grid/editing/cell')).toEqual([
+            { label: 'Grids & Lists' },
             { label: 'Data Grid' },
             { label: 'Editing', slug: 'grids/data-grid/editing' },
             { label: 'Cell Editing', slug: 'grids/data-grid/editing/cell' },
@@ -231,14 +232,16 @@ describe('getBreadcrumbTrail', () => {
 
     it('gives a group and its Overview the same slug on the group page', () => {
         expect(getBreadcrumbTrail(tree(), 'grids/data-grid/editing')).toEqual([
+            { label: 'Grids & Lists' },
             { label: 'Data Grid' },
             { label: 'Editing', slug: 'grids/data-grid/editing' },
             { label: 'Overview', slug: 'grids/data-grid/editing' },
         ]);
     });
 
-    it('returns just the leaf for a page directly under a root group', () => {
+    it('keeps the root group above a page directly under it', () => {
         expect(getBreadcrumbTrail(tree(), 'general/getting-started')).toEqual([
+            { label: 'General' },
             { label: 'Getting Started', slug: 'general/getting-started' },
         ]);
     });

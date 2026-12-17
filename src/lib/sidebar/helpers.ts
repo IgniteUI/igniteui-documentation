@@ -87,8 +87,10 @@ export interface Crumb {
 }
 
 /**
- * `getBreadcrumb` with each crumb's page: a group's `overviewSlug`, when its
- * toc entry links to a page, and the active link's own slug.
+ * The breadcrumb trail with each crumb's page: a group's `overviewSlug`, when
+ * its toc entry links to a page, and the active link's own slug. Unlike
+ * `getBreadcrumb`, it keeps the root group, which in the tocs is a category
+ * such as Charts, not the site title.
  */
 export const getBreadcrumbTrail = (
   items: SidebarEntry[],
@@ -103,7 +105,7 @@ export const getBreadcrumbTrail = (
       ]);
       if (found.length > 0) return found;
     } else if (isActive(item.slug, currentSlug)) {
-      return [...trail.slice(1), { label: item.label, slug: item.slug }];
+      return [...trail, { label: item.label, slug: item.slug }];
     }
   }
   return [];
