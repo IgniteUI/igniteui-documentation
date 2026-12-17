@@ -579,7 +579,8 @@ The implicit value is enough to format or style what the cell shows. To read oth
     <igx-column dataType="boolean" field="Subscription">
         <ng-template igxCell let-cell="cell">
             <!-- Bind the cell value through the ngModel directive and update the data source when the value is changed in the template -->
-            <input type="checkbox" [ngModel]="cell.value" (ngModelChange)="cell.update($event)" />
+            <input type="checkbox" [ngModel]="cell.value" (ngModelChange)="cell.update($event)"
+                (keydown.space)="$event.stopPropagation()" />
         </ng-template>
     </igx-column>
 </igx-grid>
@@ -618,7 +619,8 @@ public subscriptionCellTemplate = (ctx: IgcCellTemplateContext) => {
     // live() compares the value with the box, which the user changes
     return html`
         <input type="checkbox" .checked="${live(ctx.cell.value)}"
-            @change="${(e: Event) => this.updateSubscription(e, ctx.cell)}" />
+            @change="${(e: Event) => this.updateSubscription(e, ctx.cell)}"
+            @keydown="${(e: KeyboardEvent) => { if (e.key === ' ') e.stopPropagation(); }}" />
     `;
 }
 
@@ -655,7 +657,8 @@ function nameCellTemplate(ctx: IgrCellTemplateContext) {
 function subscriptionCellTemplate(ctx: IgrCellTemplateContext) {
     return (
         <input type="checkbox" checked={ctx.cell.value}
-            onChange={(e) => ctx.cell.update(e.target.checked)} />
+            onChange={(e) => ctx.cell.update(e.target.checked)}
+            onKeyDown={(e) => { if (e.key === " ") e.stopPropagation(); }} />
     );
 }
 
@@ -696,7 +699,8 @@ registerScript("NameCellTemplate", (ctx) => {
 registerScript("SubscriptionCellTemplate", (ctx) => {
     return html`
         <input type="checkbox" .checked=${ctx.cell.value}
-            @change=${(e) => updateSubscription(e, ctx.cell)} />
+            @change=${(e) => updateSubscription(e, ctx.cell)}
+            @keydown=${(e) => { if (e.key === ' ') e.stopPropagation(); }} />
     `;
 });
 
@@ -720,6 +724,8 @@ function formatTitleCase(value) {
 ```
 
 </PlatformBlock>
+
+Stopping `keydown` for Space on the checkbox lets Space toggle it. Without it, the grid takes the key for its keyboard navigation.
 
 <PlatformBlock for="Angular">
 
@@ -1532,7 +1538,7 @@ The cell template that renders the nested data<PlatformBlock for="React,WebCompo
                         </igx-expansion-panel-description>
                     </igx-expansion-panel-header>
                     <igx-expansion-panel-body>
-                        <div class="description">
+                        <div class="description" (keydown)="$event.stopPropagation()">
                             <igx-input-group>
                                 <label igxLabel for="title">Title</label>
                                 <input type="text" name="title" igxInput [(ngModel)]="person.Title" style="text-overflow: ellipsis;" />
@@ -1570,7 +1576,7 @@ public addressCellTemplate = (ctx: IgcCellTemplateContext) => {
             <div slot="title" style="font-size: 1.1em; font-weight: bold; margin-top: 1rem; margin-bottom: 0.25rem;">
             ${ctx.cell.value[0].Name}
             </div>
-            <div class="description">
+            <div class="description" @keydown=${(e: KeyboardEvent) => e.stopPropagation()}>
                 <div style="display: flex; align-items: center;">
                     <div for="title" style="width: 2rem; margin: 0rem;">Title</div>
                     <input id='Title' type="text" name="title" value="${ctx.cell.value[0].Title}" style="text-overflow: ellipsis;" />
@@ -1600,7 +1606,7 @@ function addressCellTemplate(ctx: IgrCellTemplateContext) {
                   <div slot="title" style={{fontSize: "1.1em", fontWeight: "bold", marginTop: "1rem", marginBottom: "0.25rem"}}>
                       {value.Name}
                   </div>
-                  <div className="description">
+                  <div className="description" onKeyDown={(e) => e.stopPropagation()}>
                       <IgrInput type="text" label="Title" name="title" value={value.Title} style={{textOverflow: "ellipsis"}}
                           onInput={(e: CustomEvent<string>) => {
                               value.Title = e.detail;
@@ -1646,7 +1652,7 @@ registerScript("WebGridNestedDataCellTemplate", (ctx) => {
         <h3 slot="title">
         ${person.Name}
         </h3>
-        <div class="description">
+        <div class="description" @keydown=${(e) => e.stopPropagation()}>
             <div>
                 <label for="title">Title</label>
                 <input id='Title' type="text" name="title" value="${person.Title}" style="text-overflow: ellipsis;" />
@@ -1663,6 +1669,8 @@ registerScript("WebGridNestedDataCellTemplate", (ctx) => {
 ```
 
 </PlatformBlock>
+
+Stopping `keydown` on the container keeps Space, the arrow keys, Home and End in the inputs. Without it, the grid takes them for its keyboard navigation.
 
 The result:
 
@@ -2482,7 +2490,7 @@ Your responsibilities:
 
 - Give the Data Grid an accessible name, for example with `aria-label` or `aria-labelledby` on the grid element. The Data Grid doesn't set one.
 - Give icons and icon-only buttons that you place in cell and header templates an accessible name.
-- Test the focusable elements that you place in cell templates with the keyboard. The Data Grid handles the arrow keys, Enter, F2, Esc and Space on the body, so these elements may need to handle the keys that they use.
+- Test the focusable elements that you place in cell templates with the keyboard. The Data Grid handles the arrow keys, Home, End, Page Up, Page Down, Enter, F2, Esc and Space on the body, so these elements may need to handle the keys that they use.
 - When you override the theme colors, keep a contrast ratio of at least 4.5:1 for the text of the headers and the cells, as [1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum) requires, and keep the border of the active cell visible. See [Styling](#styling).
 
 ## Troubleshooting
