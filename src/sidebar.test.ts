@@ -72,6 +72,35 @@ describe('buildSidebarFromToc', () => {
         });
     });
 
+    it('keeps the slug of a header page on the group', () => {
+        writeDoc('grids/index.mdx');
+        const sidebar = build([
+            { name: 'Grids', header: true, href: 'grids/index.mdx' },
+        ]);
+
+        expect(asGroup(sidebar[0]).overviewSlug).toBe('grids');
+    });
+
+    it('keeps the slug of a nested group page on the group', () => {
+        writeDoc('grids/data-grid.mdx');
+        writeDoc('grids/editing.mdx');
+        const sidebar = build([
+            { name: 'Grids', header: true },
+            { name: 'Data Grid', href: 'grids/data-grid.mdx', items: [{ name: 'Editing', href: 'grids/editing.mdx' }] },
+        ]);
+
+        expect(asGroup(asGroup(sidebar[0]).items[0]).overviewSlug).toBe('grids/data-grid');
+    });
+
+    it('leaves the slug off a group without a page of its own', () => {
+        writeDoc('grids/editing.mdx');
+        const sidebar = build([
+            { name: 'Data Grid', items: [{ name: 'Editing', href: 'grids/editing.mdx' }] },
+        ]);
+
+        expect(asGroup(sidebar[0]).overviewSlug).toBeUndefined();
+    });
+
     it('drops items whose file does not exist', () => {
         writeDoc('grids/grid.mdx');
         const sidebar = build([

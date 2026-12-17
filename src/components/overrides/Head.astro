@@ -14,8 +14,10 @@
  */
 import { Schema } from 'astro-seo-schema';
 import { sidebar as sidebarData, title as siteTitle, navLang } from 'virtual:docs-template/site-meta';
-import { getBreadcrumb } from 'igniteui-astro-components/lib/sidebar/helpers';
-import type { SidebarEntry } from 'igniteui-astro-components/lib/sidebar/types';
+import { platform } from 'virtual:docs-template/nav-html';
+import { IGDOCS_PLATFORMS } from '../../platform';
+import { getBreadcrumbTrail } from '../../lib/sidebar/helpers';
+import type { SidebarEntry } from '../../lib/sidebar/types';
 
 export interface Props {
   title?: string | null;
@@ -25,26 +27,34 @@ export interface Props {
 
 const { title, description, currentSlug = '' } = Astro.props;
 
-const pageUrl = Astro.url.href;
+// In a build `Astro.url` ends in `.html` (`build.format: 'file'`), but the page is served without it.
+const pageUrl = Astro.url.href.replace(/\.html$/, '');
 const resolvedSidebar = sidebarData as SidebarEntry[];
 
 // Map internal locale codes to BCP-47 language tags.
 const langMap: Record<string, string> = { en: 'en', jp: 'ja', kr: 'ko' };
 const inLanguage = langMap[navLang] ?? 'en';
 
-// Build breadcrumb labels: [siteTitle, ...crumb labels]
-const crumbLabels = currentSlug ? getBreadcrumb(resolvedSidebar, currentSlug) : [];
-const allCrumbs = [siteTitle, ...crumbLabels];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const urlOf = (path: string) => new URL(`${base}${path}`, Astro.url).href;
 
-// Only the last breadcrumb item (current page) has a resolvable URL.
-// Intermediate items omit `item` since getBreadcrumb returns labels only.
-const breadcrumbItems = allCrumbs.map((name, index) => ({
+// The site title links to the Getting Started page, which the docs root opens.
+const root = Object.values(IGDOCS_PLATFORMS).find((p) => p.key === platform && p.lang === navLang)?.root ?? '/';
+
+// Google requires an `item` on every crumb but the last, so a category without a page of its own is left out.
+const trail = currentSlug ? getBreadcrumbTrail(resolvedSidebar, currentSlug) : [];
+const leaf = trail.pop();
+const crumbs = [
+  { name: siteTitle, url: urlOf(root) },
+  ...trail.flatMap(({ label, slug }) => (slug === undefined ? [] : [{ name: label, url: urlOf(`/${slug}`) }])),
+  ...(leaf ? [{ name: leaf.label, url: pageUrl }] : []),
+];
+
+const breadcrumbItems = crumbs.map(({ name, url }, index) => ({
   '@type': 'ListItem' as const,
   position: index + 1,
   name,
-  ...(index === allCrumbs.length - 1
-    ? { item: { '@type': 'WebPage' as const, '@id': pageUrl } }
-    : {}),
+  item: { '@type': 'WebPage' as const, '@id': url },
 }));
 
 const infragistics = {

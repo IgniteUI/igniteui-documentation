@@ -117,6 +117,7 @@ function convertTocItem(
                 overviewEntry.badges = [{ text: 'Premium', variant: 'premium' }];
             }
             group.items.push(overviewEntry);
+            group.overviewSlug = overviewEntry.slug;
         }
         for (const child of item.items) {
             const entry = convertTocItem(docsDirs, child, exclude, depth + 1);
@@ -251,6 +252,7 @@ export function buildSidebarFromToc({
                     overviewEntry.badges = [{ text: 'Premium', variant: 'premium' }];
                 }
                 currentGroup.items.push(overviewEntry);
+                currentGroup.overviewSlug = overviewEntry.slug;
             }
             continue;
         }
