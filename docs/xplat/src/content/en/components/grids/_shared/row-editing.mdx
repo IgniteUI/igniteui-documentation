@@ -5,7 +5,7 @@ keywords: "{Platform}, {ComponentKeywords}, {ProductName}, Infragistics"
 license: commercial
 last_updated: "2026-11-30"
 mentionedTypes: [{ComponentApiMembers}]
-sharedComponents: ["Grid", "TreeGrid", "PivotGrid", "HierarchicalGrid"]
+sharedComponents: ["Grid", "TreeGrid", "HierarchicalGrid"]
 namespace: Infragistics.Controls
 _canonicalLink: "{CanonicalLinkToGridRowEditing}"
 llms:
@@ -19,7 +19,7 @@ import ApiLink from 'igniteui-astro-components/components/mdx/ApiLink.astro';
 
 # Row Editing
 
-Row Editing in the {Platform} {ComponentTitle} lets users change the cells of a row and confirm or discard all of them together. Set <ApiLink type="{ComponentName}" member="rowEditable" /> on the {ComponentTitle}, then press <kbd>Enter</kbd> on a cell or double-click it to start editing its row; the row stays in edit mode until Done or Cancel. Pending values are held by the grid's transaction service, and the full CRUD API is available for programmatic edits. This topic assumes the {ComponentTitle} is installed and bound to data — see <ComponentBlock for="Grid">[Getting Started](../data-grid.mdx)</ComponentBlock><ComponentBlock for="TreeGrid, HierarchicalGrid, PivotGrid">[Getting Started](overview.mdx)</ComponentBlock>.
+Row Editing in the {Platform} {ComponentTitle} lets users change the cells of a row and confirm or discard all of them together. Set <ApiLink type="{ComponentName}" member="rowEditable" /> on the {ComponentTitle}, then press <kbd>Enter</kbd> on a cell or double-click it to start editing its row; the row stays in edit mode until Done or Cancel. Pending values are held by the grid's transaction service, and the full CRUD API is available for programmatic edits. This topic assumes the {ComponentTitle} is installed and bound to data — see <ComponentBlock for="Grid">[Getting Started](../data-grid.mdx)</ComponentBlock><ComponentBlock for="TreeGrid, HierarchicalGrid">[Getting Started](overview.mdx)</ComponentBlock>.
 
 ## Live Demo
 
@@ -198,14 +198,21 @@ constructor() {
     <igx-row-island [key]="'Albums'" primaryKey="Album" [autoGenerate]="false" [rowEditable]="true">
         <igx-column field="Album" [dataType]="'string'"></igx-column>
         <igx-column field="LaunchDate" header="Launch Date" [dataType]="'date'"></igx-column>
-        <igx-column field="BillboardReview" header="Billboard Review" [dataType]="'number'"></igx-column>
-        <igx-column field="USBillboard200" header="US Billboard 200" [dataType]="'number'"></igx-column>
+        <igx-column field="BillboardReview" header="Billboard Review" [dataType]="'string'"></igx-column>
+        <igx-column field="USBillboard200" header="US Billboard 200" [dataType]="'string'"></igx-column>
         <igx-row-island [key]="'Songs'" primaryKey="Number" [autoGenerate]="false" [rowEditable]="true">
             <igx-column field="Number" header="No."></igx-column>
             <igx-column field="Title"></igx-column>
             <igx-column field="Released" [dataType]="'date'"></igx-column>
             <igx-column field="Genre"></igx-column>
         </igx-row-island>
+    </igx-row-island>
+
+    <igx-row-island [key]="'Tours'" primaryKey="Tour" [autoGenerate]="false" [rowEditable]="true">
+        <igx-column field="Tour"></igx-column>
+        <igx-column field="StartedOn" header="Started on"></igx-column>
+        <igx-column field="Location"></igx-column>
+        <igx-column field="Headliner"></igx-column>
     </igx-row-island>
 </igx-hierarchical-grid>
 ```
@@ -359,7 +366,6 @@ public rowEditTextTemplate = (ctx: IgcGridRowEditTextTemplateContext) => {
 
 </PlatformBlock>
 
-<ComponentBlock for="Grid, TreeGrid, HierarchicalGrid">
 <PlatformBlock for="React">
 
 ```tsx
@@ -373,7 +379,6 @@ const rowEditTextTemplate = (ctx: IgrGridRowEditTextTemplateContext) => {
 ```
 
 </PlatformBlock>
-</ComponentBlock>
 
 <PlatformBlock for="Blazor">
 
@@ -419,7 +424,6 @@ public rowEditActionsTemplate = (ctx: IgcGridRowEditActionsTemplateContext) => {
 
 </PlatformBlock>
 
-<ComponentBlock for="Grid, TreeGrid, HierarchicalGrid">
 <PlatformBlock for="React">
 
 ```tsx
@@ -435,7 +439,6 @@ const rowEditActionsTemplate = (ctx: IgrGridRowEditActionsTemplateContext) => {
 ```
 
 </PlatformBlock>
-</ComponentBlock>
 
 <PlatformBlock for="Blazor">
 
@@ -668,7 +671,7 @@ The samples below replace the text and the buttons of the overlay with templates
 
 ### Keyboard Navigation
 
-<kbd>Enter</kbd> or <kbd>F2</kbd> on a focused editable cell puts its row in edit mode and moves focus into that cell's editor. <kbd>Tab</kbd> and <kbd>Shift</kbd> + <kbd>Tab</kbd> move through the editable cells of the row and on to the Cancel and Done buttons in the overlay; <kbd>Tab</kbd> on Done returns to the first editable cell, and <kbd>Shift</kbd> + <kbd>Tab</kbd> on Cancel to the last one. <kbd>Enter</kbd> activates a button, and <kbd>Enter</kbd> or <kbd>F2</kbd> in an editor submits the row, like Done. <kbd>Esc</kbd> leaves edit mode and discards the changes, returning focus to the {ComponentTitle} on the last active cell.<ComponentBlock for="Grid, TreeGrid, HierarchicalGrid"> The complete key list is on the [Keyboard Navigation](keyboard-navigation.mdx) page.</ComponentBlock>
+<kbd>Enter</kbd> or <kbd>F2</kbd> on a focused editable cell puts its row in edit mode and moves focus into that cell's editor. <kbd>Tab</kbd> and <kbd>Shift</kbd> + <kbd>Tab</kbd> move through the editable cells of the row and on to the Cancel and Done buttons in the overlay; <kbd>Tab</kbd> on Done returns to the first editable cell, and <kbd>Shift</kbd> + <kbd>Tab</kbd> on Cancel to the last one. <kbd>Enter</kbd> activates a button, and <kbd>Enter</kbd> or <kbd>F2</kbd> in an editor submits the row, like Done. <kbd>Esc</kbd> leaves edit mode and discards the changes, returning focus to the {ComponentTitle} on the last active cell. The complete key list is on the [Keyboard Navigation](keyboard-navigation.mdx) page.
 
 ### Screen readers
 
@@ -682,89 +685,32 @@ The row editing overlay opens inside the {ComponentTitle} and is hidden from ass
 
 ## API References
 
-<PlatformBlock for="React,WebComponents,Blazor">
-
-- <ApiLink type="{ComponentName}" />
-- <ApiLink type="Column" />
-- <ApiLink type="GridRowEditTextTemplateContext" />
-- <ApiLink type="GridRowEditActionsTemplateContext" />
-
-</PlatformBlock>
-
-<PlatformBlock for="Angular">
-
 - <ApiLink type="{ComponentName}" />
 - <ApiLink type="Column" />
 - <ApiLink type="GridRowEditTextTemplateContext" />
 - <ApiLink type="GridRowEditActionsTemplateContext" />
 - <ApiLink type="{ComponentName}" member="rowEditable" />
-- <ApiLink type="{ComponentName}" member="rowEditEnter" />
-- <ApiLink type="{ComponentName}" member="rowEdit" />
-- <ApiLink type="{ComponentName}" member="rowEditDone" />
-- <ApiLink type="{ComponentName}" member="rowEditExit" />
-- <ApiLink type="{ComponentName}" member="endEdit" label="endEdit" />
-- <ApiLink type="{ComponentName}" member="primaryKey" />
+- <PlatformBlock for="Angular,WebComponents,Blazor"><ApiLink type="{ComponentName}" member="rowEditEnter" /></PlatformBlock><PlatformBlock for="React"><ApiLink type="{ComponentName}" member="onRowEditEnter" /></PlatformBlock>
+- <PlatformBlock for="Angular,WebComponents,Blazor"><ApiLink type="{ComponentName}" member="rowEdit" /></PlatformBlock><PlatformBlock for="React"><ApiLink type="{ComponentName}" member="onRowEdit" /></PlatformBlock>
+- <PlatformBlock for="Angular,WebComponents,Blazor"><ApiLink type="{ComponentName}" member="rowEditDone" /></PlatformBlock><PlatformBlock for="React"><ApiLink type="{ComponentName}" member="onRowEditDone" /></PlatformBlock>
+- <PlatformBlock for="Angular,WebComponents,Blazor"><ApiLink type="{ComponentName}" member="rowEditExit" /></PlatformBlock><PlatformBlock for="React"><ApiLink type="{ComponentName}" member="onRowEditExit" /></PlatformBlock>
+<PlatformBlock for="Angular,React,WebComponents">- <ApiLink type="{ComponentName}" member="endEdit" label="endEdit" />
+</PlatformBlock>- <ApiLink type="{ComponentName}" member="primaryKey" />
 - <ApiLink type="Column" member="field" />
 - <ApiLink type="Column" member="editable" />
-- <ApiLink kind="sass" module="themes" type="function-grid-theme" label="grid-theme" />
+<PlatformBlock for="Angular">- <ApiLink kind="sass" module="themes" type="function-grid-theme" label="grid-theme" />
 - <ApiLink kind="sass" module="themes" type="function-flat-icon-button-theme" label="flat-icon-button-theme" />
-
 </PlatformBlock>
 
 ## Additional Resources
 
-<ComponentBlock for="Grid, TreeGrid, HierarchicalGrid">
-<PlatformBlock for="React,WebComponents,Blazor">
-
 - [Editing Overview](editing.mdx)
 - [Cell Editing](cell-editing.mdx)
 - [Row Adding](row-adding.mdx)
 - [Keyboard Navigation](keyboard-navigation.mdx)
 - [Row Actions](row-actions.mdx)
 - [{ComponentTitle} Transactions](batch-editing.mdx)
-- [{ProductName} **Forums**]({ForumsLink})
+- <ComponentBlock for="Grid">[{ComponentTitle} overview](../data-grid.mdx)</ComponentBlock><ComponentBlock for="TreeGrid, HierarchicalGrid">[{ComponentTitle} overview](overview.mdx)</ComponentBlock>
+<PlatformBlock for="Angular">- [Build CRUD operations with igxGrid](../../general/how-to/how-to-perform-crud.mdx)
+</PlatformBlock>- [{ProductName} **Forums**]({ForumsLink})
 - [{ProductName} **GitHub**]({GithubLink})
-
-</PlatformBlock>
-</ComponentBlock>
-<ComponentBlock for="PivotGrid">
-<PlatformBlock for="React,WebComponents,Blazor">
-
-- [{ProductName} **Forums**]({ForumsLink})
-- [{ProductName} **GitHub**]({GithubLink})
-
-</PlatformBlock>
-</ComponentBlock>
-
-<ComponentBlock for="Grid">
-<PlatformBlock for="Angular">
-
-- [Editing Overview](editing.mdx)
-- [Cell Editing](cell-editing.mdx)
-- [Row Adding](row-adding.mdx)
-- [Keyboard Navigation](keyboard-navigation.mdx)
-- [Row Actions](row-actions.mdx)
-- [{ComponentTitle} Transactions](batch-editing.mdx)
-- [{ComponentTitle} overview](../data-grid.mdx)
-- [Build CRUD operations with igxGrid](../../general/how-to/how-to-perform-crud.mdx)
-- [{ProductName} **Forums**]({ForumsLink})
-- [{ProductName} **GitHub**]({GithubLink})
-
-</PlatformBlock>
-</ComponentBlock>
-<ComponentBlock for="TreeGrid, HierarchicalGrid, PivotGrid">
-<PlatformBlock for="Angular">
-
-- [Editing Overview](editing.mdx)
-- [Cell Editing](cell-editing.mdx)
-- [Row Adding](row-adding.mdx)
-- [Keyboard Navigation](keyboard-navigation.mdx)
-- [Row Actions](row-actions.mdx)
-- [{ComponentTitle} Transactions](batch-editing.mdx)
-- [{ComponentTitle} overview](overview.mdx)
-- [Build CRUD operations with igxGrid](../../general/how-to/how-to-perform-crud.mdx)
-- [{ProductName} **Forums**]({ForumsLink})
-- [{ProductName} **GitHub**]({GithubLink})
-
-</PlatformBlock>
-</ComponentBlock>
