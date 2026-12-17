@@ -84,25 +84,31 @@ and served from `{base}/_ig-chrome/{build}/`.
 ig-chrome/
   staging/      from https://astro-staging.infragistics.com  (default builds)
   production/   from https://www.infragistics.com            (`DOCS_ENV=production`)
+  staging-jp/     from https://astro-staging-jp.infragistics.com  (Japanese builds)
+  production-jp/  from https://jp.infragistics.com                (Japanese, `DOCS_ENV=production`)
 ```
 
 One folder serves both sites: `createDocsSite` in `src/integration.ts` picks
 `ig-chrome/production` for `DOCS_ENV=production` builds and `ig-chrome/staging`
 otherwise.
 
-- **Japanese builds** keep the legacy chrome fetched from
-  `jp.infragistics.com/navigation` until a Japanese fragment is published.
+- **Japanese builds** render the `-jp` folders: the Japanese site's own header
+  and footer (Marketing-JP-Infragistics, which exports them the same way).
 - A missing or invalid snapshot **fails the build**, naming the folder.
 - **Don't edit `ig-chrome/` by hand.** The marketing site's deploy (its
   `sync-chrome` job) runs `scripts/chrome-sync.mjs` on what it just deployed and
   opens a PR here (`chore/sync-header-footer-staging` or `…-production`) when
-  the chrome changed. Review and merge it like any other PR.
+  the chrome changed. The Japanese site's deploy does the same for the `-jp`
+  folders (`chore/sync-header-footer-staging-jp` or `…-production-jp`).
+  Review and merge it like any other PR.
 
 To sync by hand, run the script locally:
 
 ```sh
 node scripts/chrome-sync.mjs --source https://www.infragistics.com/assets/chrome/fragment.html --out ig-chrome/production
 node scripts/chrome-sync.mjs --source ../Marketing-Infragistics/dist/assets/chrome/fragment.html --out ig-chrome/staging
+node scripts/chrome-sync.mjs --source https://jp.infragistics.com/assets/chrome/fragment.html --out ig-chrome/production-jp
+node scripts/chrome-sync.mjs --source ../Marketing-JP-Infragistics/dist/assets/chrome/fragment.html --out ig-chrome/staging-jp
 ```
 
 `--source` takes a fragment URL, or the `fragment.html` of a local marketing
