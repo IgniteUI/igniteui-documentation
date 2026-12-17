@@ -1,7 +1,7 @@
 ---
 title: "{Platform} {ComponentTitle} Advanced Filtering - {ProductName}"
 description: "Advanced Filtering in the {Platform} {ComponentTitle} adds a dialog in which users build groups of filtering conditions, linked with AND or OR, across all filterable columns."
-keywords: Advanced Filtering, {Platform}, {ProductName}, Infragistics
+keywords: Advanced Filtering, {Platform}, {ComponentKeywords}, {ProductName}, Infragistics
 license: commercial
 last_updated: "2026-11-30"
 mentionedTypes: [{ComponentApiMembers}]
@@ -19,7 +19,7 @@ import ApiLink from 'igniteui-astro-components/components/mdx/ApiLink.astro';
 
 # Advanced Filtering
 
-Advanced Filtering in the {Platform} {ComponentTitle} adds a dialog in which users build groups of filtering conditions, linked with AND or OR, across all filterable columns. It is enabled with one property, opened from the grid toolbar or through the API, and works alongside the quick filter row and Excel-style filtering. This page covers enabling it, setting an initial filter, how users interact with the dialog, and styling.
+Advanced Filtering in the {Platform} {ComponentTitle} adds a dialog in which users build groups of filtering conditions, linked with AND or OR, across all filterable columns. It is enabled with one property, opened from the grid toolbar or through the API, and works alongside the quick filter row and Excel Style Filtering. This page covers enabling it, setting an initial filter, how users interact with the dialog, and styling.
 
 ## Live Demo
 
@@ -104,29 +104,62 @@ constructor() {
 
 The dialog produces a <ApiLink type="FilteringExpressionsTree" label="filtering expressions tree" /> stored in <ApiLink type="{ComponentName}" member="advancedFilteringExpressionsTree" />. Set the property to open the {ComponentTitle} with an initial advanced filter:
 
-<ComponentBlock for="Grid, TreeGrid">
+<ComponentBlock for="Grid">
 <PlatformBlock for="Angular">
 
 ```typescript
 ngAfterViewInit(): void {
     const tree = new FilteringExpressionsTree(FilteringLogic.And);
     tree.filteringOperands.push({
-        fieldName: 'ID',
+        fieldName: 'ProductName',
         condition: IgxStringFilteringOperand.instance().condition('contains'),
         searchVal: 'a',
         ignoreCase: true
     });
     const subTree = new FilteringExpressionsTree(FilteringLogic.Or);
     subTree.filteringOperands.push({
-        fieldName: 'ContactTitle',
-        condition: IgxStringFilteringOperand.instance().condition('doesNotContain'),
-        searchVal: 'b',
+        fieldName: 'QuantityPerUnit',
+        condition: IgxStringFilteringOperand.instance().condition('contains'),
+        searchVal: 'bottles',
         ignoreCase: true
     });
     subTree.filteringOperands.push({
-        fieldName: 'CompanyName',
+        fieldName: 'QuantityPerUnit',
+        condition: IgxStringFilteringOperand.instance().condition('contains'),
+        searchVal: 'jars',
+        ignoreCase: true
+    });
+    tree.filteringOperands.push(subTree);
+
+    this.grid.advancedFilteringExpressionsTree = tree;
+}
+```
+
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="TreeGrid">
+<PlatformBlock for="Angular">
+
+```typescript
+ngAfterViewInit(): void {
+    const tree = new FilteringExpressionsTree(FilteringLogic.And);
+    tree.filteringOperands.push({
+        fieldName: 'Name',
+        condition: IgxStringFilteringOperand.instance().condition('contains'),
+        searchVal: 'a',
+        ignoreCase: true
+    });
+    const subTree = new FilteringExpressionsTree(FilteringLogic.Or);
+    subTree.filteringOperands.push({
+        fieldName: 'Title',
+        condition: IgxStringFilteringOperand.instance().condition('contains'),
+        searchVal: 'Manager',
+        ignoreCase: true
+    });
+    subTree.filteringOperands.push({
+        fieldName: 'Title',
         condition: IgxStringFilteringOperand.instance().condition('startsWith'),
-        searchVal: 'c',
+        searchVal: 'Senior',
         ignoreCase: true
     });
     tree.filteringOperands.push(subTree);
@@ -412,11 +445,11 @@ By default, the dialog opens in an overlay on top of the {ComponentTitle}, and A
 
 ## Feature Integration
 
-Advanced Filtering can be enabled together with the quick filter row or Excel-style filtering. The two user interfaces work independently; the {ComponentTitle} shows the intersection of their results. See [Filtering](filtering.mdx) and [Excel Style Filtering](excel-style-filtering.mdx).
+Advanced Filtering can be enabled together with the quick filter row or Excel Style Filtering. The two user interfaces work independently; the {ComponentTitle} shows the intersection of their results. See [Filtering](filtering.mdx) and [Excel Style Filtering](excel-style-filtering.mdx).
 
 ## Styling
 
-In addition to the predefined themes, the grid could be further customized by setting some of the available CSS properties. To build a complete theme from just a few colors, see the [theming topic](theming.mdx). Give the grid a class:
+In addition to the predefined themes, customize the grid further by setting some of the available CSS properties. To build a complete theme from just a few colors, see the [theming topic](theming.mdx). Give the grid a class:
 
 <PlatformBlock for="Angular">
 
@@ -473,7 +506,7 @@ Then set the query builder properties on that class:
 
 ### Sass Theming
 
-The theme functions and the `tokens()` mixin come from `igniteui-angular/theming`. The dialog hosts a query builder, so the <ApiLink kind="sass" module="themes" type="function-query-builder-theme" label="query-builder-theme" code={true} /> function styles it: `$background`, `$foreground` and `$accent-color` set the colors of the dialog, and `$header-foreground` the color of its title. The buttons, chips, inputs and drop-downs in the dialog take their colors from the first three.
+The theme functions and the `tokens()` mixin come from `igniteui-angular/theming`. The dialog hosts a query builder, so the <ApiLink kind="sass" module="themes" type="function-query-builder-theme" label="query-builder-theme" code={true} /> function styles it: `$background`, `$foreground` and `$accent-color` set the colors of the dialog. The title, buttons, chips, inputs and drop-downs in the dialog take their colors from these three.
 
 ```scss
 @use "igniteui-angular/theming" as *;

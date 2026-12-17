@@ -103,13 +103,25 @@ Set <ApiLink type="{ComponentName}" member="allowFiltering" /> to `true` on the 
 
 </PlatformBlock>
 </ComponentBlock>
-<ComponentBlock for="Grid, TreeGrid">
+<ComponentBlock for="Grid">
 <PlatformBlock for="WebComponents">
 
 ```html
 <{ComponentSelector} auto-generate="false" allow-filtering="true">
     <igc-column field="ProductName" data-type="string"></igc-column>
     <igc-column field="UnitPrice" data-type="number" filterable="false"></igc-column>
+</{ComponentSelector}>
+```
+
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="TreeGrid">
+<PlatformBlock for="WebComponents">
+
+```html
+<{ComponentSelector} auto-generate="false" allow-filtering="true">
+    <igc-column field="Name" header="Order Product"></igc-column>
+    <igc-column field="Units" header="Units" data-type="number" filterable="false"></igc-column>
 </{ComponentSelector}>
 ```
 
@@ -206,7 +218,7 @@ public ngAfterViewInit() {
 
 </PlatformBlock>
 </ComponentBlock>
-<ComponentBlock for="Grid, HierarchicalGrid">
+<ComponentBlock for="Grid">
 <PlatformBlock for="Angular">
 
 ```typescript
@@ -223,6 +235,31 @@ public ngAfterViewInit() {
     };
     productFilteringExpressionsTree.filteringOperands.push(productExpression);
     gridFilteringExpressionsTree.filteringOperands.push(productFilteringExpressionsTree);
+
+    this.grid.filteringExpressionsTree = gridFilteringExpressionsTree;
+    this.cdr.detectChanges();
+}
+```
+
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="HierarchicalGrid">
+<PlatformBlock for="Angular">
+
+```typescript
+constructor(private cdr: ChangeDetectorRef) { }
+
+public ngAfterViewInit() {
+    const gridFilteringExpressionsTree = new FilteringExpressionsTree(FilteringLogic.And);
+    const artistFilteringExpressionsTree = new FilteringExpressionsTree(FilteringLogic.And, 'Artist');
+    const artistExpression = {
+        condition: IgxStringFilteringOperand.instance().condition('contains'),
+        fieldName: 'Artist',
+        ignoreCase: true,
+        searchVal: 'c'
+    };
+    artistFilteringExpressionsTree.filteringOperands.push(artistExpression);
+    gridFilteringExpressionsTree.filteringOperands.push(artistFilteringExpressionsTree);
 
     this.grid.filteringExpressionsTree = gridFilteringExpressionsTree;
     this.cdr.detectChanges();
@@ -408,12 +445,22 @@ this.grid.filter('Name', 'myproduct', IgxStringFilteringOperand.instance().condi
 
 </PlatformBlock>
 </ComponentBlock>
-<ComponentBlock for="Grid, HierarchicalGrid">
+<ComponentBlock for="Grid">
 <PlatformBlock for="Angular">
 
 ```typescript
 // Filter the ProductName column for values that contain "myproduct", ignoring case
 this.grid.filter('ProductName', 'myproduct', IgxStringFilteringOperand.instance().condition('contains'), true);
+```
+
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="HierarchicalGrid">
+<PlatformBlock for="Angular">
+
+```typescript
+// Filter the Artist column for values that contain "myartist", ignoring case
+this.grid.filter('Artist', 'myartist', IgxStringFilteringOperand.instance().condition('contains'), true);
 ```
 
 </PlatformBlock>
@@ -466,7 +513,7 @@ this.grid.filteringExpressionsTree = gridFilteringExpressionsTree;
 
 </PlatformBlock>
 </ComponentBlock>
-<ComponentBlock for="Grid, HierarchicalGrid">
+<ComponentBlock for="Grid">
 <PlatformBlock for="Angular">
 
 ```typescript
@@ -492,6 +539,38 @@ const priceExpression = {
 };
 priceFilteringExpressionsTree.filteringOperands.push(priceExpression);
 gridFilteringExpressionsTree.filteringOperands.push(priceFilteringExpressionsTree);
+
+this.grid.filteringExpressionsTree = gridFilteringExpressionsTree;
+```
+
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="HierarchicalGrid">
+<PlatformBlock for="Angular">
+
+```typescript
+// Multi column filtering
+
+const gridFilteringExpressionsTree = new FilteringExpressionsTree(FilteringLogic.And);
+const artistFilteringExpressionsTree = new FilteringExpressionsTree(FilteringLogic.And, 'Artist');
+const artistExpression = {
+    condition: IgxStringFilteringOperand.instance().condition('contains'),
+    fieldName: 'Artist',
+    ignoreCase: true,
+    searchVal: 'ch'
+};
+artistFilteringExpressionsTree.filteringOperands.push(artistExpression);
+gridFilteringExpressionsTree.filteringOperands.push(artistFilteringExpressionsTree);
+
+const awardsFilteringExpressionsTree = new FilteringExpressionsTree(FilteringLogic.And, 'GrammyAwards');
+const awardsExpression = {
+    condition: IgxNumberFilteringOperand.instance().condition('greaterThan'),
+    fieldName: 'GrammyAwards',
+    ignoreCase: true,
+    searchVal: 1
+};
+awardsFilteringExpressionsTree.filteringOperands.push(awardsExpression);
+gridFilteringExpressionsTree.filteringOperands.push(awardsFilteringExpressionsTree);
 
 this.grid.filteringExpressionsTree = gridFilteringExpressionsTree;
 ```
@@ -549,12 +628,25 @@ this.grid.clearFilter();
 
 </PlatformBlock>
 </ComponentBlock>
-<ComponentBlock for="Grid, HierarchicalGrid">
+<ComponentBlock for="Grid">
 <PlatformBlock for="Angular">
 
 ```typescript
 // Remove the filtering state from the ProductName column
 this.grid.clearFilter('ProductName');
+
+// Clear the filtering state from all columns
+this.grid.clearFilter();
+```
+
+</PlatformBlock>
+</ComponentBlock>
+<ComponentBlock for="HierarchicalGrid">
+<PlatformBlock for="Angular">
+
+```typescript
+// Remove the filtering state from the Artist column
+this.grid.clearFilter('Artist');
 
 // Clear the filtering state from all columns
 this.grid.clearFilter();
@@ -640,25 +732,19 @@ In the sample below, the Delivered column offers only the All, True and False co
 </PlatformBlock>
 </ComponentBlock>
 <ComponentBlock for="HierarchicalGrid">
-<PlatformBlock for="Angular,WebComponents">
+<PlatformBlock for="Angular">
 
 In the sample below, the Has Grammy Award column offers only the All, True and False conditions, and the Artist column offers case-sensitive Contains and Does Not Contain conditions, plus Empty and Not Empty.
 
 </PlatformBlock>
 </ComponentBlock>
 
-<PlatformBlock for="Angular,WebComponents">
+<PlatformBlock for="Angular">
 
 The sample extends <ApiLink type="StringFilteringOperand" /> and <ApiLink type="BooleanFilteringOperand" /> and replaces their <ApiLink type="FilteringOperand" member="operations" />:
 
-</PlatformBlock>
-
-<PlatformBlock for="Angular">
-
 ```typescript
-// grid-custom-filtering.component.ts
-
-export class GridCustomFilteringComponent {
+export class CustomFilteringComponent {
     public caseSensitiveFilteringOperand = CaseSensitiveFilteringOperand.instance();
     public booleanFilteringOperand = BooleanFilteringOperand.instance();
 }
@@ -719,10 +805,13 @@ export class BooleanFilteringOperand extends IgxBooleanFilteringOperand {
 
 </PlatformBlock>
 
+<ComponentBlock for="Grid, TreeGrid">
 <PlatformBlock for="WebComponents">
 
+The sample extends <ApiLink type="StringFilteringOperand" /> and <ApiLink type="BooleanFilteringOperand" /> and replaces their <ApiLink type="FilteringOperand" member="operations" />:
+
 ```typescript
-export class GridCustomFilteringComponent {
+export class CustomFilteringComponent {
     public caseSensitiveFilteringOperand = CaseSensitiveFilteringOperand.instance();
     public booleanFilteringOperand = BooleanFilteringOperand.instance();
 }
@@ -782,6 +871,7 @@ export class BooleanFilteringOperand extends IgcBooleanFilteringOperand {
 ```
 
 </PlatformBlock>
+</ComponentBlock>
 
 <ComponentBlock for="Grid">
 <PlatformBlock for="Angular">
@@ -880,9 +970,9 @@ constructor() {
     <igx-column field="HasGrammyAward" [dataType]="'boolean'" [filters]="booleanFilteringOperand">
         <ng-template igxCell let-cell="cell" let-val>
             @if (val) {
-                <img src="https://www.infragistics.com/angular-demos/assets/images/grid/active.png" title="True" alt="True" />
+                <img src="assets/images/grid/active.png" title="True" alt="True" />
             } @else {
-                <img src="https://www.infragistics.com/angular-demos/assets/images/grid/expired.png" title="False" alt="False" />
+                <img src="assets/images/grid/expired.png" title="False" alt="False" />
             }
         </ng-template>
     </igx-column>
@@ -892,32 +982,15 @@ constructor() {
 <Sample src="/hierarchical-grid/hierarchical-grid-custom-filtering" showThemePicker height={610} noBorder={false} spacing="md" alt="Angular Hierarchical Grid with a case-sensitive filter on the Artist column and only All, True and False on the Has Grammy Award column" />
 
 </PlatformBlock>
-<PlatformBlock for="WebComponents">
-
-```html
-<{ComponentSelector} auto-generate="false" allow-filtering="true">
-    <igc-column id="Artist" field="Artist" data-type="string"></igc-column>
-    <igc-column id="HasGrammyAward" field="HasGrammyAward" data-type="boolean"></igc-column>
-</{ComponentSelector}>
-```
-
-```ts
-constructor() {
-    var artist = document.getElementById('Artist') as IgcColumnComponent;
-    var hasGrammyAward = document.getElementById('HasGrammyAward') as IgcColumnComponent;
-    artist.filters = this.caseSensitiveFilteringOperand;
-    hasGrammyAward.filters = this.booleanFilteringOperand;
-}
-```
-
-</PlatformBlock>
 </ComponentBlock>
 
+<ComponentBlock for="Grid, TreeGrid">
 <PlatformBlock for="WebComponents">
 
 <Sample src="/{ComponentSample}/custom-filtering" showThemePicker height={600} noBorder={false} spacing="md" alt="{Platform} {ComponentTitle} with a case-sensitive text filter and a Boolean filter limited to All, True and False" />
 
 </PlatformBlock>
+</ComponentBlock>
 
 <PlatformBlock for="Angular">
 
@@ -973,7 +1046,7 @@ public matchingRecordsOnlyStrategy = new TreeGridMatchingRecordsOnlyFilteringStr
 
 ## Styling
 
-In addition to the predefined themes, the grid could be further customized by setting some of the available CSS properties. To build a complete theme from just a few colors, see the [theming topic](theming.mdx). Give the grid a class:
+In addition to the predefined themes, customize the grid further by setting some of the available CSS properties. To build a complete theme from just a few colors, see the [theming topic](theming.mdx). Give the grid a class:
 
 <PlatformBlock for="Angular">
 
