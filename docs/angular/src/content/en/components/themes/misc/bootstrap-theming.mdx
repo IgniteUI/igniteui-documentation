@@ -145,21 +145,9 @@ $bootstrap-palette: palette(
 );
 ```
 
-As you can see most of the colors in the Bootstrap palette overlap with the colors defined in the Bootstrap palette of Ignite UI for Angular. Hence, we can simply map the Bootstrap theme colors to our light or dark bootstrap palette colors.
+As you can see most of the colors in the Bootstrap palette overlap with the colors defined in the Bootstrap palette of Ignite UI for Angular. Hence, the Bootstrap components match our light palette without any changes.
 
-First, we are going to define Sass variables that extract values from the <ApiLink kind="sass" module="palettes" type="variable-light-bootstrap-palette" label="$light-bootstrap-palette" code={true} />:
-
-```scss
-// Colors from the Ignite UI light bootstrap color palette
-$light-primary: color($light-bootstrap-palette, "primary");
-$light-secondary: color($light-bootstrap-palette, "secondary");
-$light-success: color($light-bootstrap-palette, "success");
-$light-info: color($light-bootstrap-palette, "info");
-$light-warning: color($light-bootstrap-palette, "warn");
-$light-danger: color($light-bootstrap-palette, "error");
-```
-
-After that, we will create a new color palette which will be used for the dark mode of the sample:
+For the dark mode of the sample, we will create a new color palette:
 
 ```scss
 // Defining custom color palette
@@ -170,9 +158,8 @@ $custom-dark-palette: palette(
     $surface: #222
 );
 
-// Creating Sass variables for primary and secondary colors
+// Creating a Sass variable for the primary color
 $dark-primary: color($custom-dark-palette, "primary");
-$dark-secondary: color($custom-dark-palette, "secondary");
 ```
 
 <DocsAside type="info">
@@ -189,8 +176,6 @@ Ignite UI for Angular comes with predefined themes inspired by the [Bootstrap 4]
 
 The background color for our application needs to be set explicitly on the host element. In our sample, we want to use the `surface` color of the passed palette.
 
-At this point we have to modify the Bootstrap `$theme-colors` map with the Sass variables we created earlier:
-
 ```scss
 // Make sure you always include thecore mixin first
 @include core();
@@ -203,33 +188,6 @@ At this point we have to modify the Bootstrap `$theme-colors` map with the Sass 
         ::ng-deep {
             // Applying the igx predefined light bootstrap palette and theme
             @include bootstrap-light-theme($light-bootstrap-palette);
-
-            $theme-colors: (
-                "primary": $light-primary,
-                "secondary": $light-secondary,
-                "success": $light-success,
-                "info": $light-info,
-                "warning": $light-warning,
-                "danger": $light-danger
-            );
-        }
-    }
-}
-```
-
-The `light` and `dark` colors from the `$theme-colors` map, which don't have corresponding values in the Ignite UI palettes, can also be replaced with values at our discretion. For instance:
-
-```scss
-$custom-light: color($light-bootstrap-palette, "gray", 100);
-$custom-dark: color($light-bootstrap-palette, "gray", 800);
-
-:host {
-    &.light {
-        ::ng-deep {
-            $theme-colors: (
-                "light": $custom-light,
-                "dark": $custom-dark,
-            );
         }
     }
 }
@@ -237,7 +195,7 @@ $custom-dark: color($light-bootstrap-palette, "gray", 800);
 
 #### Dark mode
 
-For our dark variant, we are going to use our newly created `$custom-dark-palette`. We have to include it in the `dark` class styles and also modify the `$theme-colors` map with the new values.
+For our dark variant, we are going to use our newly created `$custom-dark-palette`. We have to include it in the `dark` class styles.
 
 All components in Ignite UI for Angular use colors from the passed palette, therefore they fit nicely in the dark mode without any additional adjustments. However, we have to do some more styling changes for the ng-bootstrap components:
 
@@ -288,30 +246,36 @@ All components in Ignite UI for Angular use colors from the passed palette, ther
                     }
                 }
             }
-            
-            // Modifying the bootstrap color map
-            $theme-colors: (
-                "primary": $dark-primary,
-                "secondary": $dark-secondary
-            );
         }
     }
 }
 ```
 
-Lastly, we need to import the Bootstrap library - _always import it at the end!_
+Lastly, load the Bootstrap library into the `ig.reset` cascade layer, so that its styles do not override the ones of the Ignite UI components:
 
 ```scss
-:host {
+// At the top of the file
+@use "sass:meta";
+
+// ...
+
+@layer ig.reset {
     ::ng-deep {
-        // Importing Bootstrap .scss file
-        // Make sure you always import it last
-        @import "~bootstrap/scss/bootstrap";
+        // Loading the Bootstrap .scss file
+        @include meta.load-css("bootstrap/scss/bootstrap");
     }
 }
 ```
 
-Once we are done with modifying the `$theme-colors` map, the bootstrap components will already use the colors from the igx `$light-bootstrap-palette` for the light mode, and `$custom-dark-palette` for the dark one.
+See [Third-party Stylesheets](/themes/sass/global-themes#third-party-stylesheets) for full guidance on how to properly include third-party stylesheets and other ways to load Bootstrap.
+
+The default Bootstrap colors match the igx `$light-bootstrap-palette`, and the rules in the `dark` class apply the colors of `$custom-dark-palette`. To compile Bootstrap with other colors, pass them with `$with`:
+
+```scss
+@include meta.load-css("bootstrap/scss/bootstrap", $with: ("primary": #09f));
+```
+
+These colors apply to both the light and the dark mode.
 
 <DocsAside type="warning">
 Be sure to place the above code inside the `::ng-deep` selector to `penetrate` the [`Emulated`](/themes/sass/component-themes#view-encapsulation) ViewEncapsulation.
