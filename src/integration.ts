@@ -123,9 +123,16 @@ const razorComponentTags = {
  *
  *   ig-chrome/production  from www.infragistics.com        production builds
  *   ig-chrome/staging     from astro-staging.infragistics.com  everything else
+ *
+ * A Japanese build renders the Japanese site's own (Marketing-JP-Infragistics),
+ * from ig-chrome/production-jp and ig-chrome/staging-jp, kept current the same
+ * way by sync PRs from that site's deploy.
  */
-const chromeSnapshot = (mode: string) =>
-    fileURLToPath(new URL(`../ig-chrome/${mode === 'production' ? 'production' : 'staging'}`, import.meta.url));
+const chromeSnapshot = (mode: string, navLang: NavLang) =>
+    fileURLToPath(new URL(
+        `../ig-chrome/${mode === 'production' ? 'production' : 'staging'}${navLang === 'jp' ? '-jp' : ''}`,
+        import.meta.url,
+    ));
 
 /**
  * Absolute directories of every installed `igniteui-theming` copy, nearest first.
@@ -858,7 +865,7 @@ export function createDocsSite(options: CreateDocsSiteOptions = {} as CreateDocs
     }];
 
     // Platform CDN entries come first so site-specific `head` entries can override.
-    const platformHead = platform ? getPlatformHead(platform, navLang) : [];
+    const platformHead = platform ? getPlatformHead(platform) : [];
 
     // highlight.js for code-tab syntax highlighting inside code-view widgets.
     const codeViewHead: HeadEntry[] = [
@@ -997,7 +1004,7 @@ export function createDocsSite(options: CreateDocsSiteOptions = {} as CreateDocs
                 selectedPackage,
                 head: [...gtmHead, ...platformHead, ...codeViewHead, ...chromeHead, ...head],
             }),
-            igChrome({ snapshot: chromeSnapshot(mode) }),
+            igChrome({ snapshot: chromeSnapshot(mode, navLang) }),
             ...(base ? [createBasePrependIntegration(base)] : []),
             ...extraIntegrations,
         ],

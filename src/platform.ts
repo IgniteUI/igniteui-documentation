@@ -6,13 +6,11 @@
  * The Infragistics header and footer are not among them: they come from the
  * marketing site's export, snapshotted in ig-chrome/ and rendered by
  * igniteui-astro-components' igChrome() (see src/integration.ts), so nothing is
- * fetched from /navigation. The legacy chrome's own assets (LEGACY_CHROME_*) are added
- * for a Japanese build only, which still renders the fetched legacy chrome
- * until the Japanese version of the new design ships.
+ * fetched from /navigation.
  *
  * Usage from astro.config.ts:
  *   import { getPlatformHead } from './src/platform.ts';
- *   // inside createDocsSite({ head: getPlatformHead('angular', 'en') })
+ *   // inside createDocsSite({ head: getPlatformHead('angular') })
  *
  */
 
@@ -84,32 +82,6 @@ const IG_STYLES: HeadEntry[] = [
     { tag: 'link', attrs: { rel: 'stylesheet', href: 'https://www.infragistics.com/assets/modern/css/animate-custom.css' } },
     { tag: 'link', attrs: { rel: 'stylesheet', href: 'https://www.infragistics.com/assets/modern/css/fontello.css' } },
     { tag: 'link', attrs: { rel: 'stylesheet', href: 'https://fonts.googleapis.com/icon?family=Material+Icons' } },
-];
-
-// ---------------------------------------------------------------------------
-// TEMPORARY — the legacy fetched chrome's own CSS and JS, Japanese builds only.
-//
-// A `lang: 'jp'` build still renders the header and footer fetched from
-// jp.infragistics.com/navigation (igniteui-astro-components' DocsLayout), and
-// that markup needs these. Every other build renders the ig-chrome/ snapshot
-// and loads none of them. Remove with the Japanese fallback.
-// ---------------------------------------------------------------------------
-const LEGACY_CHROME_STYLES: HeadEntry[] = [
-    { tag: 'link', attrs: { rel: 'stylesheet', href: 'https://www.infragistics.com/css/navigation.css' } },
-    { tag: 'link', attrs: { rel: 'stylesheet', href: 'https://www.infragistics.com/css/footer.css' } },
-];
-
-const LEGACY_CHROME_SCRIPTS: HeadEntry[] = [
-    {
-        tag: 'script',
-        attrs: {
-            src: 'https://code.jquery.com/jquery-3.1.0.js',
-            integrity: 'sha256-slogkvB1K3VOkzAI8QITxV3VzpOnkeNVsKvtkYLMjfk=',
-            crossorigin: 'anonymous',
-        },
-    },
-    { tag: 'script', attrs: { src: 'https://www.infragistics.com/assets/modern/scripts/plugins.nav.js' } },
-    { tag: 'script', attrs: { src: 'https://www.infragistics.com/assets/modern/scripts/navigation.js' } },
 ];
 
 // ---------------------------------------------------------------------------
@@ -305,22 +277,16 @@ export function getSwitcherPlatforms(current: PlatformKey, lang: NavLang): Platf
  * Pass the result directly to `createDocsSite({ head: getPlatformHead(...) })`.
  *
  * @param platform - Platform identifier.
- * @param lang - Locale. `'jp'` adds the legacy chrome's assets for an
- *   Infragistics-family platform, because a Japanese build still renders the
- *   fetched legacy chrome (temporary).
  */
-export function getPlatformHead(platform: string, lang = 'en'): HeadEntry[] {
+export function getPlatformHead(platform: string): HeadEntry[] {
     const def = PLATFORM_DEFS[platform as PlatformKey];
     if (!def) {
         console.warn(`[docs-template] Unknown platform "${platform}" — no head entries injected.`);
         return [];
     }
-    const legacyChrome = lang === 'jp' && platform !== 'appbuilder';
     return [
         { tag: 'meta', attrs: { property: 'docs:platform', content: platform } },
         ...def.styles,
-        ...(legacyChrome ? LEGACY_CHROME_STYLES : []),
         ...def.scripts,
-        ...(legacyChrome ? LEGACY_CHROME_SCRIPTS : []),
     ];
 }
