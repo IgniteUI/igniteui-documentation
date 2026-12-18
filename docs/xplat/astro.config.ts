@@ -6,6 +6,7 @@ import { IGDOCS_PLATFORMS, getSwitcherPlatforms, type NavLang } from 'docs-templ
 import { SIDEBAR_BADGE_VARIANTS } from 'docs-template/sidebar';
 import { emitsFor, forMatches } from 'docs-template/lib/platform-groups';
 import mdx from '@astrojs/mdx';
+import type { Plugin } from 'vite';
 
 // ---------------------------------------------------------------------------
 // Platform selection
@@ -56,6 +57,34 @@ const localizedDescriptionSuffix: Partial<Record<NavLang, string>> = {
 };
 
 const XPLAT_ROOT = path.join(__dirname, 'generated', platform, lang);
+
+// ---------------------------------------------------------------------------
+// @xplat-images resolution
+//
+// A non-English build looks for a localized copy in src/assets/images-{lang}
+// first, and falls back to the English image in src/assets/images.
+// See "Localized images" in scripts/README.md.
+// ---------------------------------------------------------------------------
+
+const XPLAT_IMAGES = '@xplat-images';
+const xplatImageRoots = [
+    ...(lang !== 'en' ? [path.join(__dirname, 'src', 'assets', `images-${lang}`)] : []),
+    path.join(__dirname, 'src', 'assets', 'images'),
+];
+
+// A resolve.alias cannot express a fallback, so this runs as a pre plugin.
+function vitePluginXplatImages(): Plugin {
+    return {
+        name: 'igdocs:xplat-images',
+        enforce: 'pre',
+        resolveId(source) {
+            if (source !== XPLAT_IMAGES && !source.startsWith(`${XPLAT_IMAGES}/`)) return null;
+            const rel = source.slice(XPLAT_IMAGES.length + 1);
+            const hit = xplatImageRoots.find(root => existsSync(path.join(root, rel)));
+            return path.join(hit ?? xplatImageRoots[xplatImageRoots.length - 1], rel);
+        },
+    };
+}
 
 // Resolved once at config time, used by vitePluginPlatformTokens to substitute
 // {environment:dvDemosBaseUrl} and {environment:demosBaseUrl} tokens correctly
@@ -396,12 +425,8 @@ export default createDocsSite({
     vite: {
         plugins: [
             vitePluginPlatformTokens(),
+            vitePluginXplatImages(),
         ],
-        resolve: {
-            alias: {
-                '@xplat-images': path.resolve(__dirname, 'src/assets/images'),
-            },
-        },
         server: {
             fs: { strict: false },
             ...(mode === 'development' && platform === 'Blazor' && demosBaseUrl ? {

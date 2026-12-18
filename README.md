@@ -176,10 +176,11 @@ Other available commands:
 | Scope | Command |
 |---|---|
 | Full CI simulation (preferred) | `npm run check-relative-links:ci` |
-| Both trees, no setup (skips the generate steps) | `npm run check-relative-links` |
+| Every tree, no setup (skips the generate steps) | `npm run check-relative-links` |
 | Full pipeline, combined report to file | `npm run check-relative-links:report` |
+| The jQuery doc set alone (it has nothing to generate; its own CI workflow runs this) | `npm run check-relative-links:jquery` |
 
-To check a single tree without running the generate steps, call the script directly with `--platform` (`angular`, `xplat`, `react`, `wc`, or `blazor`):
+To check a single tree without running the generate steps, call the script directly with `--platform` (`angular`, `xplat`, `react`, `wc`, `blazor`, or `jquery`):
 
 ```bash
 node scripts/check-relative-links.mjs --platform=angular
@@ -243,6 +244,7 @@ The check is read-only and reports the source file and line for missing or malfo
 
 - Angular content lives under `docs/angular/src/content/<locale>/`.
 - Shared xplat content lives under `docs/xplat/src/content/<locale>/`.
+- jQuery content lives under `docs/jquery/src/content/<locale>/` (`en` and `jp`). Each topic keeps the address it had on the old help, `/help/<slug>`. Redirects for old addresses that have no topic are not configured in this repository: they are handled by CloudFront, which IT maintains. [Issue #1174](https://github.com/IgniteUI/igniteui-documentation/issues/1174) lists them.
 - Cross-platform topics are generated to `docs/xplat/generated/Angular/` and overlaid on the Angular content at build time — they are never copied into `docs/angular/`, and xplat wins wherever both provide the same slug. Edit the xplat source; editing an Angular copy has no effect. See [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md#updating-of-data-visualization-related-topics).
 - Static images and assets are stored in the nearest product package when product-specific, or in the root `public/` directory when shared.
 

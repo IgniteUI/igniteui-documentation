@@ -1,0 +1,101 @@
+---
+title: "複数のデータ セットへのバインド"
+keywords: "Charting, Data Binding, How Do I"
+llms:
+  description: "igFinancialChart を複数の価格データ セットに同時にバインドする方法と、データ セットの項目を揃える必要がある理由を示します。"
+---
+
+import { Image } from 'astro:assets';
+import ApiLink from 'igniteui-astro-components/components/mdx/ApiLink.astro';
+import imgFinancialchartJqueryMultidata from './images/financialchart_jquery_multidata.png';
+
+# 複数のデータ セットへのバインド
+
+### 目的
+
+このトピックは、<ApiLink type="igFinancialChart" pkg="core" label="igFinancialChart" /> コントロールにデータをバインドする方法を示します。各セクションの最後で、サンプルの全コードを提供します。
+
+## 概要
+
+以下の手順は、igFinancialChart コントロールをデータ コレクションにバインドする方法を示します。 igFinancialChart は JavaScript 配列にバインドできます。ネスト コレクションもサポートされます。
+
+igFinancialChart は、データ ソースの項目の数が異なる場合、Time モードで XAxis に複数のデータ ソースをプロットできません。コントロールは複数のデータ ソースの項目も整列しません。結果として、データ ソースに対応する項目がない場合、null 項目を挿入してデータ項目を整列する必要があります。
+
+## サポートされるチャート タイプ
+
+<ApiLink type="igFinancialChart" member="options:chartType" pkg="core" label="chartType" /> プロパティは、表示するシリーズ タイプを選択できます。
+
+サポートされるシリーズ タイプ:
+
+- 棒
+- ローソク足
+- 柱状
+- 折れ線
+
+## プレビュー
+
+サンプル データにバインドした igFinancialChart コントロール:
+
+<Image src={imgFinancialchartJqueryMultidata} alt="1 つの価格ペインに 5 銘柄の株価を表示する igFinancialChart とツールバーおよびズーム ペイン" />
+
+## 概要
+
+1. データ モデルの定義
+2. igFinancialChart コントロールのインスタンスの追加
+3. (オプション) 結果の検証
+
+## 手順
+
+**データの定義**
+
+**JavaScript の場合:**
+
+```js
+function getMultiData() {
+    var data = [];
+    data.push(PriceData.AMZN());
+    data.push(PriceData.GOOG());
+    data.push(PriceData.MSFT());
+    data.push(PriceData.TGT());
+    data.push(PriceData.TSLA());
+
+    return data;
+}
+```
+
+**igFinancialChart コントロールのインスタンスの追加**
+
+igFinancialChart インスタンスを追加し、データにバインドします。
+
+**HTML の場合:**
+
+```html
+<div id="chart" style="width: 800px; height: 600px"></div>
+```
+
+**JavaScript の場合:**
+
+```js
+$(function () {
+    var data = getMultiData();
+    $("#chart").igFinancialChart({
+        dataSource: data
+    });
+});
+```
+
+**結果の確認 (オプション)**
+
+結果を検証するために、アプリケーションを実行します。igFinancialChart コントロールのデータ コレクションへのバインドが成功すれば、結果のチャートは上記に示すようなものになります。
+
+## 関連コンテンツ
+
+### トピック
+
+このトピックの追加情報については、以下のトピックも合わせてご参照ください。
+
+| トピック                                                            | 目的                                                         |
+| --------------------------------------------------------------- | ---------------------------------------------------------- |
+| [データ バインド](./financial-chart-binding-to-data.mdx)               | このトピックでは、igFinancialChart コントロールをデータにバインドする概要を提供します。       |
+| [データの単一のセットにバインド](./financial-chart-binding-to-single-data.mdx) | このトピックは、igFinancialChart コントロールを単一のデータ セットにバインドする方法を紹介します。 |
+| [ライブ データへのバインド](./financial-chart-binding-to-live-data.mdx)     | このトピックは、igFinancialChart コントロールをライブ データにバインドする方法を紹介します。    |
