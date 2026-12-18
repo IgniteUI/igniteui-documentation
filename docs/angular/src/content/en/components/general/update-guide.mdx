@@ -2,7 +2,7 @@
 title: Update Guide | Ignite UI for Angular | Infragistics
 description: Check out this article on updating how to update to a newer version of the Ignite UI for Angular library.
 keywords: ignite ui for angular, update, npm package, material components
-last_updated: "2026-10-12"
+last_updated: "2026-12-17"
 llms:
   description: "In the Ignite UI for Angular versioning the first number always matches the major version of Angular the code supports and the second is dedicated for major version releases."
 ---
@@ -151,15 +151,13 @@ Do not add scoped mode indiscriminately. Keep the default global mode for ordina
 
 Scoped mode does not universally remove the need for `::ng-deep`. Angular's Emulated View Encapsulation may still prevent selectors generated for nested or internal elements from matching. Preserve `::ng-deep` where testing shows it is required, or move that theme include to a global stylesheet. For a detached overlay, `::ng-deep` alone is insufficient; the theme must match or be inherited at the overlay outlet.
 
-Ignite UI styles now use the cascade order `ig.reset` → `ig.base` → the active design-system layer (`ig.material`, `ig.bootstrap`, `ig.fluent`, or `ig.indigo`) → `ig.derived`. If your application loads a reset or normalize stylesheet, place it in the lowest-precedence reset layer so it cannot override component styles:
+Ignite UI styles now use the cascade order `ig.reset` → `ig.base` → the active design-system layer (`ig.material`, `ig.bootstrap`, `ig.fluent`, or `ig.indigo`) → `ig.derived`. If your application loads a third-party stylesheet, import it into the lowest-precedence reset layer so it cannot override component styles:
 
 ```scss
-@layer ig.reset {
-  @import "minireset.css";
-}
+@import "minireset.css/minireset.css" layer(ig.reset);
 ```
 
-For details, see [Component Themes](/themes/sass/component-themes) and [Global Themes](/themes/sass/global-themes#excluding-components).
+In versions before 22.4.0, place the import before the Ignite UI theme. A `<link>` element or a direct entry in the `styles` array of `angular.json` cannot be layered. For details, see [Third-party Stylesheets](/themes/sass/global-themes#third-party-stylesheets) and [Component Themes](/themes/sass/component-themes).
 
 ## From 21.1.x to 22.0.x
 
