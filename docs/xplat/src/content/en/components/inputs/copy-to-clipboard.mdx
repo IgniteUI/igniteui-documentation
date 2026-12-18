@@ -1,0 +1,870 @@
+---
+title: "{Platform} Copy to Clipboard Component"
+description: "The {ProductName} Copy to Clipboard component overlays a copy button on its content and writes the rendered text to the clipboard, then shows and announces the result."
+keywords: "{Platform} Copy to Clipboard, {ProductName}, copy to clipboard, copy button, clipboard, code snippet, copy format, igcCopy, --copy command"
+license: MIT
+mentionedTypes: ["CopyToClipboard"]
+relatedComponents: ["IconButton", "Snackbar"]
+platformType: web-only
+last_updated: "2026-12-09"
+llms:
+  description: "The {ProductName} Copy to Clipboard component overlays a copy button on its content and writes the rendered text to the clipboard, then shows and announces the result."
+---
+import PlatformBlock from 'igniteui-astro-components/components/mdx/PlatformBlock.astro';
+import Sample from 'igniteui-astro-components/components/mdx/Sample.astro';
+import ApiLink from 'igniteui-astro-components/components/mdx/ApiLink.astro';
+import Anatomy from 'igniteui-astro-components/components/mdx/Anatomy.astro';
+import Badge from 'igniteui-astro-components/components/mdx/Badge.astro';
+import Faq from 'igniteui-astro-components/components/mdx/Faq.astro';
+import FaqItem from 'igniteui-astro-components/components/mdx/FaqItem.astro';
+
+{/*
+  TODO: The component is not in the API registries yet, so the API names below are written as code, not as
+  ApiLink. Switch them to ApiLink once the registries have the component.
+  TODO: Verify the React (Igr) and Blazor (Igb) wrapper names, props, the event name and the Blazor module
+  once the wrappers ship. They follow the pattern of the other wrappers.
+  TODO: Verify the version of `igniteui-webcomponents`, `igniteui-react`, `igniteui-blazor` that includes the Copy to Clipboard component.
+*/}
+
+# Copy to Clipboard Component <Badge variant="new" />
+
+The {ProductName} Copy to Clipboard component adds a copy button to any content. With one click, users copy the text of the content to the clipboard, and the component shows and announces whether the copy succeeded.
+
+## Live Demo
+
+<PlatformBlock for="Angular">
+
+<Sample src="/data-display/copy-to-clipboard-overview" height={650} position="center" noBackground={false} noBorder={false} showThemePicker={true} alt="Angular Copy to Clipboard example" />
+
+</PlatformBlock>
+
+<PlatformBlock for="React,WebComponents,Blazor">
+
+<Sample src="/inputs/copy-to-clipboard/overview" height={650} position="center" noBackground={false} noBorder={false} showThemePicker={true} alt="{Platform} Copy to Clipboard example" />
+
+</PlatformBlock>
+
+## Anatomy
+
+The {Platform} Copy to Clipboard component is made of the content you place in it, a copy button in the top inline-end corner of the content, and a visually hidden live region that announces the result.
+
+{/*
+  TODO: Anatomy image - add it under docs/xplat/src/assets/images/anatomy-content-light/ and render it with
+  <Anatomy class="copy-to-clipboard-anatomy" src={copyToClipboardAnatomy.src} alt="…" />, then match the legend below to its numbers.
+*/}
+
+<span class="ig-typography__body-2" style="display: block; margin-bottom: 24px;"><strong>1. Content:</strong> the slotted content that the component displays and copies.<br />
+<strong>2. Copy button:</strong> an icon button that copies the content. It shows on hover and on focus, and always on devices without hover.<br />
+<strong>3. Status icon:</strong> the copy icon, replaced by a success or error icon for one second after a copy.</span>
+
+```text
+<igc-copy-to-clipboard>
+├── default slot                         // the content to display and copy
+├── <igc-icon-button> ::part(button)     // the copy button; hidden with 'disable-interaction'
+│   ├── <igc-visually-hidden>            // the button name, "Copy to clipboard"
+│   ├── slot="copy-icon"                 // shown while no status shows
+│   ├── slot="success-icon"              // shown after a successful copy
+│   └── slot="error-icon"                // shown after a failed copy
+└── <igc-visually-hidden role="status">  // the live region that announces the result
+```
+
+## Getting Started
+
+To use the {Platform} Copy to Clipboard, complete the <PlatformBlock for="Angular">[{ProductName} Getting Started](../general/getting-started.mdx)</PlatformBlock><PlatformBlock for="WebComponents, React, Blazor">[{ProductName} Getting Started](../general-getting-started.mdx)</PlatformBlock> topic for the basic project setup, then register the component.
+
+<PlatformBlock for="WebComponents, Angular">
+
+The Copy to Clipboard requires `igniteui-webcomponents` 7.6.0 or later.
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular">
+
+{ProductName} renders the Copy to Clipboard as a web component, so install `igniteui-webcomponents` in your Angular project:
+
+```cmd
+npm install igniteui-webcomponents
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+The Copy to Clipboard requires `igniteui-react` 19.12.0 or later.
+
+</PlatformBlock>
+
+<PlatformBlock for="WebComponents, Angular">
+
+Import `IgcCopyToClipboardComponent` and a theme, then register the component:
+
+```ts
+import { defineComponents, IgcCopyToClipboardComponent } from 'igniteui-webcomponents';
+import 'igniteui-webcomponents/themes/light/bootstrap.css';
+
+defineComponents(IgcCopyToClipboardComponent);
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular">
+
+Add `CUSTOM_ELEMENTS_SCHEMA` to the Angular component that renders `igc-copy-to-clipboard`:
+
+```ts
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+
+@Component({
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+})
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+Import the `IgrCopyToClipboard` wrapper and a theme:
+
+```tsx
+import { IgrCopyToClipboard } from 'igniteui-react';
+import 'igniteui-webcomponents/themes/light/bootstrap.css';
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+Register the {ProductName} services:
+
+```csharp
+// in Program.cs file
+
+builder.Services.AddIgniteUIBlazor();
+```
+
+Registering `IgbCopyToClipboardModule`, the Copy to Clipboard's client resource module, is **optional**: the component loads its resources when it first renders. Listing it in `builder.Services.AddIgniteUIBlazor(typeof(IgbCopyToClipboardModule))` can be used to preload resources or to support elements created only on the client (see [Component Modules](../general-getting-started.mdx#component-modules)).
+
+Add the theme stylesheet to your host page. If you have not set up {ProductName} yet, complete the shared [Getting Started](../general-getting-started.mdx) topic first.
+
+```razor
+<link href="_content/IgniteUI.Blazor/themes/light/bootstrap.css" rel="stylesheet" />
+```
+
+</PlatformBlock>
+
+Place the content that users can copy inside the component. The content can be any HTML:
+
+<PlatformBlock for="WebComponents, Angular">
+
+```html
+<igc-copy-to-clipboard>
+  <p>Your order number is 4821-7730.</p>
+</igc-copy-to-clipboard>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+```tsx
+<IgrCopyToClipboard>
+  <p>Your order number is 4821-7730.</p>
+</IgrCopyToClipboard>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+```razor
+<IgbCopyToClipboard>
+  <p>Your order number is 4821-7730.</p>
+</IgbCopyToClipboard>
+```
+
+</PlatformBlock>
+
+The copy button sits in the top inline-end corner of the content. It fades in while the pointer is over the component or while focus is inside it, and it stays visible on devices without hover.
+
+## Usage
+
+Use the {Platform} Copy to Clipboard when users need to copy a value exactly as it is shown, such as a code snippet, a command, an API key or an order number. One click copies the whole value, so users do not have to select the text first.
+
+### Copy Format
+
+The {Platform} Copy to Clipboard copies the text of its content as it appears on the page. The `format` property sets how the whitespace of that text is written to the clipboard:
+
+| Value | Result |
+| -- | -- |
+| `plain` (default) | Collapses each run of whitespace to one space, keeps one line break between blocks, and trims the result. |
+| `preserve` | Keeps paragraph breaks and indentation, and removes only the leading and trailing line breaks. |
+
+Use `preserve` whenever the indentation and the empty lines of the content must stay as they are, for example in a code snippet:
+
+<PlatformBlock for="WebComponents, Angular">
+
+```html
+<igc-copy-to-clipboard format="preserve">
+  <pre><code>function greet(name) {
+  return `Hello, ${name}!`;
+}</code></pre>
+</igc-copy-to-clipboard>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+```tsx
+<IgrCopyToClipboard format="preserve">
+  <pre><code>{`function greet(name) {
+  return \`Hello, \${name}!\`;
+}`}</code></pre>
+</IgrCopyToClipboard>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+```razor
+<IgbCopyToClipboard Format="CopyToClipboardFormat.Preserve">
+  <pre><code>function greet(name) {
+  return `Hello, ${name}!`;
+}</code></pre>
+</IgbCopyToClipboard>
+```
+
+</PlatformBlock>
+
+### Status Feedback
+
+After each copy, the {Platform} Copy to Clipboard replaces the copy icon with a success icon when the copy succeeds, or with an error icon when it fails. Screen readers announce the result as well, through a live region that is hidden from view.
+
+While the status icon shows, the component is in the `ig-success` or `ig-error` custom state. Target it with the `:state()` selector to style the content:
+
+```css
+igc-copy-to-clipboard:state(ig-success) pre {
+  outline: 2px solid var(--ig-success-500);
+}
+```
+
+<PlatformBlock for="Angular">
+
+<Sample src="/data-display/copy-to-clipboard-status" height={200} position="center" noBackground={false} noBorder={false} showThemePicker={true} spacing="md" alt="Angular Copy to Clipboard status example" />
+
+</PlatformBlock>
+
+<PlatformBlock for="React,WebComponents,Blazor">
+
+<Sample src="/inputs/copy-to-clipboard/status" height={200} position="center" noBackground={false} noBorder={false} showThemePicker={true} spacing="md" alt="{Platform} Copy to Clipboard status example" />
+
+</PlatformBlock>
+
+### Custom Icons
+
+The {Platform} Copy to Clipboard has a slot for each icon: `copy-icon`, `success-icon` and `error-icon`. Content in a slot replaces the built-in icon of that state. Give slotted icons `aria-hidden="true"`, so that they do not change the button name.
+
+<PlatformBlock for="WebComponents, Angular">
+
+```html
+<igc-copy-to-clipboard>
+  <igc-icon name="content_paste" slot="copy-icon" aria-hidden="true"></igc-icon>
+  <igc-icon name="check_circle" slot="success-icon" aria-hidden="true"></igc-icon>
+  <p>Content to copy.</p>
+</igc-copy-to-clipboard>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+```tsx
+<IgrCopyToClipboard>
+  <IgrIcon name="content_paste" slot="copy-icon" aria-hidden="true"></IgrIcon>
+  <IgrIcon name="check_circle" slot="success-icon" aria-hidden="true"></IgrIcon>
+  <p>Content to copy.</p>
+</IgrCopyToClipboard>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+```razor
+<IgbCopyToClipboard>
+  <IgbIcon IconName="content_paste" slot="copy-icon" aria-hidden="true"></IgbIcon>
+  <IgbIcon IconName="check_circle" slot="success-icon" aria-hidden="true"></IgbIcon>
+  <p>Content to copy.</p>
+</IgbCopyToClipboard>
+```
+
+</PlatformBlock>
+
+The icons must be registered before they render.
+
+### Copy from Another Element
+
+Setting the `disableInteraction` property gives you the ability to hide the built-in button of the {Platform} Copy to Clipboard and set the copy action to be triggered from your own control instead.
+
+<PlatformBlock for="WebComponents, Angular">
+
+The `--copy` command of the [Invoker Commands API](https://developer.mozilla.org/en-US/docs/Web/API/Invoker_Commands_API) runs the copy, also while the built-in button is hidden:
+
+```html
+<igc-copy-to-clipboard id="snippet" disable-interaction>
+  <p>Some text to copy.</p>
+</igc-copy-to-clipboard>
+<button command="--copy" commandfor="snippet">Copy the snippet</button>
+```
+
+If the browser does not support the Invoker Commands API, you can still call `copy()` from the click handler of your control. `copy()` resolves with the status and the text:
+
+</PlatformBlock>
+
+<PlatformBlock for="WebComponents">
+
+```ts
+const snippet = document.querySelector('igc-copy-to-clipboard') as IgcCopyToClipboardComponent;
+
+copyButton.addEventListener('click', async () => {
+  const { status, text } = await snippet.copy();
+});
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular">
+
+```html
+<igc-copy-to-clipboard #snippet disable-interaction>
+  <p>Some text to copy.</p>
+</igc-copy-to-clipboard>
+<button (click)="copySnippet()">Copy the snippet</button>
+```
+
+```ts
+import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, viewChild } from '@angular/core';
+import type { IgcCopyToClipboardComponent } from 'igniteui-webcomponents';
+
+@Component({
+    // ...
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+})
+export class SnippetComponent {
+    private snippet = viewChild.required<ElementRef<IgcCopyToClipboardComponent>>('snippet');
+
+    public async copySnippet() {
+        const { status, text } = await this.snippet().nativeElement.copy();
+    }
+}
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+Call `copy()` from the click handler of your control. It resolves with the status and the text:
+
+```tsx
+const snippetRef = useRef<IgrCopyToClipboard>(null);
+
+const copySnippet = async () => {
+  const { status, text } = await snippetRef.current!.copy();
+};
+
+<IgrCopyToClipboard ref={snippetRef} disableInteraction={true}>
+  <p>Some text to copy.</p>
+</IgrCopyToClipboard>
+<IgrButton onClick={copySnippet}>Copy the snippet</IgrButton>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+Call `CopyAsync()` from the click handler of your control:
+
+```razor
+<IgbCopyToClipboard @ref="Snippet" DisableInteraction="true">
+  <p>Some text to copy.</p>
+</IgbCopyToClipboard>
+<IgbButton @onclick="CopySnippetAsync">Copy the snippet</IgbButton>
+
+@code {
+    private IgbCopyToClipboard Snippet;
+
+    private async Task CopySnippetAsync()
+    {
+        await Snippet.CopyAsync();
+    }
+}
+```
+
+</PlatformBlock>
+
+Browsers accept a clipboard write only during a user action, so call `copy()` directly in the click handler, with no `await` before it. `copy()` shows and announces the status, but it does not emit the `igcCopy` event.
+
+<PlatformBlock for="Angular">
+
+<Sample src="/data-display/copy-to-clipboard-external-copy" height={365} position="center" noBackground={false} noBorder={false} showThemePicker={true} spacing="md" alt="Angular Copy to Clipboard external copy example" />
+
+</PlatformBlock>
+
+<PlatformBlock for="React,WebComponents,Blazor">
+
+<Sample src="/inputs/copy-to-clipboard/external-copy" height={365} position="center" noBackground={false} noBorder={false} showThemePicker={true} spacing="md" alt="{Platform} Copy to Clipboard external copy example" />
+
+</PlatformBlock>
+
+### Reacting to the Result
+
+The {Platform} Copy to Clipboard emits the `igcCopy` event after each copy from the button or the `--copy` command. The event detail has the `status` (`'success'` or `'error'`) and the `text`. The text is there also on failure, so you can show it for a manual copy:
+
+<PlatformBlock for="WebComponents">
+
+```ts
+const snippet = document.querySelector('igc-copy-to-clipboard') as IgcCopyToClipboardComponent;
+
+snippet.addEventListener('igcCopy', ({ detail }) => {
+  if (detail.status === 'error') {
+    showManualCopyDialog(detail.text);
+  }
+});
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular">
+
+```html
+<igc-copy-to-clipboard (igcCopy)="onCopy($event)">
+  <p>Some text to copy.</p>
+</igc-copy-to-clipboard>
+```
+
+```ts
+import type { IgcCopyToClipboardEventArgs } from 'igniteui-webcomponents';
+
+public onCopy(event: CustomEvent<IgcCopyToClipboardEventArgs>) {
+    if (event.detail.status === 'error') {
+        this.showManualCopyDialog(event.detail.text);
+    }
+}
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+{/*
+  TODO: Verify the React event prop. A wrapper usually maps `igcCopy` to `onCopy`, which is also the name of the native React clipboard event.
+*/}
+
+```tsx
+<IgrCopyToClipboard onCopy={(e: CustomEvent<IgrCopyToClipboardEventArgs>) => {
+  if (e.detail.status === 'error') {
+    showManualCopyDialog(e.detail.text);
+  }
+}}>
+  <p>Some text to copy.</p>
+</IgrCopyToClipboard>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+```razor
+<IgbCopyToClipboard Copy="OnCopy">
+  <p>Some text to copy.</p>
+</IgbCopyToClipboard>
+
+@code {
+    private void OnCopy(IgbCopyToClipboardEventArgs e)
+    {
+        // e.Detail.Status is "success" or "error"; e.Detail.Text is the copied text.
+    }
+}
+```
+
+</PlatformBlock>
+
+### Button Name
+
+The default name of the {Platform} Copy to Clipboard button is "Copy to clipboard". When a page has several copy buttons, give each one a specific name through the `aria-label` of the component, which the component passes to the button:
+
+<PlatformBlock for="WebComponents, Angular">
+
+```html
+<igc-copy-to-clipboard aria-label="Copy the install command">
+  <pre><code>npm install igniteui-webcomponents</code></pre>
+</igc-copy-to-clipboard>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+```tsx
+<IgrCopyToClipboard aria-label="Copy the install command">
+  <pre><code>npm install igniteui-react</code></pre>
+</IgrCopyToClipboard>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+```razor
+<IgbCopyToClipboard aria-label="Copy the install command">
+  <pre><code>dotnet add package IgniteUI.Blazor</code></pre>
+</IgbCopyToClipboard>
+```
+
+</PlatformBlock>
+
+`aria-labelledby` and `aria-describedby` on the component also apply to the button.
+
+### Localization
+
+The {Platform} Copy to Clipboard takes the button name and the announcements from resource strings. Set the `locale` property, or register the strings of a locale, to change the language, and set `resourceStrings` to replace single strings.<PlatformBlock for="WebComponents, React"> See [Localization](../localization.mdx) for registering languages.</PlatformBlock>
+
+The component uses these strings:
+
+| Key | Use | English string |
+| -- | -- | -- |
+| `copy_to_clipboard_label` | The default button name | "Copy to clipboard" |
+| `copy_to_clipboard_success` | The announcement after a successful copy | "Content copied to clipboard successfully." |
+| `copy_to_clipboard_error` | The announcement after a failed copy | "Failed to copy content to clipboard. Please try again." |
+
+### Do/Don't
+
+Use the Copy to Clipboard for content that users copy as a whole and paste somewhere else, such as code, commands, keys and reference numbers. Leave room for the button in the top inline-end corner of the content, so that it does not cover the text.
+
+{/*
+  TODO: Do/Don't images - add them under docs/xplat/src/assets/images/copy-to-clipboard/ and render one <DoDont> block per pair.
+*/}
+
+## Properties
+
+The {Platform} Copy to Clipboard exposes properties for the copy format, the built-in button and the texts.
+
+<PlatformBlock for="WebComponents, Angular, React">
+
+| Name | Type | Default | Description |
+| -- | -- | -- | -- |
+| `disableInteraction` | `boolean` | `false` | Hides the copy button. The `--copy` command and `copy()` still copy the content. The attribute is `disable-interaction`. |
+| `format` | `'plain' \| 'preserve'` | `'plain'` | How the copied text is formatted. `plain` collapses whitespace, with one line break between blocks; `preserve` keeps paragraph breaks and indentation. |
+| `locale` | `string` | — | The locale of the component. Without it, the component uses the locale of the nearest ancestor, and then the global locale. |
+| `resourceStrings` | `ICopyToClipboardResourceStrings` | — | Replaces single strings of the current locale. |
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+| Name | Type | Default | Description |
+| -- | -- | -- | -- |
+| `DisableInteraction` | `bool` | `false` | Hides the copy button. `CopyAsync()` still copies the content. |
+| `Format` | `CopyToClipboardFormat` | `Plain` | How the copied text is formatted. `Plain` collapses whitespace, with one line break between blocks; `Preserve` keeps paragraph breaks and indentation. |
+| `Locale` | `string` | — | The locale of the component. Without it, the component uses the locale of the nearest ancestor, and then the global locale. |
+
+</PlatformBlock>
+
+## Methods
+
+<PlatformBlock for="WebComponents, Angular, React">
+
+| Name | Returns | Description |
+| -- | -- | -- |
+| `copy()` | `Promise<IgcCopyToClipboardEventArgs>` | Copies the content and resolves with the status and the text. Shows and announces the status, but does not emit `igcCopy`. Call it directly in a user action handler. |
+| `focus()` | `void` | Moves focus to the copy button. With `disableInteraction`, the component does not take focus. |
+| `blur()` | `void` | Removes focus from the copy button. |
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+| Name | Returns | Description |
+| -- | -- | -- |
+| `CopyAsync()` | `Task` | Copies the content, then shows and announces the status. Call it directly in a user action handler. |
+| `FocusComponentAsync()` | `Task` | Moves focus to the copy button. |
+| `BlurComponentAsync()` | `Task` | Removes focus from the copy button. |
+
+</PlatformBlock>
+
+## Events
+
+| Name | Description |
+| -- | -- |
+| <PlatformBlock for="WebComponents, Angular">`igcCopy`</PlatformBlock><PlatformBlock for="React">`onCopy`</PlatformBlock><PlatformBlock for="Blazor">`Copy`</PlatformBlock> | Emitted after each copy from the button or the `--copy` command. The event detail contains the `status` (`'success'` or `'error'`) and the `text`. On failure, `text` is the text that the component tried to copy. |
+
+## Styling
+
+<PlatformBlock for="Angular">
+
+<Sample src="/data-display/copy-to-clipboard-styling" height={280} position="center" noBackground={false} noBorder={false} spacing="md" alt="Angular Copy to Clipboard styling example" />
+
+</PlatformBlock>
+
+<PlatformBlock for="React,WebComponents,Blazor">
+
+<Sample src="/inputs/copy-to-clipboard/styling" height={280} position="center" noBackground={false} noBorder={false} spacing="md" alt="{Platform} Copy to Clipboard styling example" />
+
+</PlatformBlock>
+
+The {Platform} Copy to Clipboard appearance is controlled through CSS variables, a CSS part, and the theming system.
+
+### Styling Variables
+
+| Variable | What it changes |
+| -- | -- |
+| `--ig-copy-to-clipboard-foreground` | The icon color of the copy button. |
+| `--ig-copy-to-clipboard-background` | The background color of the copy button. |
+| `--ig-copy-to-clipboard-border-color` | The border color. Used in the Fluent, Bootstrap and Indigo themes. |
+| `--ig-copy-to-clipboard-hover-foreground`, `--ig-copy-to-clipboard-hover-background` | The icon and background colors on hover. |
+| `--ig-copy-to-clipboard-focus-foreground`, `--ig-copy-to-clipboard-focus-background` | The icon and background colors on keyboard focus. |
+| `--ig-copy-to-clipboard-focus-border-color` | The inner border on focus in the Fluent theme, and the focus ring in the Indigo theme. |
+| `--ig-copy-to-clipboard-focus-hover-foreground`, `--ig-copy-to-clipboard-focus-hover-background` | The icon and background colors on focus and hover. |
+| `--ig-copy-to-clipboard-active-foreground`, `--ig-copy-to-clipboard-active-background` | The icon and background colors when pressed. |
+| `--ig-copy-to-clipboard-focus-active-foreground`, `--ig-copy-to-clipboard-focus-active-background` | The icon and background colors on focus when pressed. |
+| `--ig-copy-to-clipboard-shadow-color` | The focus ring color in the Bootstrap theme. |
+| `--ig-copy-to-clipboard-success-foreground`, `--ig-copy-to-clipboard-success-background`, `--ig-copy-to-clipboard-success-border-color` | The icon, background and border colors after a successful copy. They default to the idle colors. |
+| `--ig-copy-to-clipboard-error-foreground`, `--ig-copy-to-clipboard-error-background`, `--ig-copy-to-clipboard-error-border-color` | The icon, background and border colors after a failed copy. They default to the idle colors. |
+
+While a status shows, the button uses the success or error colors. The only exception is keyboard focus, where the button keeps its focus colors.
+
+### Style Parts
+
+| Part | What it styles |
+| -- | -- |
+| `button` | The copy button. |
+
+You can also style the button for a status, by combining the part with a custom state, for example `igc-copy-to-clipboard:state(ig-success)::part(button)`.
+
+### Sass Theming
+
+Create a theme with the `copy-to-clipboard-theme()` function and pass it to the `tokens` mixin. The function derives the colors of the other states from the primary color: `$background` in the Material theme, and `$foreground` in the Fluent, Bootstrap and Indigo themes.
+
+```scss
+@use "igniteui-theming/sass/themes" as *;
+
+$custom-copy-to-clipboard-theme: copy-to-clipboard-theme(
+  $foreground: #345779,
+  $success-foreground: #2e7d32,
+  $error-foreground: #c62828
+);
+
+:root {
+  @include tokens($custom-copy-to-clipboard-theme);
+}
+```
+
+### CSS Variables
+
+Set the component CSS variables directly when you need local styling without a Sass build step. A CSS variable changes only that one color. Unlike the Sass theme function, it does not update the colors that derive from it.
+
+```css
+igc-copy-to-clipboard {
+  --ig-copy-to-clipboard-foreground: var(--ig-primary-500);
+  --ig-copy-to-clipboard-success-foreground: var(--ig-success-500);
+  --ig-copy-to-clipboard-error-foreground: var(--ig-error-500);
+}
+```
+
+The copy button appears on hover and focus. To keep it visible all the time, you can style the `button` part the following way:
+
+```css
+igc-copy-to-clipboard::part(button) {
+  opacity: 1;
+  pointer-events: auto;
+}
+```
+
+### Styling with Tailwind
+
+Combine Tailwind utility classes with the Copy to Clipboard CSS variables. [Set up Tailwind](../themes/tailwind.mdx) with the Ignite UI theme first, then import the Ignite UI utilities from `igniteui-theming`:
+
+```css
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css";
+@import "igniteui-theming/tailwind/utilities/bootstrap.css";
+```
+
+Apply the `light-copy-to-clipboard` utility to give the component its theme variables, then override single variables with arbitrary-property classes. The `!` prefix gives the utility precedence over the component's default styles.
+
+<PlatformBlock for="WebComponents, Angular">
+
+```html
+<igc-copy-to-clipboard class="!light-copy-to-clipboard ![--ig-copy-to-clipboard-foreground:#345779]">
+  <p>Content to copy.</p>
+</igc-copy-to-clipboard>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+```tsx
+<IgrCopyToClipboard className="!light-copy-to-clipboard ![--ig-copy-to-clipboard-foreground:#345779]">
+  <p>Content to copy.</p>
+</IgrCopyToClipboard>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+```razor
+<IgbCopyToClipboard Class="!light-copy-to-clipboard ![--ig-copy-to-clipboard-foreground:#345779]">
+  <p>Content to copy.</p>
+</IgbCopyToClipboard>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular">
+
+<Sample src="/data-display/copy-to-clipboard-tailwind-styling" height={480} position="center" noBackground={false} noBorder={false} spacing="md" alt="Angular Copy to Clipboard Tailwind styling example" />
+
+</PlatformBlock>
+
+<PlatformBlock for="React,WebComponents,Blazor">
+
+<Sample src="/inputs/copy-to-clipboard/tailwind-styling" height={480} position="center" noBackground={false} noBorder={false} spacing="md" alt="{Platform} Copy to Clipboard Tailwind styling example" />
+
+</PlatformBlock>
+
+## Accessibility
+
+The {Platform} Copy to Clipboard renders a native button with a text name, and announces the result of each copy through a `status` live region.
+
+### Keyboard Interaction
+
+The copy button is in the tab sequence, also when the content has no focusable element. It shows while it has focus, so the focus indicator is always visible.
+
+| Key | Action |
+| -- | -- |
+| `Tab` / `Shift` + `Tab` | Moves focus to and from the copy button. |
+| `Enter` / `Space` | Copies the content. |
+
+A click in the content does not move focus to the button. With `disableInteraction`, the button is removed from the tab sequence.
+
+### Screen Readers / ARIA
+
+- The copy button is a native `<button>` named by a visually hidden text, "Copy to clipboard" by default.
+- The `aria-label` or `aria-labelledby` of the component replaces the button name, and its `aria-describedby` describes the button.
+- The built-in icons have `aria-hidden="true"`. Give slotted icons `aria-hidden="true"` too.
+- A visually hidden element with `role="status"` announces the result of each copy, also when the same result repeats.
+- The component itself has no role and does not take focus; `focus()` moves focus to the button.
+
+### Accessibility Compliance
+
+Infragistics documents {ProductName} accessibility support for Section 508 and WCAG 2.1 guideline areas in the [Accessibility Compliance](../interactivity/accessibility-compliance.mdx) topic.
+
+| Criterion | How the component complies |
+| -- | -- |
+| [1.4.1 Use of Color](https://www.w3.org/WAI/WCAG21/Understanding/use-of-color) | The result shows as a different icon, not only as a different color. |
+| [2.1.1 Keyboard](https://www.w3.org/WAI/WCAG21/Understanding/keyboard) | The copy button is a native button in the tab sequence and copies with `Enter` and `Space`. |
+| [2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG21/Understanding/focus-visible) | The button shows while it has focus and keeps its focus look while a status shows. In forced colors, the focused button has a `Highlight` outline. |
+| [4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG21/Understanding/name-role-value) | The native button has a text name, which the `aria-label` of the component can replace. |
+| [4.1.3 Status Messages](https://www.w3.org/WAI/WCAG21/Understanding/status-messages) | The result is announced through a `role="status"` live region without moving focus. |
+
+Your responsibilities:
+
+- Give each copy button a specific `aria-label` when a page has several of them.
+- Mark custom slotted icons with `aria-hidden="true"`.
+- Keep sufficient contrast when you override the button colors.
+- When you hide the button with `disableInteraction`, give your own control an accessible name.
+
+## Troubleshooting
+
+The {Platform} Copy to Clipboard troubleshooting guidance follows a problem → cause → fix format.
+
+### Why does the copy show the error icon?
+
+The Clipboard API needs a secure context (HTTPS or `localhost`), and most browsers also need the document to have focus. The write is also refused outside a user action, for example when `copy()` runs after an `await`. Serve the page over HTTPS and call `copy()` directly in the click handler. A component that is not rendered or not visible, for example inside a `display: none` container, copies nothing and reports an error as well.
+
+### Why is the text of a form field not copied?
+
+The component copies the rendered text of its content, the same text as `innerText`. The values of form controls, and text that a child component renders only in its own shadow root, are not part of that text.
+
+### Why does the copy button cover my text?
+
+The button is positioned over the top inline-end corner of the content. Add an end padding to the content to leave room for it.
+
+## Known Limitations
+
+The {Platform} Copy to Clipboard has the following limitations.
+
+- Only plain text is written to the clipboard; HTML and other formats are not.
+- The status icon, and the `ig-success` or `ig-error` state, last for a fixed one second.
+
+<PlatformBlock for="WebComponents, Angular">
+
+- The `--copy` command needs the Invoker Commands API; in older browsers, call `copy()`.
+
+</PlatformBlock>
+
+## API References
+
+Use these API references for the complete Copy to Clipboard API surface.
+
+<PlatformBlock for="WebComponents, Angular">
+
+[`IgcCopyToClipboardComponent`]({environment:infragisticsBaseUrl}/api/webcomponents/igniteui-webcomponents/latest/classes/IgcCopyToClipboardComponent)
+
+</PlatformBlock>
+
+<PlatformBlock for="React, Blazor">
+
+{/*
+  TODO: Replace with <ApiLink type="CopyToClipboard" /> once the registries have the component.
+*/}
+`CopyToClipboard`
+
+</PlatformBlock>
+
+## Dependencies
+
+The {Platform} Copy to Clipboard requires a theme stylesheet, which you add in **Getting Started**.
+
+## Additional Resources
+
+Use these resources for support and related Ignite UI documentation.
+
+- [{ProductName} **Forums**]({ForumsLink})
+- [{ProductName} **GitHub**]({GithubLink})
+
+## Related Components
+
+Use these related components when a copy button over content is not the right fit.
+
+- <PlatformBlock for="Angular">[Icon Button](../icon-button.mdx)</PlatformBlock><PlatformBlock for="WebComponents, React, Blazor">[Icon Button](icon-button.mdx)</PlatformBlock> — For a standalone button where you write the clipboard logic and the feedback yourself.
+- <PlatformBlock for="Angular">[Snackbar](../snackbar.mdx)</PlatformBlock><PlatformBlock for="WebComponents, React, Blazor">[Snackbar](../notifications/snackbar.mdx)</PlatformBlock> — For a visible message about the result, shown from the copy event.
+
+## FAQ
+
+<Faq>
+  <FaqItem question="What text does the Copy to Clipboard component copy?" indicatorPosition="end">
+    The Copy to Clipboard component copies the rendered text of its content, the same text as `innerText`. Hidden elements and the icons of the button are never copied. Set `format` to `preserve` to keep the indentation and line breaks of code.
+  </FaqItem>
+
+  <FaqItem question="Can I start the copy from my own button?" indicatorPosition="end">
+    Yes. Set `disableInteraction` on the Copy to Clipboard component to hide the built-in button, then call `copy()` from the click handler of your own button. <PlatformBlock for="WebComponents, Angular">In browsers that support the Invoker Commands API, a native button with `command="--copy"` and `commandfor` set to the component id works without script.</PlatformBlock>
+  </FaqItem>
+
+  <FaqItem question="How do I know whether the copy worked?" indicatorPosition="end">
+    The Copy to Clipboard component shows a success or error icon for one second and announces the result to screen readers. To show your own feedback, handle the copy event or use the value that `copy()` resolves with. Both contain the `status` of the copy and the copied `text`.
+  </FaqItem>
+
+  <FaqItem question="Why does the copy fail on my page?" indicatorPosition="end">
+    The Copy to Clipboard component writes through the Clipboard API, which needs a secure context and a user action. Serve the page over HTTPS or `localhost`, and call `copy()` directly in the click handler.
+  </FaqItem>
+
+  <FaqItem question="Which package provides the Copy to Clipboard?" indicatorPosition="end">
+    <PlatformBlock for="WebComponents, Angular">The Copy to Clipboard ships in the `igniteui-webcomponents` package.</PlatformBlock>
+    <PlatformBlock for="Angular">Angular applications install it directly because `igniteui-angular` does not include the Copy to Clipboard.</PlatformBlock>
+    <PlatformBlock for="React, Blazor">The Copy to Clipboard ships in the `{PackageCommon}` package.</PlatformBlock>
+  </FaqItem>
+</Faq>
