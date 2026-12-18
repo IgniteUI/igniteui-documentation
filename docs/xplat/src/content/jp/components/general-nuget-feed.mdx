@@ -20,7 +20,7 @@ Infragistics は製品版を使用するユーザーにプライベート NuGet 
 このトピックは、以下のセクションで構成されます。
 
 - Visual Studio で Infragistics NuGet フィードを追加
-- NuGet CLI で Infragistics NuGet フィードを追加
+- .NET CLI で Infragistics NuGet フィードを追加
 
 ## Visual Studio を使用した追加
 
@@ -28,15 +28,11 @@ Infragistics は製品版を使用するユーザーにプライベート NuGet 
 
 <Image src={nugetPackageManagerSettingMenuItem} alt="nuget-package-manager-setting-menu-item" />
 
-2 - [**パッケージ ソース**] セクションで、ダイアログの右上にある **[+]** アイコンをクリックして新しいパッケージ ソースを追加します。
+2 - **[すべての設定] → [NuGet パッケージ マネージャー] → [ソース]** セクションで、一覧の下にある **[+ 追加]** ボタンをクリックし、[**項目の追加**] ダイアログを開きます。
 - 名前を **Infragistics** に設定します。
-- NuGet プロトコル バージョン 3 を使用する場合は、ソースを **https://packages.infragistics.com/nuget/licensed/v3/index.json** に設定します。それ以外の場合は、**https://packages.infragistics.com/nuget/licensed/** に設定する必要があります。
+- ソースを **https://packages.infragistics.com/nuget/licensed/v3/index.json** に設定します。
 
-<DocsAside type="info" title="情報">
-v3 またはそれ以前のバージョンを使用するかどうかの詳細については、次の Web サイト (英語) をご覧ください: **https://devblogs.microsoft.com/nuget/nuget-3-what-and-why/** 。プロトコル v3 は、新しいバージョンの NuGet クライアント (2015 以降) を使用する場合にのみ適用されます。古い NuGet クライアントは、v3 と互換性がない場合があります。
-</DocsAside>
-
-**[更新]** ボタンをクリックし、[OK] をクリックしてダイアログを閉じます。
+**[保存]** ボタンをクリックしてダイアログを閉じます。設定はすぐに保存されるため、そのまま [オプション] ウィンドウを閉じてかまいません。
 
 <Image src={nugetPackageManagerPackageSourcesIgServer} alt="nuget-package-manager-package-sources-ig-server" />
 
@@ -44,20 +40,26 @@ v3 またはそれ以前のバージョンを使用するかどうかの詳細�
 このソースから NuGet パッケージを初めて追加する場合、Infragistics 資格情報の入力を求められます。
 </DocsAside>
 
-## NuGet CLI を使用した追加
+## .NET CLI を使用した追加
 
-1 - [最新の Nuget 実行可能ファイル](https://dist.nuget.org/win-x86-commandline/latest/nuget.exe)をダウンロードします。任意のフォルダーにファイルを保存するようブラウザーに指示します。このファイルはインストーラーではありません。ブラウザーから直接実行した場合は何も表示されません。
-2 - ダウンロードした `nuget.exe` ファイルのフォルダー パスでコマンド プロンプトを開きます。
-3 - 以下のコマンドを実行します。
+.NET CLI (`dotnet` コマンド) は .NET SDK に含まれており、Windows、macOS、Linux で動作します。この方法では、Infragistics アカウントのパスワードではなく、アクセス トークンを使用します。
+
+1 - [こちらのページ](https://account.infragistics.com/package-feeds)でアクセス トークンを生成します (生成したトークンは、画面を閉じると再表示できないので注意してください)。
+
+2 - ターミナルを開き、以下のコマンドを実行します。アクセス トークンは、コロン (`:`) で区切られた 2 つの部分からなります。コマンド中の `<コロンより前の部分>` と `<コロンより後の部分>` を、それぞれアクセス トークンの該当する部分に置き換えてください。
 
 ```cmd
-//nuget protocol v3
-nuget sources add -name "Infragistics" -source "https://packages.infragistics.com/nuget/licensed/v3/index.json" -username "your login email" -password "your password"
-
-//nuget protocol v2
-nuget sources add -name "Infragistics" -source "https://packages.infragistics.com/nuget/licensed" -username "your login email" -password "your password"
+dotnet nuget add source "https://packages.infragistics.com/nuget/licensed/v3/index.json" -n Infragistics -u "<コロンより前の部分>" -p "<コロンより後の部分>"
 ```
 
+たとえば、アクセス トークンが `xxxx:yyyy` の場合は、`-u "xxxx" -p "yyyy"` と指定します。
+
 <DocsAside type="info" title="情報">
-パスワードは暗号化されて NuGet 設定ファイルに保存され、暗号化されたのと同じユーザー コンテキストでのみ解読できます。設定ファイルのデフォルトの場所は `%AppData%\NuGet\NuGet.config` です。
+Windows では、パスワードは暗号化されて NuGet 設定ファイルに保存され、保存したのと同じユーザーでのみ解読できます。設定ファイルのデフォルトの場所は `%AppData%\NuGet\NuGet.config` です。
+
+macOS と Linux では .NET CLI がパスワードを暗号化できないため、コマンドは「Password encryption is not supported on .NET Core for this platform」というエラーで失敗します。その場合は、コマンドに `--store-password-in-clear-text` オプションを追加してください。ただし、このオプションを指定すると、アクセス トークンは暗号化されずに平文のまま NuGet 設定ファイルに保存されます。このファイルの取り扱いには注意してください。
+</DocsAside>
+
+<DocsAside type="info" title="情報">
+Visual Studio で追加した場合など、Infragistics という名前のパッケージ ソースがすでに存在すると、コマンドは失敗します。`dotnet nuget remove source Infragistics` で既存のソースを削除してから、もう一度コマンドを実行してください。
 </DocsAside>

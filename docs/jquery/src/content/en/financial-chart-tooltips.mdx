@@ -1,0 +1,93 @@
+---
+title: "Chart Tooltips"
+keywords: "Charting, How Do I, Styling"
+llms:
+  description: "Explains the default tooltips of the igFinancialChart and shows how to replace them with a custom template and how to disable them."
+---
+
+import { Image } from 'astro:assets';
+import ApiLink from 'igniteui-astro-components/components/mdx/ApiLink.astro';
+import imgFinancialchartJqueryDefaultTooltip from './images/Controls/igFinancialChart/financialchart_jquery_default_tooltip.PNG';
+import imgFinancialchartJqueryCustomTooltip from './images/Controls/igFinancialChart/financialchart_jquery_custom_tooltip.PNG';
+
+# Chart Tooltips
+
+This topic explains, with code examples, how to disable the default tooltips in the <ApiLink type="igFinancialChart" pkg="core" label="igFinancialChart" /> control and how to create custom ones.
+
+## Introduction
+
+In the igFinancialChart control, tooltips are displayed as long as the mouse cursor hovers over a series in the igFinancialChart control.
+
+## Tooltips Overview
+
+The igFinancialChart control provides default tooltips for each series of data. The default tooltips display all the information relevant to the particular item (time, open, high, low, close, and volume) and are styled to match the series' style. Default tooltips are displayed by setting the TooltipType property to Default.
+
+If default tooltips are not sufficient, custom tooltips can be configured as well. Tooltips can be customized in the following aspects:
+
+- Tooltip content
+- Tooltip look-and-feel
+
+When using Default tooltips the structure of the tooltip may be customized by providing an ID string of a template element to the <ApiLink type="igFinancialChart" member="options:tooltipTemplate" pkg="core" label="tooltipTemplate" /> option of the igFinancialChart control.
+
+## Default Tooltip
+
+The following screenshot demonstrates the default tooltip for the igFinancialChart.
+
+<Image src={imgFinancialchartJqueryDefaultTooltip} alt="igFinancialChart candlestick chart with the default tooltip showing the date, the AMZN series title and its open, high, low, close and volume values" />
+
+## Code Example: Displaying Custom Tooltips
+
+This example demonstrates how to display tooltip information about the open, high, low, and close sales volumes for any data point.
+
+### Preview
+
+<Image src={imgFinancialchartJqueryCustomTooltip} alt="igFinancialChart candlestick chart with a custom tooltip showing the AMZN series title and its open, high, low, close and volume values in several colors" />
+
+Figure 1: The igFinancialChart control with custom tooltip.
+
+## Steps
+
+1. Add a custom style for the chart’s tooltip.
+
+   **In HTML:**
+
+   ```html
+   <script id="chartTooltip" type="text/tmpl">
+       <div class="ui-chart-tooltip">
+           <div>${series.title}</div>
+           <div>${item.time}</div>
+           <div>Open: ${item.open}</div>
+           <div>High: ${item.high}</div>
+           <div>Low: ${item.low}</div>
+           <div>Close: ${item.close}</div>
+           <div>Volume: ${item.volume}</div>
+       </div>
+   </script>
+   ```
+
+2. Set the custom tooltip style to the igFinancialChart control.
+
+   **In JavaScript:**
+
+   ```js
+   $("#chart").igFinancialChart({
+       dataSource: data,
+       tooltipTemplate: "chartTooltip"
+   });
+   ```
+
+## Disabling Tooltips
+
+To disable the tooltips, you should provide an empty tooltipTemplate so the tooltip will not display.
+
+**In HTML:**
+
+```html
+<script id="chartTooltip" type="text/tmpl"></script>
+```
+
+## Related Content
+
+| Topic                                                      | Purpose                                                             |
+| ---------------------------------------------------------- | ------------------------------------------------------------------- |
+| [Chart Navigation](./financial-chart-chart-navigation.mdx) | This article explains how navigation works in the igFinancialChart. |

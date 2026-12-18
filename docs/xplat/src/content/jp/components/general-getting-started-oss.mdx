@@ -38,6 +38,46 @@ import gettingStartedBlazorCard from '@xplat-images/general/getting-started-blaz
 
 - **追加のプロジェクト オプションを指定し、[作成]** をクリックします。
 
+## dotnet scaffold を使用したセットアップ
+
+Microsoft の [`dotnet scaffold`](https://www.nuget.org/packages/Microsoft.dotnet-scaffold) ツールを使用すると、既存の Blazor プロジェクトにオープン ソース ライブラリを自動でセットアップできます。.NET 8 以降を対象とする Blazor Web App、Blazor WebAssembly Standalone App、.NET MAUI Blazor Hybrid App プロジェクトで使用できます。
+
+<DocsAside type="info" title="情報">
+プロジェクトが **IgniteUI.Blazor** パッケージまたは **IgniteUI.Blazor.Trial** パッケージを参照している場合、ツールはファイルを変更せずに停止します。これらのパッケージを使用する場合は、[作業の開始](./general-getting-started.mdx)を参照してください。
+</DocsAside>
+
+まず、次のコマンドでツールをインストールします (初回のみ)。バージョン 20.3.0 以降が必要です。古いバージョンがインストール済みの場合は、`dotnet tool update --global Microsoft.dotnet-scaffold` で更新します。
+
+```cmd
+dotnet tool install --global Microsoft.dotnet-scaffold
+```
+
+次に、プロジェクト フォルダーで次のコマンドを実行します。引数を付けずに `dotnet scaffold` を実行すると、対話モードで起動してオプションを順に選択できます。その場合は、**Blazor** → **Ignite UI for Blazor** を選択します。
+
+```cmd
+dotnet scaffold aspnet blazor-igniteui --project MyBlazorApp.csproj
+```
+
+このコマンドでは、次のオプションを使用できます。
+
+| オプション          | 値                                          | デフォルト     | 説明 |
+| :---------------- | :------------------------------------------ | :---------- | :--- |
+| `--project`       | `.csproj` ファイルのパス                       | (必須)       | セットアップするプロジェクト。クライアント プロジェクトがある Blazor Web App では、サーバー プロジェクトを指定します。クライアント プロジェクトもツールによってセットアップされます。 |
+| `--theme`         | `bootstrap`、`material`、`fluent`、`indigo`   | `bootstrap` | スタイル シートのテーマ。 |
+| `--theme-variant` | `light`、`dark`                              | `light`     | テーマのバリアント。 |
+
+たとえば、ダーク バリアントの Material テーマを使用する場合は、次のコマンドを実行します。
+
+```cmd
+dotnet scaffold aspnet blazor-igniteui --project MyBlazorApp.csproj --theme material --theme-variant dark
+```
+
+このツールは、**IgniteUI.Blazor.Lite** と **IgniteUI.Blazor.GridLite** の両方のパッケージをインストールし、[IgniteUI.Blazor.Lite の登録](#igniteuiblazorlite-の登録)セクションの手順をすべて行います。
+
+インタラクティブ レンダー モードがまだ構成されていない Blazor Web App では、ツールが **Program.cs** に Interactive Server レンダー モードのサポートを追加します。ただし、ページのレンダー モードは変更しません。ツールの出力に従って、コンポーネントを使用するページに `@rendermode InteractiveServer` を追加します。
+
+ツールの実行が完了したら、[OSS Blazor コンポーネントの使用](#oss-blazor-コンポーネントの使用)セクションに進みます。手動でセットアップする場合は、[IgniteUI.Blazor.Lite のインストール](#igniteuiblazorlite-のインストール)セクションからの手順に従います。
+
 ## IgniteUI.Blazor.Lite のインストール
 
 IgniteUI.Blazor.Lite パッケージには、NuGet 経由で配信されるオープン ソース UI コンポーネントが含まれています。

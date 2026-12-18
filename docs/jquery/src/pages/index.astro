@@ -1,0 +1,43 @@
+---
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { sidebar } from 'virtual:docs-template/site-meta';
+
+// The site root has no page of its own. As in the other doc sets, it sends the reader to the
+// topic the navigation marks with `default` (Getting Started), or to the first page when no
+// entry is marked.
+type SidebarEntry = { label: string; slug: string } | { label: string; items: SidebarEntry[] };
+type TocItem = { href?: string; default?: boolean; items?: TocItem[] };
+
+// createDocsSite() sets DOCS_SOURCE_PATH to the content root of this build's language.
+const tocPath = path.join(process.env.DOCS_SOURCE_PATH ?? '', 'toc.json');
+const toc: TocItem[] = existsSync(tocPath) ? (JSON.parse(readFileSync(tocPath, 'utf8')) as TocItem[]) : [];
+
+function defaultSlug(items: TocItem[]): string | null {
+    for (const item of items) {
+        if (item.default && item.href) return item.href.replace(/\.mdx?$/i, '').toLowerCase();
+        const found = item.items ? defaultSlug(item.items) : null;
+        if (found) return found;
+    }
+    return null;
+}
+
+function firstSlug(items: SidebarEntry[]): string | null {
+    for (const item of items) {
+        if ('slug' in item) return item.slug;
+        const found = firstSlug(item.items);
+        if (found) return found;
+    }
+    return null;
+}
+
+function inSidebar(items: SidebarEntry[], slug: string): boolean {
+    return items.some(item => ('slug' in item ? item.slug === slug : inSidebar(item.items, slug)));
+}
+
+const entries = sidebar as SidebarEntry[];
+const marked = defaultSlug(toc);
+const slug = marked && inSidebar(entries, marked) ? marked : firstSlug(entries);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+return Astro.redirect(slug ? `${base}/${slug}` : `${base}/404`, 301);
+---

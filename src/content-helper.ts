@@ -384,6 +384,8 @@ function makeDocsSchema(extend?: z.ZodObject<z.ZodRawShape>) {
     const base = z.object({
         title: z.string(),
         description: z.string().optional().nullable(),
+        // Kept for the page's meta description when a topic has no `description`.
+        llms: z.object({ description: z.string().optional().nullable() }).optional().nullable(),
         keywords: z.string().optional().nullable(),
         draft: z.boolean().optional(),
         license: z.string().optional(),
