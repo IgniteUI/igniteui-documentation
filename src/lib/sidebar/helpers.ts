@@ -79,3 +79,34 @@ export const getBreadcrumb = (items: SidebarEntry[], currentSlug: string): strin
   const leaf = getActiveLabel(items, currentSlug);
   return leaf ? [...ancestors, leaf] : ancestors;
 };
+
+/** A breadcrumb crumb, with the slug of its page when it has one. */
+export interface Crumb {
+  label: string;
+  slug?: string;
+}
+
+/**
+ * The breadcrumb trail with each crumb's page: a group's `overviewSlug`, when
+ * its toc entry links to a page, and the active link's own slug. Unlike
+ * `getBreadcrumb`, it keeps the root group, which in the tocs is a category
+ * such as Charts, not the site title.
+ */
+export const getBreadcrumbTrail = (
+  items: SidebarEntry[],
+  currentSlug: string,
+  trail: Crumb[] = [],
+): Crumb[] => {
+  for (const item of items) {
+    if (isGroup(item)) {
+      const found = getBreadcrumbTrail(item.items, currentSlug, [
+        ...trail,
+        { label: item.label, slug: item.overviewSlug },
+      ]);
+      if (found.length > 0) return found;
+    } else if (isActive(item.slug, currentSlug)) {
+      return [...trail, { label: item.label, slug: item.slug }];
+    }
+  }
+  return [];
+};
