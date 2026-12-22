@@ -1,9 +1,19 @@
 ---
 /**
- * Head.astro — JSON-LD structured data injection
+ * Head.astro — canonical, hreflang, social preview tags and JSON-LD
  *
- * Renders a single JSON-LD `<script type="application/ld+json">` block inside
- * the document `<head>` for every documentation page using a `@graph` array:
+ * Renders inside the document `<head>` of every documentation page:
+ *
+ *   • `<link rel="canonical">` – the page's own served URL, the one the
+ *     sitemap lists.
+ *   • `<link rel="alternate" hreflang>` – this page and the same page in the
+ *     other language's docs (en ↔ ja), plus `x-default` → English. Only when the
+ *     other language's sitemap lists the page (see src/lib/language-alternates.ts).
+ *   • Open Graph and Twitter card tags – with the image and account the other
+ *     pages of infragistics.com use.
+ *
+ * and a single JSON-LD `<script type="application/ld+json">` block using a
+ * `@graph` array:
  *
  *   • TechArticle    – headline, description, canonical URL, language,
  *                       author and publisher of the page.
@@ -18,6 +28,13 @@ import { platform } from 'virtual:docs-template/nav-html';
 import { IGDOCS_PLATFORMS } from '../../platform';
 import { getBreadcrumbTrail } from '../../lib/sidebar/helpers';
 import type { SidebarEntry } from '../../lib/sidebar/types';
+import {
+  HREFLANG_BY_NAV_LANG,
+  hreflangLinks,
+  loadLanguageAlternates,
+  pagePathFromSlug,
+  pageUrl as urlFor,
+} from '../../lib/language-alternates';
 
 export interface Props {
   title?: string | null;
@@ -27,13 +44,25 @@ export interface Props {
 
 const { title, description, currentSlug = '' } = Astro.props;
 
-// In a build `Astro.url` ends in `.html` (`build.format: 'file'`), but the page is served without it.
-const pageUrl = Astro.url.href.replace(/\.html$/, '');
+// Built from the site (which includes the base path) and the slug, as the sitemap does. In a build
+// `Astro.url` ends in `.html` (`build.format: 'file'`), but the page is served without it.
+const pagePath = pagePathFromSlug(currentSlug);
+const pageUrl = Astro.site ? urlFor(Astro.site.href, pagePath) : Astro.url.href.replace(/\.html$/, '');
 const resolvedSidebar = sidebarData as SidebarEntry[];
 
-// Map internal locale codes to BCP-47 language tags.
-const langMap: Record<string, string> = { en: 'en', jp: 'ja', kr: 'ko' };
-const inLanguage = langMap[navLang] ?? 'en';
+const inLanguage = HREFLANG_BY_NAV_LANG[navLang] ?? 'en';
+
+// createDocsSite (src/integration.ts) sets DOCS_BUILD_MODE.
+const alternateLinks = hreflangLinks({
+  pagePath,
+  selfHreflang: inLanguage,
+  selfUrl: pageUrl,
+  alternates: await loadLanguageAlternates(platform, navLang, process.env.DOCS_BUILD_MODE ?? 'development'),
+});
+
+const ogLocales: Record<string, string> = { en: 'en_US', ja: 'ja_JP', ko: 'ko_KR' };
+const socialImage =
+  'https://static.infragistics.com/marketing/Website/General/social/infragistics-1200x630.jpg?v=20170815';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const urlOf = (path: string) => new URL(`${base}${path}`, Astro.url).href;
@@ -92,6 +121,20 @@ if (breadcrumbItems.length > 1) {
 }
 ---
 
+<link rel="canonical" href={pageUrl} />
+{alternateLinks.map(({ hreflang, href }) => <link rel="alternate" hreflang={hreflang} href={href} />)}
+<meta property="og:title" content={title || siteTitle} />
+{description && <meta property="og:description" content={description} />}
+<meta property="og:url" content={pageUrl} />
+<meta property="og:type" content="article" />
+<meta property="og:image" content={socialImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Infragistics" />
+<meta property="og:locale" content={ogLocales[inLanguage]} />
+<meta property="og:site_name" content="Infragistics" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@infragistics" />
 {graph.length > 0 && (
   <Schema
     item={{
