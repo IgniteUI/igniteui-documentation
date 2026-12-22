@@ -1,0 +1,92 @@
+---
+title: "Update a UI Kit Library in Figma"
+description: "A library swap in Figma moves a design file from an earlier version of an Ignite UI kit to the current one without rebuilding the screens."
+keywords: "{ProductName}, Figma, UI kit, library swap, Swap library, Manage libraries, update"
+license: MIT
+last_updated: "2026-12-19"
+platformType: web-only
+llms:
+  description: "A copy of an Ignite UI kit in Figma does not update automatically. To move a design file to a newer kit version, publish the new version as a second library and swap the libraries in the design file."
+---
+
+import DocsAside from 'igniteui-astro-components/components/mdx/DocsAside.astro';
+import { Image } from 'astro:assets';
+import swapStepPublish from '@xplat-images/design-system/swap-step-publish.png';
+import swapStepOldKit from '@xplat-images/design-system/swap-step-old-kit.png';
+import swapStepMatchList from '@xplat-images/design-system/swap-step-match-list.png';
+
+# Update a UI Kit Library
+
+A copy of a Community kit does not update when a new version of the kit is released. To move a design file from an earlier version of a kit to the current one, publish the current version as a second library and swap the libraries in the design file.
+
+The example on this page moves a design file from version 1.6 of the Material kit to version 1.7. The steps are the same for every kit.
+
+## Before You Begin
+
+- **A paid Figma plan.** Swapping libraries is not available on the free Starter plan. You need edit access to the design file and at least view access to both libraries.
+- **A design file that uses the old kit as a library.** Screens that you built inside a copy of the kit use local components, and a library swap does not change them.
+- **Unchanged names.** Figma matches components and styles by name only. A component or style that you renamed in the old library has no match in the new one.
+- **A saved version.** Before the swap, save a version of the design file, so you can compare the result or go back.
+
+## 1. Publish the New Version of the Kit
+
+1. Open the Community page of the kit from [Choose a UI Kit](figma-ui-kits.mdx#choose-a-ui-kit) and select **Open in Figma**.
+2. Select the arrow next to the file name, select **Move file…**, and move the copy to the team project that holds your libraries. Keep the version in the file name, so you can tell the two libraries apart.
+3. Open the **Assets** tab and select the **Libraries** icon. In the **Manage libraries** dialog, select **Publish…** next to the file, and then **Publish**.
+
+<Image src={swapStepPublish} format="png" quality={100} alt="The Manage libraries dialog with the Publish button next to the new version of the kit." class="responsive-img" />
+
+## 2. Start the Swap in Your Design File
+
+1. Open a design file that uses the old kit.
+2. Open the **Assets** tab and select the **Libraries** icon.
+3. On the **This file** tab, under **Used in this file**, select the old kit.
+4. Figma shows the styles and components of the old kit, and at the bottom how many of them the file uses. Select **Swap library**.
+
+<Image src={swapStepOldKit} format="png" quality={100} alt="The old version of the kit opened in Manage libraries, with its styles and components, the number of components and styles used in the file, and the Swap library button." class="responsive-img" style="max-width: min(100%, 664px)" />
+
+## 3. Choose the New Library and Review the Matches
+
+<DocsAside type="warning">
+A successful library swap does not guarantee that all component variants, property values, and text overrides are preserved. If you have not saved a version of the design file yet, save one before you continue.
+</DocsAside>
+
+1. In **Choose library**, select the new version of the kit.
+2. Figma lists every style and every component that the file uses next to its match in the new kit. An asset without a match shows **None found**. Figma does not swap it, and it stays linked to the old kit.
+3. Clear the checkbox of a row that you do not want to swap.
+4. Leave **Swap default styles in instances** turned on.
+5. Select **Swap library**.
+
+<Image src={swapStepMatchList} format="png" quality={100} alt="The styles used in the file matched to the styles of the new library, with a checkbox for each row, the Swap default styles in instances toggle, and the Swap library button." class="responsive-img" style="max-width: min(100%, 664px)" />
+
+## 4. Review the Result
+
+Figma closes the dialog and updates the file. Matched components and styles now reference the new library. Unmatched or excluded assets remain linked to the previous library. Colors, text, and elevations take the values of the styles in the new library. How much of your work a swap preserves depends on how much the kit changed between the two versions.
+
+| Result | What happens |
+| --- | --- |
+| **Usually preserved** | Property values that exist in both versions and text overrides in components with an unchanged layer structure. |
+| **May be reset** | Properties that were renamed or removed, variants that no longer exist, and text overrides in rebuilt components. Affected properties revert to the default values of the new component. |
+| **Remains linked to the previous library** | Components and styles without a match in the new library, as well as assets intentionally excluded from the swap. |
+
+1. Review your screens. Check sizes, states, and text overrides first.
+2. Open **Manage libraries** again. If the old kit is still listed under **Used in this file**, select it to review the remaining components and styles. Manually replace any assets that you intended to migrate but that Figma could not match.
+3. Select **Add to file** next to the new kit so that its components appear in the **Assets** tab. Remove the old library only when you no longer need its components and styles.
+
+To undo the swap, press **Ctrl + Z** (**⌘ + Z** on a Mac) before you close the file.
+
+A swap changes the open design file only. Repeat the steps in every file that uses the old kit. Keep the old library published until no file uses it.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| The new kit is not in the **Choose library** list. | The new kit is published, and you have at least view access to it. |
+| A style or a component shows **None found**. | The new kit has no style or component with this name. It stays linked to the old kit. Replace it by hand. |
+| An instance changed its size or state. | A property was renamed in the new version, and the instance got the default value. Set the property again. |
+| Text has reverted to its default value. | The component was rebuilt in the new version. Type the text again. |
+| Some content did not change. | The content uses local components or styles, or it is detached. A detached layer is not an instance. |
+
+## Switch to Another Theme
+
+You can also use the library swap workflow to explore another Ignite UI theme. Review component and style matches before confirming the swap, as sizing, spacing, and styling may differ between themes. A library swap in Figma does not change the theme of your application.
