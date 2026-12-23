@@ -41,7 +41,6 @@ const langs = langArg ? [langArg] : Object.keys(OVERLAY_GENERATE_SCRIPTS);
 
 /**
  * Paths the old copy step never wrote, so nothing under them can be a leftover.
- * These stay Angular-owned, exactly as the overlay's excludes keep them.
  */
 const NEVER_COPIED = /(^|\/)(grids|changelog)\/|(^|\/)toc\.(json|yml)$/;
 
