@@ -113,17 +113,49 @@ $allowed: (igx-avatar, igx-badge);
 );
 ```
 
-## Third-party Resets
+## Third-party Stylesheets
 
-Ignite UI declares its layers in the order `ig.reset` → `ig.base` → the active design-system layer → `ig.derived`. Wrap third-party reset or normalize stylesheets in the lowest-precedence `ig.reset` layer:
+CSS outside a cascade layer takes precedence over all layered CSS, regardless of selector specificity. Ignite UI for Angular styles have been layered since 22.1.0, so a CSS reset or a framework stylesheet, such as Bootstrap, will still override the components when you load it without a layer.
+
+Instead of adding the third-party stylesheets through a `<link>` element in the HTML, add them to your styles file through `@import` into the `ig.reset` layer, the lowest of the Ignite UI layers (`ig.reset` → `ig.base` → the active design-system layer → `ig.derived`):
 
 ```scss
-@layer ig.reset {
-  @import "minireset.css";
-}
+// styles.scss
+@use "igniteui-angular/theming" as *;
+
+@import "bootstrap/dist/css/bootstrap.css" layer(ig.reset);
+
+@include core();
+@include typography();
+@include theme($my-color-palette);
 ```
 
-Unlayered application styles continue to take precedence over Ignite UI's layered styles.
+<DocsAside type="info">
+Since 22.4.0, the order of loading the third-party stylesheet and the theme does not matter. In earlier versions, load the third-party stylesheet first, otherwise it still overrides the component typography.
+</DocsAside>
+
+Use the form that matches the source of the stylesheet:
+
+| Source | Import |
+| :----- | :----- |
+| CSS file from npm | `@import "bootstrap/dist/css/bootstrap.css" layer(ig.reset);` |
+| CSS file from a CDN | `@import url("https://example.com/library.css") layer(ig.reset);` |
+| Sass source | `@layer ig.reset { @include meta.load-css("bootstrap/scss/bootstrap"); }` |
+
+The Sass form needs `@use "sass:meta";` at the top of the file. Sass does not compile an `@import` that has `layer()`, so a path to an `.scss` file fails to resolve there.
+
+`meta.load-css` does not read the variables of your file. Pass them with `$with`, for example `$with: ("primary": #09f)`.
+
+<DocsAside type="warning">
+These forms do not put a stylesheet in a layer:
+- a `<link>` element
+- a direct entry in the `styles` array of `angular.json`
+- an `@import` without `layer()`
+
+An `@import` nested in an `@layer` block is not valid CSS, and the browser ignores it. If you use several third-party stylesheets, import each of them into `ig.reset`.
+</DocsAside>
+
+Keep your own styles unlayered. They continue to take precedence over the Ignite UI styles and the third-party stylesheets.
 
 ## Light and Dark Themes
 
