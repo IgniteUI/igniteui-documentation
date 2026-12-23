@@ -76,7 +76,8 @@ const unescapeXml = text => text.replace(/&quot;/g, '"').replace(/&lt;/g, '<').r
 
 /** The redirect rules of a web.config. Only conditions on the host name are supported; others are ignored. */
 function readRedirects(file) {
-    const xml = readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+    // Everything outside the comments.
+    const xml = readFileSync(file, 'utf8').split('<!--').map((part, i) => (i ? part.slice(part.indexOf('-->') + 3) : part)).join('');
     return [...xml.matchAll(/<rule\s([^>]*)>([\s\S]*?)<\/rule>/g)]
         .filter(([, attrs, body]) => !/enabled="false"/.test(attrs) && /<action[^>]*type="Redirect"/.test(body))
         .map(([, attrs, body]) => ({
