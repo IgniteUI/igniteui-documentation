@@ -13,8 +13,8 @@
  * the redirect; it does not change the live site by itself. Ask the web team to add
  * the same redirect to the live site before the release.
  *
- * It also checks that every fixed redirect target exists, and warns when a rule
- * sends readers away from a topic that exists.
+ * It also follows every old address that a rule names and checks that the topic at
+ * the end exists, and warns when a rule sends readers away from a topic that exists.
  *
  * Usage:
  *   node scripts/check-moved-pages.mjs
@@ -105,6 +105,21 @@ function follow(rules, host, path, slug) {
     return moved ? url.replace(`${path}/`, '').toLowerCase() : null;
 }
 
+/** The slugs a match pattern names, e.g. "^(.*components)/(icon|tabs)(\.html)?$" gives icon and tabs. Empty for an open pattern. */
+function namedSlugs(match) {
+    const expand = text => {
+        const group = /\(([^()]*)\)/.exec(text);
+        return group ? group[1].split('|').flatMap(word => expand(text.replace(group[0], () => word))) : [text];
+    };
+    const slugs = match.source
+        .replace(/\\\//g, '/')
+        .replace(/^\^\(\.\*(?:[^()]|\([^()]*\))*\)[/?]?/, '')
+        .replace(/(\(\\\.html\)\?)?\$$/, '')
+        .replace(/\(([^()]*)\)\?/g, '($1|)')
+        .replace(/\\([.-])/g, '$1');
+    return [...new Set(expand(slugs))].filter(slug => /^\w[\w./-]*$/.test(slug));
+}
+
 async function readSitemap(url) {
     const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -128,10 +143,12 @@ await Promise.all(jobs.map(async ({ platform, site, lang, host }) => {
     const hidden = [...built].filter(slug => slug && ![null, slug].includes(follow(rules, host, site.path, slug)));
     if (hidden.length) console.warn(`[warn] ${label}: these topics exist, but a redirect sends readers away from them: ${hidden.join(', ')}`);
 
-    // Targets such as {R:1}/inputs/radio. The Angular rules start at "components", so {R:1} is the site path.
-    for (const { name, target } of rules) {
-        const fixed = /^\{R:1\}\/([^{]+)$/.exec(target)?.[1].toLowerCase();
-        if (fixed && !built.has(fixed) && follow(rules, host, site.path, fixed) === null) report.push(`  rule "${name}" redirects to ${fixed}, which does not exist`);
+    let named = 0;
+    for (const slug of new Set(rules.flatMap(rule => namedSlugs(rule.match)))) {
+        const target = follow(rules, host, site.path, slug);
+        if (target === null) continue;
+        named++;
+        if (!built.has(target)) report.push(`  ${slug}  (redirects to ${target}, which does not exist)`);
     }
 
     let live;
@@ -151,7 +168,7 @@ await Promise.all(jobs.map(async ({ platform, site, lang, host }) => {
         else report.push(target === null ? `  ${slug}` : `  ${slug}  (redirects to ${target}, which does not exist)`);
     }
     lost += report.length;
-    console.log([`${label}: ${live.length} published pages, ${redirected} redirected, ${report.length} lost`, ...report].join('\n'));
+    console.log([`${label}: ${live.length} published pages, ${redirected} redirected, ${named} old addresses followed, ${report.length} lost`, ...report].join('\n'));
 }));
 
 if (lost) {
@@ -161,6 +178,5 @@ if (lost) {
         'scripts/check-moved-pages.mjs with the reason. If your change did not touch the page, it was probably published\n' +
         'from master and is not in this branch yet: merge master into vnext.',
     );
-    process.exit(1);
-}
-console.log(skipped ? `\n${skipped} of ${jobs.length} sites could not be checked. No page is lost on the others.` : '\nEvery published page has a topic or a recorded redirect. The live site needs the same redirects before the release.');
+    process.exitCode = 1; // not exit(): on Windows that can stop Node while fetch still closes its connections
+} else console.log(skipped ? `\n${skipped} of ${jobs.length} sites could not be checked. No page is lost on the others.` : '\nEvery published page has a topic or a recorded redirect. The live site needs the same redirects before the release.');
