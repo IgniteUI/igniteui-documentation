@@ -12,10 +12,10 @@
  * Usage: place this component inside the `head` slot of DocsLayout so the
  * block is injected into `<head>` alongside the standard meta tags.
  */
-import { Schema } from 'astro-seo-schema';
 import { sidebar as sidebarData, title as siteTitle, navLang } from 'virtual:docs-template/site-meta';
 import { platform } from 'virtual:docs-template/nav-html';
 import { IGDOCS_PLATFORMS } from '../../platform';
+import { serializeJsonLd } from '../../lib/json-ld';
 import { getBreadcrumbTrail } from '../../lib/sidebar/helpers';
 import type { SidebarEntry } from '../../lib/sidebar/types';
 
@@ -38,8 +38,10 @@ const inLanguage = langMap[navLang] ?? 'en';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const urlOf = (path: string) => new URL(`${base}${path}`, Astro.url).href;
 
-// The site title links to the Getting Started page, which the docs root opens.
-const root = Object.values(IGDOCS_PLATFORMS).find((p) => p.key === platform && p.lang === navLang)?.root ?? '/';
+// The site title links to the Getting Started page, which the docs root opens. The jQuery help is
+// not an xplat platform, so IGDOCS_PLATFORMS has no entry for it.
+const root = Object.values(IGDOCS_PLATFORMS).find((p) => p.key === platform && p.lang === navLang)?.root
+  ?? (platform === 'jquery' ? '/getting-started' : '/');
 
 // Google requires an `item` on every crumb but the last, so a category without a page of its own is left out.
 const trail = currentSlug ? getBreadcrumbTrail(resolvedSidebar, currentSlug) : [];
@@ -93,10 +95,9 @@ if (breadcrumbItems.length > 1) {
 ---
 
 {graph.length > 0 && (
-  <Schema
-    item={{
-      '@context': 'https://schema.org',
-      '@graph': graph,
-    }}
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={serializeJsonLd({ '@context': 'https://schema.org', '@graph': graph })}
   />
 )}
