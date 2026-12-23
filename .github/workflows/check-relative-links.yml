@@ -77,3 +77,16 @@ jobs:
 
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit $EXIT
+
+      # A published page that is moved or removed needs a redirect; this reads the live sitemaps.
+      - name: Check that no published page is lost
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -o pipefail
+          EXIT=0
+          echo '## Moved pages' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          node scripts/check-moved-pages.mjs 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || EXIT=1
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit $EXIT
