@@ -1,0 +1,697 @@
+---
+title: "{Platform} Skeleton Component"
+description: "The {ProductName} Skeleton component shows placeholder shapes over its content while the content loads, matched to the layout of the content, then fades the content in."
+keywords: "{Platform} Skeleton, {ProductName}, skeleton, skeleton loader, loading placeholder, placeholder shapes, shimmer, breathe animation, wave animation, aria-busy"
+license: MIT
+mentionedTypes: ["Skeleton"]
+relatedComponents: ["LinearProgress", "CircularProgress"]
+platformType: web-only
+last_updated: "2026-12-10"
+llms:
+  description: "The {ProductName} Skeleton component shows placeholder shapes over its content while the content loads, matched to the layout of the content, then fades the content in."
+---
+import PlatformBlock from 'igniteui-astro-components/components/mdx/PlatformBlock.astro';
+import Sample from 'igniteui-astro-components/components/mdx/Sample.astro';
+import ApiLink from 'igniteui-astro-components/components/mdx/ApiLink.astro';
+import Anatomy from 'igniteui-astro-components/components/mdx/Anatomy.astro';
+import Badge from 'igniteui-astro-components/components/mdx/Badge.astro';
+import Faq from 'igniteui-astro-components/components/mdx/Faq.astro';
+import FaqItem from 'igniteui-astro-components/components/mdx/FaqItem.astro';
+
+{/*
+  TODO: The component is not in the API registries yet, so the API names below are written as code, not as
+  ApiLink. Switch them to ApiLink once the registries have the component.
+  TODO: Verify the React (Igr) and Blazor (Igb) wrapper names, props, the event name and the Blazor module
+  once the wrappers ship. They follow the pattern of the other wrappers.
+  TODO: Verify the version of `igniteui-webcomponents`, `igniteui-react`, `igniteui-blazor` that includes the Skeleton component.
+*/}
+
+# Skeleton Component <Badge variant="new" />
+
+The {ProductName} Skeleton component shows placeholder shapes over its content while the content loads. The component draws the shapes from the content itself, so the placeholder matches the layout of the loaded content. When loading ends, the shapes go away and the content fades in.
+
+## Live Demo
+
+<PlatformBlock for="Angular">
+
+<Sample src="/data-display/skeleton-overview" height={790} position="center" noBackground={false} noBorder={false} showThemePicker={true} alt="Angular Skeleton example with a card that loads for five seconds and a button that loads it again" />
+
+</PlatformBlock>
+
+<PlatformBlock for="React,WebComponents,Blazor">
+
+<Sample src="/inputs/skeleton/overview" height={790} position="center" noBackground={false} noBorder={false} showThemePicker={true} alt="{Platform} Skeleton example with a card that loads for five seconds and a button that loads it again" />
+
+</PlatformBlock>
+
+## Anatomy
+
+The {Platform} Skeleton component is made of the content you place in it, while loading, a layer of shapes that covers each visible part of that content.
+
+{/*
+  TODO: Anatomy image - add it under docs/xplat/src/assets/images/anatomy-content-light/ and render it with
+  <Anatomy class="skeleton-anatomy" src={skeletonAnatomy.src} alt="…" />, then match the legend below to its numbers.
+*/}
+
+<style>{`
+  .skeleton-anatomy {
+    --igd-anatomy-padding: 0px;
+  }
+
+  [id^="cw-"][id*="inputs-skeleton-animation"][id$="-example"] .igd-sample-frame {
+    width: 75%;
+  }
+`}</style>
+
+<span class="ig-typography__body-2" style="display: block; margin-bottom: 24px;"><strong>1. Content:</strong> the slotted content. While loading, it is transparent and inert.<br />
+<strong>2. Element shape:</strong> a shape over a leaf element, such as an avatar, an image, an icon or a button, at the position and size of the element.<br />
+<strong>3. Text shape:</strong> a shape over one line of text, as long as the text on the line and as tall as the font size.</span>
+
+```text
+<igc-skeleton>                          // aria-busy="true" while loading
+├── <div> ::part(content)               // inert while loading
+│   └── default slot                    // the content to load
+└── <div aria-hidden="true">            // the layer of shapes; renders only while loading
+    └── <div> ::part(shape breathe)     // one per leaf element or line of text; the second part is the animation
+```
+
+## Getting Started
+
+To use the {Platform} Skeleton, complete the <PlatformBlock for="Angular">[{ProductName} Getting Started](../general/getting-started.mdx)</PlatformBlock><PlatformBlock for="WebComponents, React, Blazor">[{ProductName} Getting Started](../general-getting-started.mdx)</PlatformBlock> topic for the basic project setup, then register the component.
+
+<PlatformBlock for="WebComponents, Angular">
+
+The Skeleton requires `igniteui-webcomponents` 7.6.0 or later.
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular">
+
+{ProductName} renders the Skeleton as a web component, so install `igniteui-webcomponents` in your Angular project:
+
+```cmd
+npm install igniteui-webcomponents
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+The Skeleton requires `igniteui-react` 19.12.0 or later.
+
+</PlatformBlock>
+
+<PlatformBlock for="WebComponents, Angular">
+
+Import `IgcSkeletonComponent` and a theme, then register the component:
+
+```ts
+import { defineComponents, IgcSkeletonComponent } from 'igniteui-webcomponents';
+import 'igniteui-webcomponents/themes/light/bootstrap.css';
+
+defineComponents(IgcSkeletonComponent);
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular">
+
+Add `CUSTOM_ELEMENTS_SCHEMA` to the Angular component that renders `igc-skeleton`:
+
+```ts
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+
+@Component({
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+})
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+Import the `IgrSkeleton` wrapper and a theme:
+
+```tsx
+import { IgrSkeleton } from 'igniteui-react';
+import 'igniteui-webcomponents/themes/light/bootstrap.css';
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+Register the {ProductName} services:
+
+```csharp
+// in Program.cs file
+
+builder.Services.AddIgniteUIBlazor();
+```
+
+Registering `IgbSkeletonModule`, the Skeleton's client resource module, is **optional**: the component loads its resources when it first renders. Listing it in `builder.Services.AddIgniteUIBlazor(typeof(IgbSkeletonModule))` can be used to preload resources or to support elements created only on the client (see [Component Modules](../general-getting-started.mdx#component-modules)).
+
+Add the theme stylesheet to your host page. If you have not set up {ProductName} yet, complete the shared [Getting Started](../general-getting-started.mdx) topic first.
+
+```razor
+<link href="_content/IgniteUI.Blazor/themes/light/bootstrap.css" rel="stylesheet" />
+```
+
+</PlatformBlock>
+
+Wrap the content that loads in the component and set `loading`:
+
+<PlatformBlock for="WebComponents, Angular">
+
+```html
+<igc-skeleton loading>
+  <div style="display: flex; gap: 1rem;">
+    <igc-avatar shape="circle"></igc-avatar>
+    <div>
+      <p>John Smith</p>
+      <p>Software Engineer</p>
+    </div>
+  </div>
+</igc-skeleton>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+```tsx
+<IgrSkeleton loading={true}>
+  <div style={{ display: 'flex', gap: '1rem' }}>
+    <IgrAvatar shape="circle"></IgrAvatar>
+    <div>
+      <p>John Smith</p>
+      <p>Software Engineer</p>
+    </div>
+  </div>
+</IgrSkeleton>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+```razor
+<IgbSkeleton Loading="true">
+  <div style="display: flex; gap: 1rem;">
+    <IgbAvatar Shape="AvatarShape.Circle"></IgbAvatar>
+    <div>
+      <p>John Smith</p>
+      <p>Software Engineer</p>
+    </div>
+  </div>
+</IgbSkeleton>
+```
+
+</PlatformBlock>
+
+The component draws a shape over the avatar and over each line of text. No separate placeholder markup is necessary.
+
+## Usage
+
+Use the {Platform} Skeleton when the layout of the content is known before its data arrives, such as a card, a list item, a profile or an article. The placeholder then has the shape of the content, so the page does not jump when the content appears.
+
+### Loading
+
+The `loading` property of the {Platform} Skeleton switches between the placeholder and the content. While `loading` is set, the content is hidden and inert. Clear `loading` when the data is ready:
+
+<PlatformBlock for="WebComponents">
+
+```ts
+const skeleton = document.querySelector('igc-skeleton') as IgcSkeletonComponent;
+
+const user = await fetchUser();
+renderUser(user);
+skeleton.loading = false;
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular">
+
+```html
+<igc-skeleton [loading]="loading()">
+  <p>{{ user()?.name ?? 'User name' }}</p>
+</igc-skeleton>
+```
+
+```ts
+import { Component, CUSTOM_ELEMENTS_SCHEMA, signal } from '@angular/core';
+
+@Component({
+    // ...
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+})
+export class ProfileComponent {
+    protected loading = signal(true);
+    protected user = signal<User | null>(null);
+
+    public async ngOnInit() {
+        this.user.set(await fetchUser());
+        this.loading.set(false);
+    }
+}
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+```tsx
+const [user, setUser] = useState<User | null>(null);
+
+useEffect(() => {
+  fetchUser().then(setUser);
+}, []);
+
+<IgrSkeleton loading={!user}>
+  <p>{user?.name ?? 'User name'}</p>
+</IgrSkeleton>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+```razor
+<IgbSkeleton Loading="@(User is null)">
+  <p>@(User?.Name ?? "User name")</p>
+</IgbSkeleton>
+
+@code {
+    private User User;
+
+    protected override async Task OnInitializedAsync()
+    {
+        User = await UserService.GetUserAsync();
+    }
+}
+```
+
+</PlatformBlock>
+
+When `loading` is cleared, the shapes are removed at once and the content fades in and moves up over 600 milliseconds, for every animation type, also when it's set to `none`. Set `loading` again to show the placeholder for the next load.
+
+### Shapes
+
+The {Platform} Skeleton measures its content and draws one shape for each visible part of it:
+
+- **Leaf elements** - an element with no child elements gets one shape at its position and size. Images, inline SVGs, embedded content, form controls and custom elements with no light DOM children count as one leaf, whatever they contain.
+- **Text** - each line of text gets one shape, as long as the text on the line and as tall as the font size. Consecutive lines keep a gap of the line height minus the font size.
+- **Hidden content** - elements and text with no size, with `display: none` or with `visibility: hidden` get no shape.
+
+A shape keeps the border radius of its element, so a round avatar gets a round shape. Text shapes, and shapes over elements with no radius, take the radius of the theme.
+
+When the content cuts off its overflow, for example in a scroll container, the shapes are cut off at the same edges and move when the content scrolls. The shapes are measured from the page as it renders, so right-to-left layouts and vertical text work without extra setup.
+
+While loading, the shapes follow the content: they update when the content changes, resizes or scrolls, and when a web font loads. The component measures nothing while it is not loading.
+
+Because the shapes come from the rendered content, render the content while it loads, with placeholder values where the data is missing. An empty element has no size and gets no shape:
+
+<PlatformBlock for="WebComponents, Angular">
+
+```html
+<igc-skeleton loading>
+  <!-- Placeholder text gives the line a shape until the data arrives -->
+  <h3>Product name</h3>
+  <img src="placeholder.svg" width="320" height="180" alt="" />
+</igc-skeleton>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+```tsx
+<IgrSkeleton loading={true}>
+  {/* Placeholder text gives the line a shape until the data arrives */}
+  <h3>Product name</h3>
+  <img src="placeholder.svg" width={320} height={180} alt="" />
+</IgrSkeleton>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+```razor
+<IgbSkeleton Loading="true">
+  @* Placeholder text gives the line a shape until the data arrives *@
+  <h3>Product name</h3>
+  <img src="placeholder.svg" width="320" height="180" alt="" />
+</IgbSkeleton>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular">
+
+<Sample src="/data-display/skeleton-shapes" height={540} position="center" noBackground={false} noBorder={false} showThemePicker={true} spacing="md" alt="Angular Skeleton shapes example that shows a profile card while loading and after it loads" />
+
+</PlatformBlock>
+
+<PlatformBlock for="React,WebComponents,Blazor">
+
+<Sample src="/inputs/skeleton/shapes" height={540} position="center" noBackground={false} noBorder={false} showThemePicker={true} spacing="md" alt="{Platform} Skeleton shapes example that shows a profile card while loading and after it loads" />
+
+</PlatformBlock>
+
+### Animation
+
+The `animation` property of the {Platform} Skeleton selects how the shapes move while loading:
+
+| Value | Result |
+| -- | -- |
+| `breathe` (default) | The shapes fade and grow a little, then return, every 1.5 seconds. |
+| `wave` | The shapes move up and back down every second, one after another. |
+| `none` | The shapes are static. |
+
+<PlatformBlock for="WebComponents, Angular">
+
+```html
+<igc-skeleton loading animation="wave">
+  <p>Loading content</p>
+</igc-skeleton>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+```tsx
+<IgrSkeleton loading={true} animation="wave">
+  <p>Loading content</p>
+</IgrSkeleton>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+```razor
+<IgbSkeleton Loading="true" Animation="SkeletonAnimation.Wave">
+  <p>Loading content</p>
+</IgbSkeleton>
+```
+
+</PlatformBlock>
+
+Another value, or no value, gives `breathe`. When the user prefers reduced motion, no animation runs, including the fade-in of the content.
+
+<PlatformBlock for="Angular">
+
+<Sample src="/data-display/skeleton-animation" height={540} position="center" noBackground={false} noBorder={false} showThemePicker={true} spacing="md" alt="Angular Skeleton animation example with the breathe, wave and none animations side by side" />
+
+</PlatformBlock>
+
+<PlatformBlock for="React,WebComponents,Blazor">
+
+<Sample src="/inputs/skeleton/animation" height={540} position="center" noBackground={false} noBorder={false} showThemePicker={true} spacing="md" alt="{Platform} Skeleton animation example with the breathe, wave and none animations side by side" />
+
+</PlatformBlock>
+
+### Do/Don't
+
+Use the Skeleton for content whose layout is known before its data arrives, and keep the placeholder content close to the size of the real content, so that the page does not move when the content appears. For actions that run with no known layout, such as a file upload, a progress indicator fits better.
+
+{/*
+  TODO: Do/Don't images - add them under docs/xplat/src/assets/images/skeleton/ and render one <DoDont> block per pair.
+*/}
+
+## Properties
+
+The {Platform} Skeleton exposes properties for the loading state and the animation.
+
+<PlatformBlock for="WebComponents, Angular, React">
+
+| Name | Type | Default | Description |
+| -- | -- | -- | -- |
+| `loading` | `boolean` | `false` | Whether the skeleton is in a loading state. While loading, shapes cover the hidden, inert content, which fades in when loading ends. Reflects to the `loading` attribute. |
+| `animation` | `'none' \| 'breathe' \| 'wave'` | `'breathe'` | The animation of the shapes while loading. Another value gives `breathe`. |
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+| Name | Type | Default | Description |
+| -- | -- | -- | -- |
+| `Loading` | `bool` | `false` | Whether the skeleton is in a loading state. While loading, shapes cover the hidden, inert content, which fades in when loading ends. |
+| `Animation` | `SkeletonAnimation` | `Breathe` | The animation of the shapes while loading: `None`, `Breathe` or `Wave`. |
+
+</PlatformBlock>
+
+## Styling
+
+<PlatformBlock for="Angular">
+
+<Sample src="/data-display/skeleton-styling" height={300} position="center" noBackground={false} noBorder={false} spacing="md" alt="Angular Skeleton styling example with a team list in a custom shape color and border radius" />
+
+</PlatformBlock>
+
+<PlatformBlock for="React,WebComponents,Blazor">
+
+<Sample src="/inputs/skeleton/styling" height={300} position="center" noBackground={false} noBorder={false} spacing="md" alt="{Platform} Skeleton styling example with a team list in a custom shape color and border radius" />
+
+</PlatformBlock>
+
+The {Platform} Skeleton appearance is controlled through CSS variables, CSS parts, and the theming system.
+
+### Styling Variables
+
+| Variable | What it changes |
+| -- | -- |
+| `--ig-skeleton-shape-color` | The background color of the shapes. |
+| `--ig-skeleton-border-radius` | The border radius of the text shapes, and of each shape whose element has no border radius. |
+
+`--ig-skeleton-border-radius` scales with the [`--ig-radius-factor`](../themes/configuration.mdx#roundness), from 0 to 24px. A shape over an element with a border radius keeps the radius of the element.
+
+### Style Parts
+
+| Part | What it styles |
+| -- | -- |
+| `content` | The wrapper around the slotted content. |
+| `shape` | Each placeholder shape. |
+| `breathe`, `wave` | Each shape, while that animation runs. With `none` set on the animation property, the shapes have only the `shape` part. |
+
+For example, `igc-skeleton::part(shape wave)` styles the shapes only while the `wave` animation runs.
+
+### Custom States
+
+| State | When it is set |
+| -- | -- |
+| `revealing` | After loading ends, until the content has faded in. It ends at once when loading starts again. |
+
+Target it with the `:state()` selector, for example `igc-skeleton:state(revealing)::part(content)`. The state ends when the fade-in animation of the `content` part ends. If you give the fade-in a longer duration, the state lasts longer too.
+
+### Sass Theming
+
+Create a theme with the `skeleton-theme()` function and pass it to the `tokens` mixin:
+
+```scss
+@use "igniteui-theming/sass/themes" as *;
+
+$custom-skeleton-theme: skeleton-theme(
+  $shape-color: #cfbdf0,
+  $border-radius: 12px
+);
+
+:root {
+  @include tokens($custom-skeleton-theme);
+}
+```
+
+### CSS Variables
+
+Set the component CSS variables directly when you need local styling without a Sass build step:
+
+```css
+igc-skeleton {
+  --ig-skeleton-shape-color: #cfbdf0;
+  --ig-skeleton-border-radius: 12px;
+}
+```
+
+### Styling with Tailwind
+
+Combine Tailwind utility classes with the Skeleton CSS variables. [Set up Tailwind](../themes/tailwind.mdx) with the Ignite UI theme first, then import the Ignite UI utilities from `igniteui-theming`:
+
+```css
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css";
+@import "igniteui-theming/tailwind/utilities/bootstrap.css";
+```
+
+Apply the `light-skeleton` utility to give the component its theme variables, then override single variables with arbitrary-property classes. The `!` prefix gives the utility precedence over the component's default styles.
+
+<PlatformBlock for="WebComponents, Angular">
+
+```html
+<igc-skeleton loading class="!light-skeleton ![--ig-skeleton-shape-color:var(--color-orange-300)] ![--ig-skeleton-border-radius:6px]">
+  <p>Loading content</p>
+</igc-skeleton>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="React">
+
+```tsx
+<IgrSkeleton loading={true} className="!light-skeleton ![--ig-skeleton-shape-color:var(--color-orange-300)] ![--ig-skeleton-border-radius:6px]">
+  <p>Loading content</p>
+</IgrSkeleton>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Blazor">
+
+```razor
+<IgbSkeleton Loading="true" Class="!light-skeleton ![--ig-skeleton-shape-color:var(--color-orange-300)] ![--ig-skeleton-border-radius:6px]">
+  <p>Loading content</p>
+</IgbSkeleton>
+```
+
+</PlatformBlock>
+
+<PlatformBlock for="Angular">
+
+<Sample src="/data-display/skeleton-tailwind-styling" height={350} position="center" noBackground={false} noBorder={false} spacing="md" alt="Angular Skeleton Tailwind styling example with a dashboard revenue tile" />
+
+</PlatformBlock>
+
+<PlatformBlock for="React,WebComponents,Blazor">
+
+<Sample src="/inputs/skeleton/tailwind-styling" height={350} position="center" noBackground={false} noBorder={false} spacing="md" alt="{Platform} Skeleton Tailwind styling example with a dashboard revenue tile" />
+
+</PlatformBlock>
+
+## Accessibility
+
+The {Platform} Skeleton reports its loading state through `aria-busy` and keeps the hidden content out of reach of the keyboard and of assistive technology.
+
+### Keyboard Interaction
+
+The {Platform} Skeleton has no keyboard interaction of its own. While loading, the content is inert, so `Tab` skips its focusable elements, and they cannot be activated. When loading ends, the content is in the tab sequence again.
+
+### Screen Readers / ARIA
+
+- The component has no role.
+- The component has `aria-busy="true"` while loading and `aria-busy="false"` otherwise.
+- While loading, the content is `inert`, so it is hidden from assistive technology.
+- The layer of the shapes has `aria-hidden="true"`.
+- The component announces nothing when loading ends. Pair it with a live region when the change must be announced.
+
+### Forced Colors
+
+In forced colors mode, such as Windows High Contrast, the browser removes background colors, which would hide the shapes. To keep them visible, each shape has a transparent border, and the browser draws that border in the text color.
+
+### Accessibility Compliance
+
+Infragistics documents {ProductName} accessibility support for Section 508 and WCAG 2.1 guideline areas in the [Accessibility Compliance](../interactivity/accessibility-compliance.mdx) topic.
+
+| Criterion | How the component complies |
+| -- | -- |
+| [2.4.3 Focus Order](https://www.w3.org/WAI/WCAG21/Understanding/focus-order) | While loading, the hidden content is inert, so focus never lands on an element that the user cannot see. |
+| [4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG21/Understanding/name-role-value) | The loading state is exposed as `aria-busy`, and the decorative shapes are hidden from assistive technology. |
+
+Your responsibilities:
+
+- Announce the loaded content through a live region when users must know that it arrived.
+- Keep sufficient contrast between the shapes and the background when you change the shape color.
+- Set `animation` to `none` when the loading phase can last long.
+
+## Troubleshooting
+
+The {Platform} Skeleton troubleshooting guidance follows a problem → cause → fix format.
+
+### Why does part of my content get no shape?
+
+The component draws shapes only over content that has a size and is visible. An empty element, such as a `<p>` with no text before the data arrives, has no size. Render placeholder text, or give the element a fixed size, while loading.
+
+### Why does one shape cover a whole button or chip instead of its text?
+
+Form controls, custom elements with no light DOM children, SVGs and embedded content keep their box, so their text is covered by the shape of the element. Native text elements, such as a `<p>`, a `<span>` or a heading, get one shape for each line of text instead.
+
+### Why do I not see the animation?
+
+No animation runs when the operating system or the browser is set to reduce motion. Check the reduced-motion setting, or check that `animation` is not `none`.
+
+### Why does the skeleton fill the whole width?
+
+The component is a block box. Set `width: fit-content` on it to shrink it to its content.
+
+## Known Limitations
+
+The {Platform} Skeleton has the following limitations.
+
+- The shapes are positioned at the time of the measurement. A rotation, or a transform inside the content that changes later, moves them out of place.
+- A change outside the component that moves the content but resizes nothing in it, for example a new `dir` on an ancestor, does not update the shapes.
+- Each shape is a separate element with its own animation, so content with many leaves renders many shapes.
+- A pixel border radius in content that is zoomed against the component is not scaled.
+
+## API References
+
+Use these API references for the complete Skeleton API surface.
+
+<PlatformBlock for="WebComponents, Angular">
+
+[`IgcSkeletonComponent`]({environment:infragisticsBaseUrl}/api/webcomponents/igniteui-webcomponents/latest/classes/IgcSkeletonComponent)
+
+</PlatformBlock>
+
+<PlatformBlock for="React, Blazor">
+
+{/*
+  TODO: Replace with <ApiLink type="Skeleton" /> once the registries have the component.
+*/}
+`Skeleton`
+
+</PlatformBlock>
+
+## Dependencies
+
+The {Platform} Skeleton requires a theme stylesheet, which you add in **Getting Started**.
+
+## Additional Resources
+
+Use these resources for support and related Ignite UI documentation.
+
+- [{ProductName} **Forums**]({ForumsLink})
+- [{ProductName} **GitHub**]({GithubLink})
+
+## Related Components
+
+Use these related components when a placeholder in the shape of the content is not the right fit.
+
+- <PlatformBlock for="Angular">[Linear Progress](../linear-progress.mdx)</PlatformBlock><PlatformBlock for="WebComponents, React, Blazor">[Linear Progress](linear-progress.mdx)</PlatformBlock> — For an operation with a known or unknown duration and no content layout to show, such as an upload.
+- <PlatformBlock for="Angular">[Circular Progress](../circular-progress.mdx)</PlatformBlock><PlatformBlock for="WebComponents, React, Blazor">[Circular Progress](circular-progress.mdx)</PlatformBlock> — For a compact busy indicator inside a button, a field or a small area.
+
+## FAQ
+
+<Faq>
+  <FaqItem question="Do I need to write separate placeholder markup for the Skeleton?" indicatorPosition="end">
+    No. The Skeleton component draws its shapes from the content it wraps, so the placeholder always has the layout of the real content. Render the content with placeholder values while it loads, so that each part has a size.
+  </FaqItem>
+
+  <FaqItem question="How do I hide the Skeleton when the data has loaded?" indicatorPosition="end">
+    Clear the `loading` property of the Skeleton component when the data is ready. The shapes are removed at once, and the content fades in over 600 milliseconds.
+  </FaqItem>
+
+  <FaqItem question="How do I change the color and the radius of the Skeleton shapes?" indicatorPosition="end">
+    Set `--ig-skeleton-shape-color` and `--ig-skeleton-border-radius` on the Skeleton component, or create a theme with the `skeleton-theme()` Sass function. A shape over an element with its own border radius keeps that radius.
+  </FaqItem>
+
+  <FaqItem question="Does the Skeleton animate for users who prefer reduced motion?" indicatorPosition="end">
+    No. The Skeleton component runs no animation when the user prefers reduced motion, including the fade-in of the content. Set `animation` to `none` to turn the animation off for every user.
+  </FaqItem>
+
+  <FaqItem question="Which package provides the Skeleton?" indicatorPosition="end">
+    <PlatformBlock for="WebComponents, Angular">The Skeleton ships in the `igniteui-webcomponents` package.</PlatformBlock>
+    <PlatformBlock for="Angular">Angular applications install it directly because `igniteui-angular` does not include the Skeleton.</PlatformBlock>
+    <PlatformBlock for="React, Blazor">The Skeleton ships in the `{PackageCommon}` package.</PlatformBlock>
+  </FaqItem>
+</Faq>
