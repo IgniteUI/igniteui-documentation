@@ -147,6 +147,69 @@ const EXCLUDED_SLUGS = (() => {
 
 console.log(`[generate] Excluded pages for ${PLATFORM}: ${EXCLUDED_SLUGS.size}`);
 
+// Angular keeps its own grid topics (docs/angular: grids_templates and the grid folders) and takes
+// a grids/ page from xplat entry by entry: an entry at the top of grids/ or in one of the web grid
+// folders that doesn't exclude Angular itself, even under a parent that does (a grid overview stays
+// Angular's own until it moves). Every other platform emits a grids/ page unless the TOC excludes it.
+const ANGULAR_GRID_ENTRY = /^grids\/((grid|tree-grid|hierarchical-grid|pivot-grid)\/)?[^/]+$/;
+function collectAngularGridSlugs(nodes, slugs = new Set()) {
+    for (const node of nodes || []) {
+        const slug = node.href && node.href.replace(/\.(mdx?)?$/, '').replace(/\\/g, '/');
+        if (slug && ANGULAR_GRID_ENTRY.test(slug) && emitsFor('Angular', node)) slugs.add(slug);
+        if (Array.isArray(node.items)) collectAngularGridSlugs(node.items, slugs);
+    }
+    return slugs;
+}
+const ANGULAR_GRID_SLUGS = PLATFORM === 'Angular' && existsSync(TOC_PATH)
+    ? collectAngularGridSlugs(JSON.parse(readFileSync(TOC_PATH, 'utf8')))
+    : new Set();
+
+function emitsGridPage(slug) {
+    if (PLATFORM !== 'Angular') return !EXCLUDED_SLUGS.has(slug);
+    return ANGULAR_GRID_SLUGS.has(slug) || INCLUDED_SLUGS.has(slug);
+}
+
+const ANGULAR_CONTENT_DIR = path.join(ROOT, '..', 'angular', 'src', 'content', LANG);
+// The Angular folder that holds the same grid's own topics.
+const ANGULAR_GRID_DIRS = { 'grid': 'grid', 'tree-grid': 'treegrid', 'hierarchical-grid': 'hierarchicalgrid', 'pivot-grid': 'pivotgrid' };
+// A link from a grids/<dir>/ page to a sibling (name.mdx, ./name.mdx) or to another grid's topic (../<dir>/name.mdx).
+const GRID_DIR_LINK_RE = /(\]\(|href=")(?:\.\/|\.\.\/(grid|tree-grid|hierarchical-grid|pivot-grid)\/)?([a-z0-9-]+)\.mdx(#[^)"\s]*)?/g;
+// A link from a page at the top of grids/ to a grid's topic (./<dir>/name.mdx).
+const GRIDS_LEVEL_LINK_RE = /(\]\(|href=")\.\/(grid|tree-grid|hierarchical-grid|pivot-grid)\/([a-z0-9-]+)\.mdx(#[^)"\s]*)?/g;
+// A link from a grids/<dir>/ page to a page at the top of grids/ (../name.mdx), and Angular's own
+// page for each such page it doesn't take from xplat yet.
+const UP_TO_GRIDS_LINK_RE = /(\]\(|href=")\.\.\/([a-z0-9-]+)\.mdx(#[^)"\s]*)?/g;
+const ANGULAR_GRIDS_LEVEL_PAGES = { 'data-grid': 'grid/grid' };
+
+/** True when the Angular tree has its own `name` topic for the grid in `ngDir`. */
+function hasAngularGridTopic(ngDir, name) {
+    return existsSync(path.join(ANGULAR_CONTENT_DIR, 'grids_templates', `${name}.mdx`))
+        || existsSync(path.join(ANGULAR_CONTENT_DIR, 'components', ngDir, `${name}.mdx`));
+}
+
+/**
+ * On Angular, points a link to a grids/<dir>/<name> page that Angular doesn't take from xplat at
+ * Angular's own page for that grid. `ownDir` is the grid folder of the page (for sibling links),
+ * and `up` leads from the page to the components root.
+ */
+function linkAngularGridTopics(content, linkRe, ownDir, up) {
+    if (PLATFORM !== 'Angular') return content;
+    content = content.replace(linkRe, (match, lead, dir, name, hash = '') => {
+        const xplatDir = dir || ownDir;
+        const ngDir = ANGULAR_GRID_DIRS[xplatDir];
+        // Angular names a grid's overview after the grid: treegrid/tree-grid.
+        const ngName = name === 'overview' ? xplatDir : name;
+        if (!ngDir || emitsGridPage(`grids/${xplatDir}/${name}`) || !hasAngularGridTopic(ngDir, ngName)) return match;
+        return `${lead}${up}${ngDir}/${ngName}.mdx${hash}`;
+    });
+    if (linkRe !== GRID_DIR_LINK_RE) return content;
+    return content.replace(UP_TO_GRIDS_LINK_RE, (match, lead, name, hash = '') => {
+        const ngPage = ANGULAR_GRIDS_LEVEL_PAGES[name];
+        if (!ngPage || emitsGridPage(`grids/${name}`)) return match;
+        return `${lead}${up}${ngPage}.mdx${hash}`;
+    });
+}
+
 // ---------------------------------------------------------------------------
 // Markdown spacing
 // ---------------------------------------------------------------------------
@@ -967,8 +1030,8 @@ function ensureMdxImports(content) {
  * For each component:
  *  - Filters <!-- ComponentStart/End --> blocks (keep only the target component)
  *  - Filters <!-- Platform -->...<!-- end: Platform --> blocks for current PLATFORM
- *  - Applies replacements to frontmatter only (body handled by Vite plugin at build time)
- *  - Applies component-specific token replacements to frontmatter
+ *  - Applies replacements and component-specific token replacements to frontmatter, and on
+ *    Angular, which has no Vite plugin for the body, to the body too
  *  - Adds _componentKey frontmatter so the Vite plugin resolves {Component*} tokens in body
  *  - Strips docfx-only frontmatter fields (mentionedTypes, sharedComponents, namespace)
  *  - Ensures required MDX imports are present (Sample, PlatformBlock, ApiLink)
@@ -1020,15 +1083,19 @@ function expandSharedFiles(sharedSrcDir, gridsOutDir) {
 
             // 3. Apply replacements + component tokens to frontmatter only.
             //    Body tokens ({Platform} etc.) are still handled by the Vite plugin
-            //    at build time via _componentKey.
+            //    at build time via _componentKey. The Angular site has no such plugin,
+            //    so on Angular the body is resolved here too.
             const compTokens = [...comp.tokens].sort((a, b) => b.name.length - a.name.length);
-            content = content.replace(/^(---[\s\S]*?^---)/m, fm => {
-                let resolved = applyReplacements(fm);
+            const resolveTokens = text => {
+                let resolved = applyReplacements(text);
                 for (const { name, value } of compTokens) {
                     resolved = resolved.replaceAll(name, value);
                 }
                 return resolved;
-            });
+            };
+            content = PLATFORM === 'Angular'
+                ? resolveTokens(content)
+                : content.replace(/^(---[\s\S]*?^---)/m, resolveTokens);
 
             // 4. Add _componentKey to frontmatter and strip docfx-only fields
             content = content.replace(/^(---)([\s\S]*?)(^---)/m, (_m, open, body, close) => {
@@ -1052,6 +1119,7 @@ function expandSharedFiles(sharedSrcDir, gridsOutDir) {
             //     JSX href attrs:  href="../_shared/X.mdx" → href="./X.mdx"
             content = content.replace(/\(\.\.\/_shared\/([^)]+)\)/g, '(./$1)');
             content = content.replace(/href="\.\.\/_shared\/([^"]+)"/g, 'href="./$1"');
+            content = linkAngularGridTopics(content, GRID_DIR_LINK_RE, comp.outDir, '../../');
 
             // 5c. Strip links to pages that are excluded for this platform/component.
             //     When a _shared template is expanded to e.g. hierarchical-grid/,
@@ -1059,22 +1127,23 @@ function expandSharedFiles(sharedSrcDir, gridsOutDir) {
             //     is excluded for hierarchical-grid on all platforms).
             //     - List items "- [text](target.mdx)" → remove entire line
             //     - Inline links "[text](target.mdx)" → keep just the text
+            //     Only sibling links: a link that leaves the folder (an Angular page) stays.
             content = content.replace(/^- \[([^\]]+)\]\(([^)]+)\)\s*$/mg, (line, _text, href) => {
                 const base = href.split('#')[0].replace(/^\.\//, '').replace(/\.mdx?$/, '');
-                if (/^https?:|^\//.test(base)) return line;
+                if (/^https?:|^\//.test(base) || base.includes('/')) return line;
                 const targetSlug = `grids/${comp.outDir}/${base}`;
-                return EXCLUDED_SLUGS.has(targetSlug) ? '' : line;
+                return emitsGridPage(targetSlug) ? line : '';
             });
             content = content.replace(/\[([^\]]+)\]\(([^)]+\.mdx[^)]*)\)/g, (match, text, href) => {
                 const base = href.split('#')[0].replace(/^\.\//, '').replace(/\.mdx?$/, '');
-                if (/^https?:|^\//.test(base)) return match;
+                if (/^https?:|^\//.test(base) || base.includes('/')) return match;
                 const targetSlug = `grids/${comp.outDir}/${base}`;
-                return EXCLUDED_SLUGS.has(targetSlug) ? text : match;
+                return emitsGridPage(targetSlug) ? match : text;
             });
 
             // 6. Check exclusion before writing
             const slug = `grids/${comp.outDir}/${entry.replace(/\.mdx?$/, '')}`;
-            if (EXCLUDED_SLUGS.has(slug)) {
+            if (!emitsGridPage(slug)) {
                 console.log(`[generate] Skipping excluded: ${slug}`);
                 continue;
             }
@@ -1105,7 +1174,7 @@ function processDir(srcDir, outDir, relBase = '') {
             const slug = relBase
                 ? `${relBase}/${entry.replace(/\.mdx?$/, '')}`
                 : entry.replace(/\.mdx?$/, '');
-            if (EXCLUDED_SLUGS.has(slug)) {
+            if (slug.startsWith('grids/') ? !emitsGridPage(slug) : EXCLUDED_SLUGS.has(slug)) {
                 console.log(`[generate] Skipping excluded: ${slug}`);
                 continue;
             }
@@ -1121,15 +1190,18 @@ function processDir(srcDir, outDir, relBase = '') {
                 //   top-level (relBase=''):     ./grids/_shared/X.mdx → ./grids/grid/X.mdx
                 //   grids/ level (relBase='grids'):  ./_shared/X.mdx → ./grid/X.mdx
                 //   grid subdir (relBase='grids/grid' etc.): ../_shared/X.mdx → ./X.mdx
+                // On Angular, a link to a grid topic it doesn't take from xplat then points at its own page.
                 if (relBase === '') {
                     content = content.replace(/\(\.\/grids\/_shared\/([^)]+)\)/g, '(./grids/grid/$1)');
                     content = content.replace(/href="\.\/grids\/_shared\/([^"]+)"/g, 'href="./grids/grid/$1"');
                 } else if (relBase === 'grids') {
                     content = content.replace(/\(\.\/_shared\/([^)]+)\)/g, '(./grid/$1)');
                     content = content.replace(/href="\.\/\_shared\/([^"]+)"/g, 'href="./grid/$1"');
+                    content = linkAngularGridTopics(content, GRIDS_LEVEL_LINK_RE, 'grid', '../');
                 } else if (relBase.startsWith('grids/')) {
                     content = content.replace(/\(\.\.\/_shared\/([^)]+)\)/g, '(./$1)');
                     content = content.replace(/href="\.\.\/_shared\/([^"]+)"/g, 'href="./$1"');
+                    content = linkAngularGridTopics(content, GRID_DIR_LINK_RE, relBase.split('/')[1], '../../');
                 }
                 writeFileSync(path.join(outDir, entry), content, 'utf8');
             } else {
