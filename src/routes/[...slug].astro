@@ -4,6 +4,8 @@ import DocsLayout from 'igniteui-astro-components/layouts/DocsLayout.astro';
 import DocsSidebar from 'igniteui-astro-components/components/DocsSidebar/DocsSidebar.astro';
 import DocsToc from 'igniteui-astro-components/components/DocsToc.astro';
 import Head from '../components/overrides/Head.astro';
+import { stripSiteNames } from '../lib/page-title';
+import { title as siteTitle } from 'virtual:docs-template/site-meta';
 import GtmNoscript from '../components/GtmNoscript.astro';
 import '../components/mdx/ApiReferences/ApiReferences.scss';
 
@@ -31,7 +33,9 @@ type EntryData = {
   license?: string;
 };
 
-const { title, description: ownDescription, llms, keywords, tableOfContents, license } = entry.data as EntryData;
+const { title: ownTitle, description: ownDescription, llms, keywords, tableOfContents, license } = entry.data as EntryData;
+// DocsLayout adds the site title to the page title, so a topic that also carries it would show it twice.
+const title = stripSiteNames(ownTitle, siteTitle);
 // A topic without a description of its own takes the one written for llms.txt.
 const description = ownDescription || llms?.description || undefined;
 const currentSlug = entry.id.replace(/\.(md|mdx)$/i, '');
