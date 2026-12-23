@@ -367,6 +367,8 @@ Cross-references from a `_shared/` file to grid-specific topics must use relativ
 
 All cross-page links must carry the `.mdx` extension. Both explicit (`./page.mdx`, `../dir/page.mdx`) and bare (`page.mdx`) forms are accepted by the checker and by the `remarkMdLinks` build plugin. Run `npm run check-relative-links:ci` to validate all links after making changes.
 
+When you move, rename or remove a published topic, add a permanent redirect from the old address to `docs/angular/public/web.config` (Angular) or `docs/xplat/public/web.config` (React, Web Components, Blazor). `npm run check-moved-pages` compares the live sitemaps with the generated content and fails when a published page would be lost. This records the redirect; it does not change the live site by itself. Ask the web team to add the same redirect before the release.
+
 # <a name='#updating-of-data-visualization-related-topics'>Updating of Data Visualization related topics</a>
 
 The cross-platform (xplat) documentation MDX source files live in this repository under `docs/xplat/src/content/`. Edit them directly here. The generated per-platform output is produced by the build scripts under `docs/xplat/scripts/`.
