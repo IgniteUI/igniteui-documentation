@@ -3,15 +3,18 @@ import { getCollection } from 'astro:content';
 
 export const prerender = true;
 
+/**
+ * Lists every topic by its address only. A `lastmod` is left out on purpose: the build knows when it
+ * ran, not when a topic changed, and search engines stop trusting a site whose dates all move at once.
+ */
 export const GET: APIRoute = async ({ site }) => {
     const entries = await getCollection('docs');
     const base    = (site?.href ?? '').replace(/\/$/, '');
-    const lastmod = new Date().toISOString();
 
     const urls = entries
         .map(({ id }) => {
             const slug = id.replace(/\.(md|mdx)$/i, '').replace(/\/index$/, '');
-            return `  <url>\n    <loc>${base}/${slug}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n  </url>`;
+            return `  <url>\n    <loc>${base}/${slug}</loc>\n  </url>`;
         })
         .join('\n');
 
