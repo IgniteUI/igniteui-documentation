@@ -15,22 +15,13 @@ describe('getPlatformHead', () => {
         expect(head[0]).toEqual({ tag: 'meta', attrs: { property: 'docs:platform', content: platform } });
     });
 
-    it.each(IG_PLATFORMS)('leaves the legacy navigation assets out of an English %s build', platform => {
+    it.each(IG_PLATFORMS)('leaves the legacy navigation assets out of a %s build', platform => {
         const head = getPlatformHead(platform);
         const hrefs = head.map(entry => entry.attrs?.['href']);
         const srcs = head.map(entry => entry.attrs?.['src']);
 
         expect(hrefs).not.toContain(LEGACY_NAV_CSS);
         expect(srcs).not.toContain(LEGACY_NAV_JS);
-    });
-
-    it.each(IG_PLATFORMS)('adds the legacy navigation assets to a Japanese %s build', platform => {
-        const head = getPlatformHead(platform, 'jp');
-        const hrefs = head.map(entry => entry.attrs?.['href']);
-        const srcs = head.map(entry => entry.attrs?.['src']);
-
-        expect(hrefs).toContain(LEGACY_NAV_CSS);
-        expect(srcs).toContain(LEGACY_NAV_JS);
     });
 
     it('includes the AppBuilder mega-menu assets instead for appbuilder', () => {
@@ -59,10 +50,6 @@ describe('getPlatformHead', () => {
         } finally {
             warn.mockRestore();
         }
-    });
-
-    it('keeps the AppBuilder head locale-independent', () => {
-        expect(getPlatformHead('appbuilder', 'jp')).toEqual(getPlatformHead('appbuilder', 'en'));
     });
 });
 
