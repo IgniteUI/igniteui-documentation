@@ -5,7 +5,7 @@ keywords: Excel Spreadsheet, {ProductName}, Infragistics
 license: commercial
 mentionedTypes: ["Spreadsheet"]
 llms:
-  description: "The {Platform} Spreadsheet (Excel viewer) component is lightweight, feature-rich and supplied with all the necessary options for operating, visualizing, and editing all types of spreadsheet data – scientific, business, financial, and more."
+  description: "The {ProductName} Spreadsheet (Excel viewer) component is lightweight, feature-rich and supplied with all the necessary options for operating, visualizing, and editing all types of spreadsheet data – scientific, business, financial, and more."
 platformType: xplat-unmapped
 ---
 import DocsAside from 'igniteui-astro-components/components/mdx/DocsAside.astro';
@@ -15,7 +15,9 @@ import ApiLink from 'igniteui-astro-components/components/mdx/ApiLink.astro';
 
 # {Platform} Spreadsheet Overview
 
-The {Platform} Spreadsheet  (Excel viewer) component is lightweight, feature-rich and supplied with all the necessary options for operating, visualizing, and editing all types of spreadsheet data – scientific, business, financial, and more. All the information can be presented in a tabular format that feels intuitive and easy to navigate across cells, panes, and worksheets. The <ApiLink type="Spreadsheet" /> is complemented by flexible Excel-like interface, detailed charts, and features such as activation, cell editing, conditional formatting, styling, selection, clipboard.
+The {ProductName} Spreadsheet (Excel viewer) component is lightweight, feature-rich and supplied with all the necessary options for operating, visualizing, and editing all types of spreadsheet data – scientific, business, financial, and more. All the information can be presented in a tabular format that feels intuitive and easy to navigate across cells, panes, and worksheets. The <ApiLink type="Spreadsheet" /> is complemented by flexible Excel-like interface, detailed charts, and features such as activation, cell editing, conditional formatting, styling, selection, clipboard.
+
+The {Platform} Spreadsheet is a Premium component of {ProductName}: its package, **{PackageSpreadsheet}**, and the two packages it needs, **{PackageCore}** and **{PackageExcel}**, are under a commercial license. To use it, follow the <PlatformBlock for="Angular">[{ProductName} Getting Started](./general/getting-started.mdx)</PlatformBlock><PlatformBlock for="React,WebComponents">[{ProductName} Getting Started](./general-getting-started.mdx)</PlatformBlock> topic for the basic project setup, then install the packages listed under [Dependencies](#dependencies). The <PlatformBlock for="Angular">[License FAQ and Installation](./general/ignite-ui-licensing.mdx)</PlatformBlock><PlatformBlock for="React,WebComponents">[License FAQ and Installation](./general-licensing.mdx)</PlatformBlock> topic explains the Trial version and how to switch to the licensed packages.
 
 ## {Platform} Spreadsheet Example
 
@@ -38,7 +40,7 @@ The spreadsheet is compatible on all modern browsers and optimized for complex a
 
 - Flexible layout and easy customization
 
-You can easily select, add, remove, switch the features you want on/off, and configure React sheets in an instant so that it all answers the needs of end-users. There are also configurable libraries, styling and formatting alternatives, visibility options, plenty of themes to choose from.
+You can easily select, add, remove, switch the features you want on/off, and configure {Platform} sheets in an instant so that it all answers the needs of end-users. There are also configurable libraries, styling and formatting alternatives, visibility options, plenty of themes to choose from.
 
 - Convenient Excel-like interface
 
@@ -186,19 +188,24 @@ ngOnInit() {
 
 <PlatformBlock for="React">
 
-```ts
+```tsx
+import { useEffect, useRef } from 'react';
 import { IgrSpreadsheet } from 'igniteui-react-spreadsheet';
-import { ExcelUtility } from 'ExcelUtility';
+import { ExcelUtility } from './ExcelUtility';
 
-// ...
+export default function SpreadsheetOverview() {
+    const spreadsheetRef = useRef<IgrSpreadsheet>(null);
 
-public spreadsheet : IgrSpreadsheet = new IgrSpreadsheet({})
+    useEffect(() => {
+        const excelFile = '/Sample1.xlsx';
+        ExcelUtility.loadFromUrl(excelFile).then((w) => {
+            if (spreadsheetRef.current) {
+                spreadsheetRef.current.workbook = w;
+            }
+        });
+    }, []);
 
-ngOnInit() {
-    const excelFile = '../../assets/Sample1.xlsx';
-    ExcelUtility.loadFromUrl(excelFile).then((w) => {
-      this.spreadsheet.workbook = w;
-    });
+    return <IgrSpreadsheet ref={spreadsheetRef} height="500px" width="100%" />;
 }
 ```
 
@@ -228,3 +235,19 @@ ExcelUtility.loadFromUrl(excelFile).then((w: Workbook) => {
 
 <ApiLink type="Spreadsheet" /><br />
 <ApiLink type="Workbook" /><br />
+
+## Additional Resources
+
+These topics show how to work with the {Platform} Spreadsheet and its Excel files:
+
+| Task | Topic |
+|---|---|
+| Show or hide the formula bar, gridlines, headers and the tab bar; set ENTER key navigation, protection, the selection mode and the zoom level | [Configuring Spreadsheet](./spreadsheet-configuring.mdx) |
+| Read or set the active cell and worksheet, and read the active pane | [Activation](./spreadsheet-activation.mdx) |
+| Cut, copy and paste from code | [Clipboard](./spreadsheet-clipboard.mdx) |
+| Run a command, such as zooming in or out | [Commands](./spreadsheet-commands.mdx) |
+| Format the cells of a worksheet by a condition | [Conditional Formatting](./spreadsheet-conditional-formatting.mdx) |
+| Set the built-in data validation rules | [Data Validation](./spreadsheet-data-validation.mdx) |
+| Show the hyperlinks of a workbook and add new ones | [Hyperlinks](./spreadsheet-hyperlinks.mdx) |
+| Display the charts of a worksheet | [Chart Adapter](./spreadsheet-chart-adapter.mdx) |
+| Load and save Microsoft Excel files | [Excel Utility](./excel-utility.mdx) |
